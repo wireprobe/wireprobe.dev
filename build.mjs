@@ -138,7 +138,7 @@ const STATIONS = [
   },
 ];
 
-const landing = () => `${head({ title: 'Wireprobe: DevTools for Laravel Livewire', description: 'A free, open-source browser extension that shows a Livewire page from the inside. Empty permissions; nothing leaves your browser.', root: '' })}
+const landing = () => `${head({ title: 'Wireprobe: DevTools for Livewire', description: 'A free, open-source browser extension that shows a Livewire page from the inside. Empty permissions; nothing leaves your browser.', root: '' })}
 ${siteHead('')}
 <main id="content">
   <div class="hero">
