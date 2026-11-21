@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Wireprobe: DevTools for Livewire</title>
-<meta name="description" content="A free, open-source browser extension that shows a Livewire page from the inside. Empty permissions; nothing leaves your browser.">
+<meta name="description" content="A free, open-source browser extension that shows a Livewire app from the inside. Empty permissions; nothing leaves your browser.">
 <link rel="preload" href="assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 </head>
@@ -20,8 +20,8 @@
   <div class="hero">
     <div class="wrap">
       <div class="say">
-        <h1>See a Livewire page from the inside</h1>
-        <p class="lead">Wireprobe is a browser extension that shows a Livewire page from the inside: its components and their live state, every event, a timeline of commits, and each request with what it changed. For Livewire 3 and 4, in Chrome, Edge and Firefox.</p>
+        <h1>See a Livewire app from the inside</h1>
+        <p class="lead">Wireprobe is a browser extension that shows a Livewire app from the inside: its components and their live state, every event, a timeline of commits, and each request with what it changed. For Livewire 3 and 4, in Chrome, Edge and Firefox.</p>
         <div class="btns"><span class="btn wait"><b>Chrome Web Store</b> in review</span><span class="btn wait"><b>Firefox Add-ons</b> in review</span></div>
         <p class="stores-note">The store listings are in review. Until they are live, <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/installation.md#from-source">install from source</a>.</p>
       </div>
@@ -38,7 +38,7 @@
       <p class="where">In the browser</p>
       <div>
         <h2>The page, from the inside</h2>
-        <p class="text">What a Livewire page already holds, read through Livewire’s own public JavaScript APIs. No setup: open DevTools on any Livewire page.</p>
+        <p class="text">What a Livewire app already holds, read through Livewire’s own public JavaScript APIs. No setup: open DevTools on any Livewire app.</p>
         <div class="tabs"><div><h3>Components</h3><p>The component hierarchy, live state with uncommitted values marked, editing, and Alpine state inside Livewire components.</p></div><div><h3>Events</h3><p>Every event the page produced, in one place: server-dispatched Livewire events and DOM CustomEvents fired inside components. Any of them can be fired again.</p></div></div>
         
         <figure>
@@ -62,7 +62,7 @@
       <p class="where">On the server, if you want it</p>
       <div>
         <h2>The server’s side of each request</h2>
-        <p class="text">The extension works on its own: it reads what a Livewire page already has in the browser. The companion is an optional Laravel package. Installed in your application, it measures each Livewire request on the server and hands the result to the extension.</p>
+        <p class="text">The extension works on its own: it reads what a Livewire app already has in the browser. The companion is an optional Laravel package. Installed in your application, it measures each Livewire request on the server and hands the result to the extension.</p>
         <div class="tabs"><div><h3>Server</h3><p>With the optional companion package: queries, lifecycle timings, memory, and the jobs, mail and notifications a request dispatched.</p></div></div>
         <pre class="cmd">composer require --dev wireprobe/companion</pre><dl class="reqs"><div><dt>PHP</dt><dd>8.1 or newer</dd></div><div><dt>Laravel</dt><dd>10, 11, 12 or 13</dd></div><div><dt>Livewire</dt><dd>3.4.5 or newer, or 4</dd></div></dl><p class="sends">Nothing is stored and nothing is sent anywhere else. The data rides inside the response your application was already sending to the browser that asked for it. <a href="https://github.com/wireprobe/companion">The companion on GitHub</a></p>
         <figure>

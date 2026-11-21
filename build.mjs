@@ -96,7 +96,7 @@ const collage = `<div class="collage" role="img" aria-label="Three views of the 
 
 // ── the landing page ───────────────────────────────────────────────────────────────────────────
 // The words are the ones the extension's README and docs and the companion's README carry.
-const LEAD = 'Wireprobe is a browser extension that shows a Livewire page from the inside: its components and their live state, every event, a timeline of commits, and each request with what it changed. For Livewire 3 and 4, in Chrome, Edge and Firefox.';
+const LEAD = 'Wireprobe is a browser extension that shows a Livewire app from the inside: its components and their live state, every event, a timeline of commits, and each request with what it changed. For Livewire 3 and 4, in Chrome, Edge and Firefox.';
 const TABS = {
   components: ['Components', 'The component hierarchy, live state with uncommitted values marked, editing, and Alpine state inside Livewire components.'],
   events: ['Events', 'Every event the page produced, in one place: server-dispatched Livewire events and DOM CustomEvents fired inside components. Any of them can be fired again.'],
@@ -110,14 +110,14 @@ const TRUST = [
   ['Open source', 'The full source is there to audit, and the built manifests are verified in CI to keep the permissions empty.'],
   ['Free', 'The extension and the companion are both free, under the MIT licence.'],
 ];
-const COMPANION_TEXT = 'The extension works on its own: it reads what a Livewire page already has in the browser. The companion is an optional Laravel package. Installed in your application, it measures each Livewire request on the server and hands the result to the extension.';
+const COMPANION_TEXT = 'The extension works on its own: it reads what a Livewire app already has in the browser. The companion is an optional Laravel package. Installed in your application, it measures each Livewire request on the server and hands the result to the extension.';
 const COMPANION_SENDS = 'Nothing is stored and nothing is sent anywhere else. The data rides inside the response your application was already sending to the browser that asked for it.';
 const requirements = `<dl class="reqs">${[['PHP', '8.1 or newer'], ['Laravel', '10, 11, 12 or 13'], ['Livewire', '3.4.5 or newer, or 4']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 const STATIONS = [
   {
     where: 'In the browser',
     title: 'The page, from the inside',
-    text: 'What a Livewire page already holds, read through Livewire’s own public JavaScript APIs. No setup: open DevTools on any Livewire page.',
+    text: 'What a Livewire app already holds, read through Livewire’s own public JavaScript APIs. No setup: open DevTools on any Livewire app.',
     tabs: [TABS.components, TABS.events],
     shot: shot('components', 'The Components tab: the tree of eleven Livewire components on the page, and the selected harbor-master component with its live state.'),
   },
@@ -138,13 +138,13 @@ const STATIONS = [
   },
 ];
 
-const landing = () => `${head({ title: 'Wireprobe: DevTools for Livewire', description: 'A free, open-source browser extension that shows a Livewire page from the inside. Empty permissions; nothing leaves your browser.', root: '' })}
+const landing = () => `${head({ title: 'Wireprobe: DevTools for Livewire', description: 'A free, open-source browser extension that shows a Livewire app from the inside. Empty permissions; nothing leaves your browser.', root: '' })}
 ${siteHead('')}
 <main id="content">
   <div class="hero">
     <div class="wrap">
       <div class="say">
-        <h1>See a Livewire page from the inside</h1>
+        <h1>See a Livewire app from the inside</h1>
         <p class="lead">${LEAD}</p>
         ${stores()}
       </div>
