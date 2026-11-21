@@ -23,6 +23,9 @@ export default {
     { name: 'Firefox Add-ons', add: 'Add to Firefox', live: false, url: '' },
   ],
 
+  // The year in the footer's copyright line.
+  year: 2026,
+
   // Who publishes Wireprobe: one sentence for the footer, or empty to show nothing.
   publisher: '',
 

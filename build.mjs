@@ -52,7 +52,7 @@ const siteFoot = (root) => `<footer class="site-foot">
     </div>
     <div>
       <nav aria-label="More"><a href="${links.docs}">Docs</a><a href="${links.repo}">Extension source</a><a href="${links.companion}">Companion source</a><a href="${links.issues}">Issues</a><a href="${root}privacy/">Privacy</a></nav>
-      <p class="small">Wireprobe is this project’s name. You are welcome to say that your package, tool or article is compatible with Wireprobe or works with Wireprobe. Please do not call it Wireprobe, or present it in a way that suggests it comes from this project.</p>
+      <p class="small">wireprobe.dev © ${config.year}</p>
     </div>
   </div>
 </footer>
