@@ -1,0 +1,134 @@
+@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(fonts/outfit-latin-600-normal.woff2) format("woff2")}
+:root{--accent:#176b51;--accent-hover:#125a44;--tint:#e1eee5;--on-accent:#fdfdfb;--ground:#fdfdfb;--behind:#f0f2ee;--raised:#f5f6f3;
+  --ink:#202b27;--ink2:#44524c;--quiet:#627069;--line:#dde3dc;--line-strong:#c3ccc3;--lift:0 10px 30px rgb(20 32 26 / .18);
+  --head:Outfit,-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;--ui:-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, sans-serif;--mono:ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace}
+@media (prefers-color-scheme:dark){:root{--accent:#8edbb5;--accent-hover:#a6e5c6;--tint:#1f3528;--on-accent:#0f2219;--ground:#171a19;--behind:#111513;--raised:#1d2220;
+  --ink:#e7eee9;--ink2:#c3cfc7;--quiet:#a3b2a9;--line:#2f3833;--line-strong:#46524a;--lift:0 10px 30px rgb(0 0 0 / .55);color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 var(--ui)}
+h1,h2,h3{font-family:var(--head);font-weight:600;word-spacing:.08em;margin:0;text-wrap:balance}
+p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--accent-hover)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+code,pre{font-family:var(--mono)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:22px}
+.site-head .lockup{color:var(--ink);display:block}
+.site-head .lockup svg{display:block}
+.site-head nav{display:flex;gap:26px;font-size:15.5px}
+.site-head nav a{color:var(--ink2);text-decoration:none}
+.site-head nav a:hover{color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}
+.btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
+.btn.wait{background:none;color:var(--ink2);border:1px dashed var(--line-strong);font-weight:400}
+.btn.wait b{font-weight:600;color:var(--ink)}
+.stores-note{font-size:15px;color:var(--quiet);max-width:72ch;margin-top:14px}
+.shot{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
+.cmd{margin:0;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px;line-height:1.5;overflow-x:auto;color:var(--ink)}
+.reqs{display:flex;flex-wrap:wrap;gap:10px 32px;font-size:15px}.reqs dt{color:var(--quiet);font-size:13.5px}.reqs dd{color:var(--ink)}
+
+/* The hero: the statement on the left, three real captures on the right, standing on the wire. */
+.hero{overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,540px) minmax(0,1fr);gap:48px;align-items:stretch;padding-top:40px}
+.hero .say{padding-bottom:64px}
+.hero h1{font-size:clamp(42px,5.3vw,76px);line-height:1;letter-spacing:-.03em}
+.hero .lead{font-size:19px;line-height:1.5;color:var(--ink2);margin-block:24px 28px}
+.collage{position:relative;min-height:520px}
+.collage picture{position:absolute;display:block}
+.collage img{display:block;width:100%;height:auto;border:1px solid var(--line-strong);border-radius:10px;background:var(--raised)}
+/* Every piece is anchored below the hero's edge, so each one is cut by the wire it stands on. */
+.collage .wide{left:9%;bottom:-8%;width:192%}
+.collage .near{box-shadow:var(--lift);border-radius:10px}
+.collage .one{left:-5%;bottom:-13%;width:46%}
+.collage .two{left:60%;bottom:-26%;width:46%}
+
+.wire{display:flex;align-items:flex-start;color:var(--accent);overflow:hidden}
+.wire span{height:14px;margin-top:7px;background:currentColor}
+.wire span:first-child{flex:0 0 max(20px,calc((100vw - 1120px)/2 + 20px));margin-right:-14px}
+.wire span:last-child{flex:1;margin-left:-14px}
+.wire svg{flex:none;display:block;overflow:visible}
+
+.stations{padding-top:24px}
+.station,.end,.sheet{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 40px}
+.station{padding-top:72px}
+.where{font-family:var(--head);font-weight:600;word-spacing:.08em;font-size:18px;line-height:1.3;color:var(--accent);padding-top:8px}
+.station .where{position:sticky;top:20px;align-self:start}
+.station h2,.end h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em}
+.station .text{color:var(--ink2);max-width:58ch;margin-top:14px}
+.station .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 40px;margin-block:28px 32px}
+.station .tabs h3,.end h3{font-size:19px;line-height:1.3}
+.station .tabs p{color:var(--ink2);font-size:16px;margin-top:4px}
+.station .cmd{margin-bottom:18px;max-width:560px}
+.station .sends{color:var(--ink2);font-size:16px;max-width:58ch;margin-block:16px 32px}
+.end{padding-top:96px}
+.end h2{max-width:20ch}
+.end ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-top:32px}
+.end h3{margin-bottom:4px}
+.end li p{color:var(--ink2);font-size:16px}
+.end .more{margin-top:28px}
+
+.site-foot{border-top:1px solid var(--line);margin-top:112px;padding-block:40px 56px;color:var(--ink2);font-size:15px}
+.site-foot .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px 56px}
+.site-foot .lockup{color:var(--ink);margin-bottom:14px}
+.site-foot nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+.site-foot nav a{color:var(--ink2)}
+.site-foot p{max-width:60ch}
+.site-foot p+p{margin-top:10px}
+.site-foot .small{color:var(--quiet);font-size:14px}
+
+/* The privacy page: the same grid, one long reading column. */
+.page-top{padding-block:40px 48px}
+.page-top h1{font-size:clamp(42px,5.3vw,76px);line-height:1;letter-spacing:-.03em}
+.page-top p{color:var(--ink2);max-width:60ch;margin-top:18px}
+.sheet{padding-top:64px}
+.prose{max-width:68ch}
+.prose h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.01em;margin-top:56px}
+.prose p{margin-top:16px;color:var(--ink2)}
+.prose p:first-child{margin-top:0;font-size:19px;color:var(--ink)}
+.prose ul{margin-top:16px;display:grid;gap:14px}
+.prose li{color:var(--ink2);padding-left:18px;border-left:2px solid var(--line)}
+.prose strong{color:var(--ink)}
+.prose code{font-size:.9em;background:var(--raised);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+
+@media (max-width:1000px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr);gap:8px}
+  .hero .say{padding-bottom:36px}
+  .collage{min-height:0;aspect-ratio:692/420}
+  .collage .wide{width:128%}
+  .collage .one,.collage .two{width:34%}
+}
+@media (max-width:860px){
+  body{font-size:16px}
+  .station,.end,.sheet{grid-template-columns:minmax(0,1fr);gap:10px}
+  .station{padding-top:56px}.station .where{position:static;padding-top:0}
+  .end{padding-top:64px}.end ul{grid-template-columns:minmax(0,1fr)}
+  .site-foot{margin-top:72px}.site-foot .cols{grid-template-columns:minmax(0,1fr)}
+  .site-head nav{gap:18px}
+  .hero .wrap{padding-top:16px}.hero .lead{font-size:18px}
+  .wire svg{width:80px;height:50px}.wire span{height:10px;margin-top:5px}.wire span:first-child{margin-right:-10px}.wire span:last-child{margin-left:-10px}
+  .sheet{padding-top:44px}.page-top{padding-block:20px 36px}
+}
+/* A phone gets the panel's own narrow layout: two of them, overlapping. */
+@media (max-width:600px){
+  .collage{aspect-ratio:1/1.02}
+  .collage .wide{display:none}
+  .collage .one{left:0;top:0;bottom:auto;width:62%}
+  .collage .two{left:38%;top:13%;bottom:auto;width:62%}
+}
+
+/* The lockup's file carries no size; each place sets its height. */
+.site-head .lockup svg{height:30px;width:auto}
+.site-foot .lockup svg{height:24px;width:auto}
+/* Keyboard users can jump the header. */
+.skip{position:absolute;left:-999px;top:8px;background:var(--ground);color:var(--ink);padding:8px 12px;border-radius:6px;border:1px solid var(--line-strong);z-index:2}
+.skip:focus{left:max(20px,env(safe-area-inset-left))}
+/* The name's usage text sits under the footer's links. */
+.site-foot nav+.small{margin-top:14px}
+/* The page for an address that does not exist. */
+.lost{padding-block:40px 96px}
+.lost h1{font-size:clamp(42px,5.3vw,76px);line-height:1;letter-spacing:-.03em}
+.lost p{color:var(--ink2);max-width:60ch;margin-top:18px}

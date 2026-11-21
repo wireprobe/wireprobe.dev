@@ -1,0 +1,264 @@
+// Builds the site: plain files in public/, from src/. No dependencies; Node 20 or newer.
+//
+//   node build.mjs          write public/
+//   node check.mjs          verify what public/ holds (see that file)
+//
+// The pages carry no script. Everything they load comes from public/ itself, and each page tells
+// the browser so: its Content-Security-Policy allows the site's own stylesheet, images and font
+// and nothing else, so even a mistake in a page could not make a browser fetch from elsewhere.
+import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import config from './src/config.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const src = (p) => join(here, 'src', p);
+const { links } = config;
+
+// ── pieces every page shares ───────────────────────────────────────────────────────────────────
+const lockupSvg = readFileSync(src('partials/lockup.svg'), 'utf8').trim();
+// The lockup appears twice on a page; each copy needs its own clip-path id.
+const lockup = (place) => lockupSvg.replaceAll('wp-tile', `wp-tile-${place}`);
+
+// The wire as the mark draws it, uncropped: 2 units thick, the W between 3 and 13. One unit is 7 px.
+const wire = `<div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>`;
+
+const head = ({ title, description, root }) => `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="preload" href="${root}assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${root}assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>`;
+
+const siteHead = (root) => `<header class="wrap site-head">
+  <a class="lockup" href="${root || './'}" aria-label="Wireprobe, home">${lockup('head')}</a>
+  <nav aria-label="Site"><a href="${links.docs}">Docs</a><a href="${links.repo}">GitHub</a></nav>
+</header>`;
+
+const siteFoot = (root) => `<footer class="site-foot">
+  <div class="wrap cols">
+    <div>
+      <div class="lockup">${lockup('foot')}</div>
+      <p>Free and open source, under the MIT licence. Questions and bug reports go to <a href="${links.issues}">GitHub issues</a>.</p>
+      <p>Wireprobe is an independent project. It is not affiliated with, endorsed by or sponsored by Laravel or Livewire.</p>${config.publisher ? `\n      <p>${config.publisher}</p>` : ''}${config.sponsor.live ? `\n      <p><a href="${config.sponsor.url}">${config.sponsor.label}</a></p>` : ''}
+    </div>
+    <div>
+      <nav aria-label="More"><a href="${links.docs}">Docs</a><a href="${links.repo}">Extension source</a><a href="${links.companion}">Companion source</a><a href="${links.issues}">Issues</a><a href="${root}privacy/">Privacy</a></nav>
+      <p class="small">Wireprobe is this project’s name. You are welcome to say that your package, tool or article is compatible with Wireprobe or works with Wireprobe. Please do not call it Wireprobe, or present it in a way that suggests it comes from this project.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+`;
+
+// ── the store buttons ──────────────────────────────────────────────────────────────────────────
+const stores = () => {
+  for (const s of config.stores) if (s.live && !/^https:\/\//.test(s.url)) throw new Error(`src/config.mjs: ${s.name} is live but has no https address`);
+  const buttons = config.stores.map((s) => (s.live ? `<a class="btn" href="${s.url}">${s.add}</a>` : `<span class="btn wait"><b>${s.name}</b> in review</span>`)).join('');
+  const waiting = config.stores.filter((s) => !s.live);
+  const source = `<a href="${links.installFromSource}">install from source</a>`;
+  const note =
+    waiting.length === 0
+      ? ''
+      : waiting.length === config.stores.length
+        ? `\n        <p class="stores-note">The store listings are in review. Until they are live, ${source}.</p>`
+        : `\n        <p class="stores-note">The ${waiting.map((s) => s.name).join(' and ')} listing is in review. Until it is live, ${source}.</p>`;
+  return `<div class="btns">${buttons}</div>${note}`;
+};
+
+// ── captures ───────────────────────────────────────────────────────────────────────────────────
+// Every capture is the real panel, at twice its size in CSS pixels. A capture follows the page's
+// theme; below 600 px a page shows the panel's own narrow layout instead of the wide one shrunk.
+const img = (name) => `assets/img/${name}.webp`;
+const shot = (name, alt) => `<figure>
+          <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="${img(`${name}-dark-narrow`)}" width="420" height="640"><source media="(max-width: 600px)" srcset="${img(`${name}-light-narrow`)}" width="420" height="640"><source media="(prefers-color-scheme: dark)" srcset="${img(`${name}-dark`)}"><img class="shot" src="${img(`${name}-light`)}" width="1280" height="720" alt="${alt}" loading="lazy"></picture>
+        </figure>`;
+// One piece of the first screen's collage. `against` shows the theme opposite to the page's.
+const piece = (cls, name, w, h, against = false) => {
+  const [normal, other] = against ? ['dark', 'light'] : ['light', 'dark'];
+  const file = (theme) => img(name.replace('THEME', theme));
+  return `<picture class="${cls}"><source media="(prefers-color-scheme: dark)" srcset="${file(other)}"><img src="${file(normal)}" width="${w}" height="${h}" alt=""></picture>`;
+};
+const collage = `<div class="collage" role="img" aria-label="Three views of the Wireprobe panel: the Requests tab with one request open, the Timeline in the panel’s narrow layout and dark theme, and the Components tab in its narrow layout.">
+        ${piece('wide', 'requests-THEME', 1280, 720)}
+        ${piece('near one', 'timeline-THEME-narrow', 420, 640, true)}
+        ${piece('near two', 'components-THEME-narrow', 420, 640)}
+      </div>`;
+
+// ── the landing page ───────────────────────────────────────────────────────────────────────────
+// The words are the ones the extension's README and docs and the companion's README carry.
+const LEAD = 'Wireprobe is a browser extension that shows a Livewire page from the inside: its components and their live state, every event, a timeline of commits, and each request with what it changed. For Livewire 3 and 4, in Chrome, Edge and Firefox.';
+const TABS = {
+  components: ['Components', 'The component hierarchy, live state with uncommitted values marked, editing, and Alpine state inside Livewire components.'],
+  events: ['Events', 'Every event the page produced, in one place: server-dispatched Livewire events and DOM CustomEvents fired inside components. Any of them can be fired again.'],
+  timeline: ['Timeline', 'Commits, morphs, dispatched events and Livewire 4 action spans in one stream. Pick a row to read it in full.'],
+  requests: ['Requests', 'Each Livewire request: its payload and response sizes, the captured data, and the state it changed.'],
+  server: ['Server', 'With the optional companion package: queries, lifecycle timings, memory, and the jobs, mail and notifications a request dispatched.'],
+};
+const TRUST = [
+  ['No network requests', 'Wireprobe makes none of its own: no telemetry, no analytics, no update pings, no accounts. There is nothing to opt out of.'],
+  ['Empty permissions', 'The extension’s permissions list is empty: no storage, no webRequest, no tabs. Its only footprint is the content script that listens for Livewire on the pages you visit, the same approach as Vue and React DevTools.'],
+  ['Open source', 'The full source is there to audit, and the built manifests are verified in CI to keep the permissions empty.'],
+  ['Free', 'The extension and the companion are both free, under the MIT licence.'],
+];
+const COMPANION_TEXT = 'The extension works on its own: it reads what a Livewire page already has in the browser. The companion is an optional Laravel package. Installed in your application, it measures each Livewire request on the server and hands the result to the extension.';
+const COMPANION_SENDS = 'Nothing is stored and nothing is sent anywhere else. The data rides inside the response your application was already sending to the browser that asked for it.';
+const requirements = `<dl class="reqs">${[['PHP', '8.1 or newer'], ['Laravel', '10, 11, 12 or 13'], ['Livewire', '3.4.5 or newer, or 4']].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+const STATIONS = [
+  {
+    where: 'In the browser',
+    title: 'The page, from the inside',
+    text: 'What a Livewire page already holds, read through Livewire’s own public JavaScript APIs. No setup: open DevTools on any Livewire page.',
+    tabs: [TABS.components, TABS.events],
+    shot: shot('components', 'The Components tab: the tree of eleven Livewire components on the page, and the selected harbor-master component with its live state.'),
+  },
+  {
+    where: 'On the wire',
+    title: 'Every request, in context',
+    text: 'What travels between the page and your application, and what each trip changed.',
+    tabs: [TABS.requests, TABS.timeline],
+    shot: shot('requests', 'The Requests tab of the Wireprobe panel: a list of seven Livewire requests, and the selected countCargo() call with its time, server time, query count and sizes.'),
+  },
+  {
+    where: 'On the server, if you want it',
+    title: 'The server’s side of each request',
+    text: COMPANION_TEXT,
+    tabs: [TABS.server],
+    extra: `<pre class="cmd">composer require --dev wireprobe/companion</pre>${requirements}<p class="sends">${COMPANION_SENDS} <a href="${links.companion}">The companion on GitHub</a></p>`,
+    shot: shot('server', 'The Server tab: the queries of one response, with one statement opened to show where it ran.'),
+  },
+];
+
+const landing = () => `${head({ title: 'Wireprobe: DevTools for Laravel Livewire', description: 'A free, open-source browser extension that shows a Livewire page from the inside. Empty permissions; nothing leaves your browser.', root: '' })}
+${siteHead('')}
+<main id="content">
+  <div class="hero">
+    <div class="wrap">
+      <div class="say">
+        <h1>See a Livewire page from the inside</h1>
+        <p class="lead">${LEAD}</p>
+        ${stores()}
+      </div>
+      ${collage}
+    </div>
+  </div>
+  ${wire}
+  <div class="wrap stations">
+    ${STATIONS.map(
+      (s) => `<section class="station">
+      <p class="where">${s.where}</p>
+      <div>
+        <h2>${s.title}</h2>
+        <p class="text">${s.text}</p>
+        <div class="tabs">${s.tabs.map(([n, t]) => `<div><h3>${n}</h3><p>${t}</p></div>`).join('')}</div>
+        ${s.extra ?? ''}
+        ${s.shot}
+      </div>
+    </section>`,
+    ).join('\n    ')}
+    <section class="end">
+      <p class="where">And no further</p>
+      <div>
+        <h2>The wire ends in your browser</h2>
+        <ul>${TRUST.map(([n, t]) => `<li><h3>${n}</h3><p>${t}</p></li>`).join('')}</ul>
+        <p class="more"><a href="privacy/">Read the privacy page</a></p>
+      </div>
+    </section>
+  </div>
+</main>
+${siteFoot('')}`;
+
+// ── the privacy page: src/privacy.md, word for word ────────────────────────────────────────────
+// src/privacy.md is a copy of docs/privacy.md in the extension's repository, which is the
+// canonical text. The Markdown that file uses is small: one h1, h2, paragraphs, bullet lists,
+// **bold**, *italic*, `code` and links. Anything else stops the build, so the page cannot drift
+// from the file without someone noticing.
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const inline = (s) =>
+  esc(s)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => `<a href="${/^https?:/.test(href) ? href : links.privacyNeighbours + href}">${text}</a>`);
+export const mirror = (md) => {
+  const blocks = md.replace(/\r/g, '').trim().split(/\n{2,}/);
+  let title = '';
+  const out = [];
+  for (const block of blocks) {
+    const lines = block.split('\n');
+    if (/^# /.test(block)) {
+      if (title) throw new Error('privacy.md: a second h1');
+      title = block.slice(2).trim();
+    } else if (/^## /.test(block)) out.push(`<h2>${inline(block.slice(3).trim())}</h2>`);
+    else if (/^- /.test(block)) {
+      const items = [];
+      for (const line of lines) {
+        if (/^- /.test(line)) items.push(line.slice(2));
+        else if (/^ {2}\S/.test(line) && items.length) items[items.length - 1] += ` ${line.trim()}`;
+        else throw new Error(`privacy.md: a list line this build does not know: ${line}`);
+      }
+      out.push(`<ul>${items.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`);
+    } else if (/^(#{3,}|>|\||```|\d+\. )/.test(block)) throw new Error(`privacy.md: a block this build does not know: ${lines[0]}`);
+    else out.push(`<p>${inline(lines.map((l) => l.trim()).join(' '))}</p>`);
+  }
+  if (!title) throw new Error('privacy.md: no h1');
+  return { title, html: out.join('\n        ') };
+};
+
+const privacy = () => {
+  const doc = mirror(readFileSync(src('privacy.md'), 'utf8'));
+  return `${head({ title: `${doc.title} · Wireprobe`, description: 'What Wireprobe reads, what it never does, and what the optional companion package sends.', root: '../' })}
+${siteHead('../')}
+<main id="content">
+  <div class="wrap page-top">
+    <h1>${doc.title}</h1>
+    <p>This page mirrors <a href="${links.privacyDoc}"><code>docs/privacy.md</code></a> in the extension’s repository, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>
+  </div>
+  ${wire}
+  <div class="wrap">
+    <div class="sheet">
+      <p class="where">The extension, then the companion</p>
+      <div class="prose">
+        ${doc.html}
+      </div>
+    </div>
+  </div>
+</main>
+${siteFoot('../')}`;
+};
+
+// ── the page for an address that does not exist ────────────────────────────────────────────────
+// Served from the site's root by the host, at any depth: its addresses are absolute.
+const lost = () => `${head({ title: 'Not found · Wireprobe', description: 'This page does not exist.', root: '/' })}
+${siteHead('/')}
+<main id="content">
+  <div class="wrap lost">
+    <h1>There is nothing at this address</h1>
+    <p>The site has two pages: <a href="/">what Wireprobe is</a> and <a href="/privacy/">its privacy page</a>. The documentation is <a href="${links.docs}">on GitHub</a>.</p>
+  </div>
+  ${wire}
+</main>
+${siteFoot('/')}`;
+
+// ── what the site is: every file public/ holds, by path ────────────────────────────────────────
+export const pages = () => ({ 'index.html': landing(), 'privacy/index.html': privacy(), '404.html': lost() });
+export const ASSETS = 'assets';
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const out = join(here, 'public');
+  for (const [path, html] of Object.entries(pages())) {
+    mkdirSync(dirname(join(out, path)), { recursive: true });
+    writeFileSync(join(out, path), html);
+  }
+  cpSync(src(ASSETS), join(out, ASSETS), { recursive: true });
+  console.log(`built ${Object.keys(pages()).length} pages and ${ASSETS}/ into public/`);
+}

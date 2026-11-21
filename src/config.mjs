@@ -1,0 +1,31 @@
+// Everything about the site that changes without a redesign. Edit here, then run
+// `node build.mjs` and commit the result in public/.
+
+const REPO = 'https://github.com/wireprobe/wireprobe';
+const COMPANION = 'https://github.com/wireprobe/companion';
+
+export default {
+  links: {
+    repo: REPO,
+    companion: COMPANION,
+    docs: `${REPO}/tree/main/docs`,
+    issues: `${REPO}/issues`,
+    installFromSource: `${REPO}/blob/main/docs/installation.md#from-source`,
+    privacyDoc: `${REPO}/blob/main/docs/privacy.md`,
+    // Where a relative link inside src/privacy.md points: its neighbours in the extension's docs.
+    privacyNeighbours: `${REPO}/blob/main/docs/`,
+  },
+
+  // The two store buttons. Each store goes live on its own: set `live: true` and its listing's
+  // address. While a store is not live its button says "in review" and links nowhere.
+  stores: [
+    { name: 'Chrome Web Store', add: 'Add to Chrome', live: false, url: '' },
+    { name: 'Firefox Add-ons', add: 'Add to Firefox', live: false, url: '' },
+  ],
+
+  // Who publishes Wireprobe: one sentence for the footer, or empty to show nothing.
+  publisher: '',
+
+  // The sponsor link in the footer: off until there is somewhere for it to lead.
+  sponsor: { live: false, url: '', label: 'Sponsor Wireprobe' },
+};
