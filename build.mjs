@@ -118,25 +118,58 @@ const STATIONS = [
     where: 'In the browser',
     title: 'The page, from the inside',
     text: 'What a Livewire app already holds, read through Livewire’s own public JavaScript APIs. No setup: open DevTools on any Livewire app.',
-    tabs: [TABS.components, TABS.events],
-    shot: shot('components', 'The Components tab: the tree of eleven Livewire components on the page, and the selected harbor-master component with its live state.'),
+    key: 'browser',
+    views: [
+      { tab: TABS.components, shot: shot('components', 'The Components tab: the tree of eleven Livewire components on the page, and the selected harbor-master component with its live state.') },
+      { tab: TABS.events, shot: shot('events', 'The Events tab: the roll-call event the server dispatched, with the component and commit it came from and a button to dispatch it again.') },
+    ],
   },
   {
     where: 'On the wire',
     title: 'Every request, in context',
     text: 'What travels between the page and your application, and what each trip changed.',
-    tabs: [TABS.requests, TABS.timeline],
-    shot: shot('requests', 'The Requests tab of the Wireprobe panel: a list of seven Livewire requests, and the selected countCargo() call with its time, server time, query count and sizes.'),
+    key: 'wire',
+    views: [
+      { tab: TABS.requests, shot: shot('requests', 'The Requests tab of the Wireprobe panel: a list of seven Livewire requests, and the selected countCargo() call with its time, server time, query count and sizes.') },
+      { tab: TABS.timeline, shot: shot('timeline', 'The Timeline tab: the commits, method calls and morphs of one session in a single stream, with one commit opened beside it.') },
+    ],
   },
   {
     where: 'On the server, if you want it',
     title: 'The server’s side of each request',
     text: COMPANION_TEXT,
-    tabs: [TABS.server],
+    key: 'server',
+    views: [{ tab: TABS.server, shot: shot('server', 'The Server tab: the queries of one response, with one statement opened to show where it ran.') }],
     extra: `<pre class="cmd">composer require --dev wireprobe/companion</pre>${requirements}<p class="sends">${COMPANION_SENDS} <a href="${links.companion}">The companion on GitHub</a></p>`,
-    shot: shot('server', 'The Server tab: the queries of one response, with one statement opened to show where it ran.'),
   },
 ];
+
+// One place of the page. With two captures the place shows one at a time: the two names above it
+// are the switch, and the one in front is marked. It works without a script: each name is the
+// label of a radio input, and the stylesheet shows the capture whose input is checked.
+const station = (s) => {
+  const many = s.views.length > 1;
+  const id = (i) => `show-${s.key}-${s.views[i].tab[0].toLowerCase()}`;
+  const inputs = many ? s.views.map((v, i) => `<input class="pick-input" type="radio" name="show-${s.key}" id="${id(i)}"${i === 0 ? ' checked' : ''}>`).join('') : '';
+  const tabs = s.views.map((v, i) => (many ? `<div class="tab"><h3><label for="${id(i)}">${v.tab[0]}</label></h3><p>${v.tab[1]}</p></div>` : `<div><h3>${v.tab[0]}</h3><p>${v.tab[1]}</p></div>`)).join('');
+  const views = many
+    ? `<div class="views">
+          ${s.views.map((v) => v.shot.replace('<figure>', '<figure class="view">')).join('\n          ')}
+          <div class="marks" aria-hidden="true">${s.views.map((v, i) => `<label for="${id(i)}">${v.tab[0]}</label>`).join('')}</div>
+        </div>`
+    : s.views[0].shot;
+  return `<section class="station">
+      <p class="where">${s.where}</p>
+      <div${many ? ` class="pick" role="group" aria-label="${s.views.map((v) => v.tab[0]).join(' or ')}: which capture to show"` : ''}>
+        <h2>${s.title}</h2>
+        <p class="text">${s.text}</p>
+        ${inputs}
+        <div class="tabs">${tabs}</div>
+        ${s.extra ?? ''}
+        ${views}
+      </div>
+    </section>`;
+};
 
 const landing = () => `${head({ title: 'Wireprobe: DevTools for Livewire', description: 'A free, open-source browser extension that shows a Livewire app from the inside. Empty permissions; nothing leaves your browser.', root: '' })}
 ${siteHead('')}
@@ -153,18 +186,7 @@ ${siteHead('')}
   </div>
   ${wire}
   <div class="wrap stations">
-    ${STATIONS.map(
-      (s) => `<section class="station">
-      <p class="where">${s.where}</p>
-      <div>
-        <h2>${s.title}</h2>
-        <p class="text">${s.text}</p>
-        <div class="tabs">${s.tabs.map(([n, t]) => `<div><h3>${n}</h3><p>${t}</p></div>`).join('')}</div>
-        ${s.extra ?? ''}
-        ${s.shot}
-      </div>
-    </section>`,
-    ).join('\n    ')}
+    ${STATIONS.map(station).join('\n    ')}
     <section class="end">
       <p class="where">And no further</p>
       <div>

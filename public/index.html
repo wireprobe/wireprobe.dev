@@ -36,26 +36,40 @@
   <div class="wrap stations">
     <section class="station">
       <p class="where">In the browser</p>
-      <div>
+      <div class="pick" role="group" aria-label="Components or Events: which capture to show">
         <h2>The page, from the inside</h2>
         <p class="text">What a Livewire app already holds, read through Livewire’s own public JavaScript APIs. No setup: open DevTools on any Livewire app.</p>
-        <div class="tabs"><div><h3>Components</h3><p>The component hierarchy, live state with uncommitted values marked, editing, and Alpine state inside Livewire components.</p></div><div><h3>Events</h3><p>Every event the page produced, in one place: server-dispatched Livewire events and DOM CustomEvents fired inside components. Any of them can be fired again.</p></div></div>
+        <input class="pick-input" type="radio" name="show-browser" id="show-browser-components" checked><input class="pick-input" type="radio" name="show-browser" id="show-browser-events">
+        <div class="tabs"><div class="tab"><h3><label for="show-browser-components">Components</label></h3><p>The component hierarchy, live state with uncommitted values marked, editing, and Alpine state inside Livewire components.</p></div><div class="tab"><h3><label for="show-browser-events">Events</label></h3><p>Every event the page produced, in one place: server-dispatched Livewire events and DOM CustomEvents fired inside components. Any of them can be fired again.</p></div></div>
         
-        <figure>
+        <div class="views">
+          <figure class="view">
           <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/img/components-dark-narrow.webp" width="420" height="640"><source media="(max-width: 600px)" srcset="assets/img/components-light-narrow.webp" width="420" height="640"><source media="(prefers-color-scheme: dark)" srcset="assets/img/components-dark.webp"><img class="shot" src="assets/img/components-light.webp" width="1280" height="720" alt="The Components tab: the tree of eleven Livewire components on the page, and the selected harbor-master component with its live state." loading="lazy"></picture>
         </figure>
+          <figure class="view">
+          <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/img/events-dark-narrow.webp" width="420" height="640"><source media="(max-width: 600px)" srcset="assets/img/events-light-narrow.webp" width="420" height="640"><source media="(prefers-color-scheme: dark)" srcset="assets/img/events-dark.webp"><img class="shot" src="assets/img/events-light.webp" width="1280" height="720" alt="The Events tab: the roll-call event the server dispatched, with the component and commit it came from and a button to dispatch it again." loading="lazy"></picture>
+        </figure>
+          <div class="marks" aria-hidden="true"><label for="show-browser-components">Components</label><label for="show-browser-events">Events</label></div>
+        </div>
       </div>
     </section>
     <section class="station">
       <p class="where">On the wire</p>
-      <div>
+      <div class="pick" role="group" aria-label="Requests or Timeline: which capture to show">
         <h2>Every request, in context</h2>
         <p class="text">What travels between the page and your application, and what each trip changed.</p>
-        <div class="tabs"><div><h3>Requests</h3><p>Each Livewire request: its payload and response sizes, the captured data, and the state it changed.</p></div><div><h3>Timeline</h3><p>Commits, morphs, dispatched events and Livewire 4 action spans in one stream. Pick a row to read it in full.</p></div></div>
+        <input class="pick-input" type="radio" name="show-wire" id="show-wire-requests" checked><input class="pick-input" type="radio" name="show-wire" id="show-wire-timeline">
+        <div class="tabs"><div class="tab"><h3><label for="show-wire-requests">Requests</label></h3><p>Each Livewire request: its payload and response sizes, the captured data, and the state it changed.</p></div><div class="tab"><h3><label for="show-wire-timeline">Timeline</label></h3><p>Commits, morphs, dispatched events and Livewire 4 action spans in one stream. Pick a row to read it in full.</p></div></div>
         
-        <figure>
+        <div class="views">
+          <figure class="view">
           <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/img/requests-dark-narrow.webp" width="420" height="640"><source media="(max-width: 600px)" srcset="assets/img/requests-light-narrow.webp" width="420" height="640"><source media="(prefers-color-scheme: dark)" srcset="assets/img/requests-dark.webp"><img class="shot" src="assets/img/requests-light.webp" width="1280" height="720" alt="The Requests tab of the Wireprobe panel: a list of seven Livewire requests, and the selected countCargo() call with its time, server time, query count and sizes." loading="lazy"></picture>
         </figure>
+          <figure class="view">
+          <picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/img/timeline-dark-narrow.webp" width="420" height="640"><source media="(max-width: 600px)" srcset="assets/img/timeline-light-narrow.webp" width="420" height="640"><source media="(prefers-color-scheme: dark)" srcset="assets/img/timeline-dark.webp"><img class="shot" src="assets/img/timeline-light.webp" width="1280" height="720" alt="The Timeline tab: the commits, method calls and morphs of one session in a single stream, with one commit opened beside it." loading="lazy"></picture>
+        </figure>
+          <div class="marks" aria-hidden="true"><label for="show-wire-requests">Requests</label><label for="show-wire-timeline">Timeline</label></div>
+        </div>
       </div>
     </section>
     <section class="station">
@@ -63,6 +77,7 @@
       <div>
         <h2>The server’s side of each request</h2>
         <p class="text">The extension works on its own: it reads what a Livewire app already has in the browser. The companion is an optional Laravel package. Installed in your application, it measures each Livewire request on the server and hands the result to the extension.</p>
+        
         <div class="tabs"><div><h3>Server</h3><p>With the optional companion package: queries, lifecycle timings, memory, and the jobs, mail and notifications a request dispatched.</p></div></div>
         <pre class="cmd">composer require --dev wireprobe/companion</pre><dl class="reqs"><div><dt>PHP</dt><dd>8.1 or newer</dd></div><div><dt>Laravel</dt><dd>10, 11, 12 or 13</dd></div><div><dt>Livewire</dt><dd>3.4.5 or newer, or 4</dd></div></dl><p class="sends">Nothing is stored and nothing is sent anywhere else. The data rides inside the response your application was already sending to the browser that asked for it. <a href="https://github.com/wireprobe/companion">The companion on GitHub</a></p>
         <figure>
