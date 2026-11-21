@@ -48,7 +48,7 @@ const siteFoot = (root) => `<footer class="site-foot">
     <div>
       <div class="lockup">${lockup('foot')}</div>
       <p>Free and open source, under the MIT licence. Questions and bug reports go to <a href="${links.issues}">GitHub issues</a>.</p>
-      <p>Wireprobe is an independent project. It is not affiliated with, endorsed by or sponsored by Laravel or Livewire.</p>${config.publisher ? `\n      <p>${config.publisher}</p>` : ''}${config.sponsor.live ? `\n      <p><a href="${config.sponsor.url}">${config.sponsor.label}</a></p>` : ''}
+      <p>Wireprobe is an independent project. It is not affiliated with Laravel or Livewire.</p>${config.publisher ? `\n      <p>${config.publisher}</p>` : ''}${config.sponsor.live ? `\n      <p><a href="${config.sponsor.url}">${config.sponsor.label}</a></p>` : ''}
     </div>
     <div>
       <nav aria-label="More"><a href="${links.docs}">Docs</a><a href="${links.repo}">Extension source</a><a href="${links.companion}">Companion source</a><a href="${links.issues}">Issues</a><a href="${root}privacy/">Privacy</a></nav>
