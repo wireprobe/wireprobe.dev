@@ -1,3 +1,10 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/assets/wireprobe-lockup-dark.svg">
+    <img src="public/assets/wireprobe-lockup.svg" alt="Wireprobe" height="44">
+  </picture>
+</p>
+
 # wireprobe.dev
 
 The site of [Wireprobe](https://github.com/wireprobe/wireprobe), the browser DevTools
@@ -23,7 +30,8 @@ extension for Laravel Livewire. Two pages: what Wireprobe is, and its privacy pa
 | `src/config.mjs` | The things that change: the two store buttons, the links, the footer's optional lines. |
 | `src/privacy.md` | The privacy page's text: a copy of `docs/privacy.md` from the extension's repository. |
 | `src/assets/` | The stylesheet, the heading font with its licence, the captures. Copied to `public/` as they are. |
-| `src/partials/lockup.svg` | The mark with the word Wireprobe. |
+| `src/partials/lockup.svg` | The mark with the word Wireprobe, drawn in the text colour around it, for the pages. |
+| `src/assets/wireprobe-lockup.svg`, `-dark.svg` | The same as files, for light and for dark grounds. |
 | `build.mjs` | Writes `public/`. No dependencies. |
 | `check.mjs` | Checks `public/`. No dependencies. |
 
