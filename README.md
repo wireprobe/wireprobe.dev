@@ -1,8 +1,5 @@
 <p>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="public/assets/wireprobe-lockup-dark.svg">
-    <img src="public/assets/wireprobe-lockup.svg" alt="Wireprobe" height="44">
-  </picture>
+  <img src="public/assets/wireprobe-lockup-any.svg" alt="Wireprobe" height="44">
 </p>
 
 # wireprobe.dev
@@ -32,6 +29,7 @@ extension for Laravel Livewire. Two pages: what Wireprobe is, and its privacy pa
 | `src/assets/` | The stylesheet, the heading font with its licence, the captures. Copied to `public/` as they are. |
 | `src/partials/lockup.svg` | The mark with the word Wireprobe, drawn in the text colour around it, for the pages. |
 | `src/assets/wireprobe-lockup.svg`, `-dark.svg` | The same as files, for light and for dark grounds. |
+| `src/assets/wireprobe-lockup-any.svg` | The same in one file for a ground that may be light or dark, with the word in a middle green. This README's header. |
 | `build.mjs` | Writes `public/`. No dependencies. |
 | `check.mjs` | Checks `public/`. No dependencies. |
 
