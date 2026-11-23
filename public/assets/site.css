@@ -126,7 +126,7 @@ code,pre{font-family:var(--mono)}
 /* Keyboard users can jump the header. */
 .skip{position:absolute;left:-999px;top:8px;background:var(--ground);color:var(--ink);padding:8px 12px;border-radius:6px;border:1px solid var(--line-strong);z-index:2}
 .skip:focus{left:max(20px,env(safe-area-inset-left))}
-/* Two captures in one place, one in front at a time (asked for after the sign-off). The two
+/* Two captures in one place, one in front at a time. The two
    names above the capture are the switch; no script: each name is the label of a radio input. */
 .pick-input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 .pick .tab{position:relative;padding-left:16px;border-left:3px solid var(--line);cursor:pointer}
