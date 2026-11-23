@@ -14,7 +14,8 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ASSETS, pages } from './build.mjs';
+import { ASSETS, ROOT, pages } from './build.mjs';
+import config from './src/config.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'public');
@@ -24,16 +25,16 @@ const walk = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, nam
 
 // 1. public/ matches a fresh build.
 const built = pages();
-const expected = new Set([...Object.keys(built), ...walk(join(here, 'src', ASSETS)).map((f) => join(ASSETS, relative(join(here, 'src', ASSETS), f)))]);
+const copied = [...walk(join(here, 'src', ASSETS)).map((f) => [f, join(ASSETS, relative(join(here, 'src', ASSETS), f))]), ...walk(join(here, 'src', ROOT)).map((f) => [f, relative(join(here, 'src', ROOT), f)])];
+const expected = new Set([...Object.keys(built), ...copied.map(([, path]) => path)]);
 const present = existsSync(out) ? walk(out).map((f) => relative(out, f)) : [];
 for (const path of expected) if (!present.includes(path)) fail(`public/${path} is missing: run node build.mjs`);
 for (const path of present) if (!expected.has(path)) fail(`public/${path} is not part of the build: remove it or add it to the build`);
 for (const [path, html] of Object.entries(built)) {
   if (present.includes(path) && readFileSync(join(out, path), 'utf8') !== html) fail(`public/${path} is stale: run node build.mjs`);
 }
-for (const file of walk(join(here, 'src', ASSETS))) {
-  const path = join(ASSETS, relative(join(here, 'src', ASSETS), file));
-  if (present.includes(path) && !readFileSync(file).equals(readFileSync(join(out, path)))) fail(`public/${path} differs from src/${path}: run node build.mjs`);
+for (const [file, path] of copied) {
+  if (present.includes(path) && !readFileSync(file).equals(readFileSync(join(out, path)))) fail(`public/${path} differs from its file in src/: run node build.mjs`);
 }
 
 // 2–4. What the pages and the stylesheet contain.
@@ -58,6 +59,11 @@ for (const path of present.filter((p) => p.endsWith('.html'))) {
   for (const m of html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g)) (/^(https?:)?\/\//.test(m[1]) ? fail(`${path}: loads ${m[1]} from another origin`) : local(path, m[1]));
   for (const m of html.matchAll(/\b(?:src|srcset)="([^"]+)"/g)) {
     for (const ref of m[1].split(',').map((part) => part.trim().split(/\s+/)[0])) (/^(https?:)?\/\//.test(ref) || ref.startsWith('data:') ? fail(`${path}: loads ${ref.slice(0, 60)} from outside public/`) : local(path, ref));
+  }
+  // The social preview is named by its full address; the file must be the site's own.
+  for (const m of html.matchAll(/<meta property="og:(?:image|url)" content="([^"]+)"/g)) {
+    if (!m[1].startsWith(config.url + '/')) fail(`${path}: ${m[1]} is not an address of this site`);
+    else local(path, m[1].slice(config.url.length));
   }
   if (/\sstyle="/i.test(html)) fail(`${path}: carries an inline style, which the page's own policy would block`);
   if (!/<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">/.test(html)) fail(`${path}: its Content-Security-Policy is missing or has changed`);

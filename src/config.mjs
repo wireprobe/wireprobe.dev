@@ -5,6 +5,9 @@ const REPO = 'https://github.com/wireprobe/wireprobe';
 const COMPANION = 'https://github.com/wireprobe/companion';
 
 export default {
+  // The site's own address, for the few places that must name it in full (the social preview).
+  url: 'https://wireprobe.dev',
+
   links: {
     repo: REPO,
     companion: COMPANION,

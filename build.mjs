@@ -23,7 +23,7 @@ const lockup = (place) => lockupSvg.replaceAll('wp-tile', `wp-tile-${place}`);
 // The wire as the mark draws it, uncropped: 2 units thick, the W between 3 and 13. One unit is 7 px.
 const wire = `<div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>`;
 
-const head = ({ title, description, root }) => `<!doctype html>
+const head = ({ title, description, root, path }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -32,6 +32,19 @@ const head = ({ title, description, root }) => `<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>${title}</title>
 <meta name="description" content="${description}">
+<link rel="icon" href="${root}favicon.ico" sizes="32x32">
+<link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wireprobe">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${config.url}${path}">
+<meta property="og:image" content="${config.url}/assets/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Wireprobe: the Requests tab of the panel and the Timeline, beside the words “See a Livewire app from the inside”.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="${root}assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${root}assets/site.css">
 </head>
@@ -171,7 +184,7 @@ const station = (s) => {
     </section>`;
 };
 
-const landing = () => `${head({ title: 'Wireprobe: DevTools for Livewire', description: 'A free, open-source browser extension that shows a Livewire app from the inside. Empty permissions; nothing leaves your browser.', root: '' })}
+const landing = () => `${head({ title: 'Wireprobe: DevTools for Livewire', description: 'A free, open-source browser extension that shows a Livewire app from the inside. Empty permissions; nothing leaves your browser.', root: '', path: '/' })}
 ${siteHead('')}
 <main id="content">
   <div class="hero">
@@ -238,7 +251,7 @@ export const mirror = (md) => {
 
 const privacy = () => {
   const doc = mirror(readFileSync(src('privacy.md'), 'utf8'));
-  return `${head({ title: `${doc.title} · Wireprobe`, description: 'What Wireprobe reads, what it never does, and what the optional companion package sends.', root: '../' })}
+  return `${head({ title: `${doc.title} · Wireprobe`, description: 'What Wireprobe reads, what it never does, and what the optional companion package sends.', root: '../', path: '/privacy/' })}
 ${siteHead('../')}
 <main id="content">
   <div class="wrap page-top">
@@ -260,7 +273,7 @@ ${siteFoot('../')}`;
 
 // ── the page for an address that does not exist ────────────────────────────────────────────────
 // Served from the site's root by the host, at any depth: its addresses are absolute.
-const lost = () => `${head({ title: 'Not found · Wireprobe', description: 'This page does not exist.', root: '/' })}
+const lost = () => `${head({ title: 'Not found · Wireprobe', description: 'This page does not exist.', root: '/', path: '/' })}
 ${siteHead('/')}
 <main id="content">
   <div class="wrap lost">
@@ -274,6 +287,8 @@ ${siteFoot('/')}`;
 // ── what the site is: every file public/ holds, by path ────────────────────────────────────────
 export const pages = () => ({ 'index.html': landing(), 'privacy/index.html': privacy(), '404.html': lost() });
 export const ASSETS = 'assets';
+// Files served from the site's root as they are (the icon browsers ask for by its old address).
+export const ROOT = 'root';
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = join(here, 'public');
@@ -282,5 +297,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     writeFileSync(join(out, path), html);
   }
   cpSync(src(ASSETS), join(out, ASSETS), { recursive: true });
+  cpSync(src(ROOT), out, { recursive: true });
   console.log(`built ${Object.keys(pages()).length} pages and ${ASSETS}/ into public/`);
 }
