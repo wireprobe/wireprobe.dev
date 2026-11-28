@@ -148,7 +148,7 @@ code,pre{font-family:var(--mono)}
 .pick-input:nth-of-type(2):checked ~ .views .marks label:nth-child(2){color:var(--ink)}
 .pick-input:nth-of-type(1):checked ~ .views .marks label:nth-child(1)::before,
 .pick-input:nth-of-type(2):checked ~ .views .marks label:nth-child(2)::before{background:var(--accent);border-color:var(--accent)}
-/* The name's usage text sits under the footer's links. */
+/* The disclaimer sits under the footer's links. */
 .site-foot nav+.small{margin-top:14px}
 /* The page for an address that does not exist. */
 .lost{padding-block:40px 96px}

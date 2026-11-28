@@ -75,12 +75,10 @@ Headings are set in [Outfit](https://github.com/Outfitio/Outfit-Fonts), weight 6
 SIL Open Font License 1.1. The file is served from the site itself, and its licence text is
 beside it in `assets/fonts/OFL.txt`. Running text and code use the reader's system fonts.
 
-## The name
+## Disclaimer
 
-Wireprobe is this project's name. You are welcome to say that your package, tool or article is
-*compatible with Wireprobe* or *works with Wireprobe*. Please do not call it Wireprobe, or
-present it in a way that suggests it comes from this project. The MIT licence covers the code;
-it does not grant use of the name or of the mark.
+Wireprobe is an independent project and an original work. It is not affiliated with Laravel or
+Livewire.
 
 ## License
 
