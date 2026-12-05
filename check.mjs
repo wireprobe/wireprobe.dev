@@ -11,6 +11,7 @@
 // 3. Nothing is loaded from another origin: every stylesheet, font and image is a file in public/.
 // 4. Every file a page refers to exists.
 // 5. The font's licence is served beside the font.
+// 6. Every page states its own address on this site, once. The not-found page has none.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -55,8 +56,18 @@ for (const path of present.filter((p) => p.endsWith('.html'))) {
     [/<meta[^>]+http-equiv\s*=\s*["']?refresh/i, 'a redirect'],
     [/<base\b/i, 'a base address'],
   ]) if (pattern.test(html)) fail(`${path}: carries ${what}`);
+  // The page's own address. It names this site and makes the browser fetch nothing.
+  const canonical = [...html.matchAll(/<link rel="canonical" href="([^"]*)">/g)].map((m) => m[1]);
+  const address = `${config.url}/${path.replace(/index\.html$/, '')}`;
+  if (path === '404.html') {
+    if (canonical.length) fail(`${path}: states an address, and it has none of its own`);
+  } else if (canonical.length !== 1 || canonical[0] !== address) fail(`${path}: must state its address once, as ${address}`);
   // Everything the browser fetches by itself: stylesheets, preloads, images.
-  for (const m of html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g)) (/^(https?:)?\/\//.test(m[1]) ? fail(`${path}: loads ${m[1]} from another origin`) : local(path, m[1]));
+  for (const m of html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g)) {
+    if (m[0].startsWith('<link rel="canonical" ')) continue;
+    if (/^(https?:)?\/\//.test(m[1])) fail(`${path}: loads ${m[1]} from another origin`);
+    else local(path, m[1]);
+  }
   for (const m of html.matchAll(/\b(?:src|srcset)="([^"]+)"/g)) {
     for (const ref of m[1].split(',').map((part) => part.trim().split(/\s+/)[0])) (/^(https?:)?\/\//.test(ref) || ref.startsWith('data:') ? fail(`${path}: loads ${ref.slice(0, 60)} from outside public/`) : local(path, ref));
   }

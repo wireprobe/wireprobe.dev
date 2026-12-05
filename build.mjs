@@ -23,7 +23,8 @@ const lockup = (place) => lockupSvg.replaceAll('wp-tile', `wp-tile-${place}`);
 // The wire as the mark draws it, uncropped: 2 units thick, the W between 3 and 13. One unit is 7 px.
 const wire = `<div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>`;
 
-const head = ({ title, description, root, path }) => `<!doctype html>
+// `canonical` is off for the one page that has no address of its own.
+const head = ({ title, description, root, path, canonical = true }) => `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -31,7 +32,7 @@ const head = ({ title, description, root, path }) => `<!doctype html>
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <title>${title}</title>
-<meta name="description" content="${description}">
+<meta name="description" content="${description}">${canonical ? `\n<link rel="canonical" href="${config.url}${path}">` : ''}
 <link rel="icon" href="${root}favicon.ico" sizes="32x32">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${root}assets/apple-touch-icon.png">
@@ -273,7 +274,7 @@ ${siteFoot('../')}`;
 
 // ── the page for an address that does not exist ────────────────────────────────────────────────
 // Served from the site's root by the host, at any depth: its addresses are absolute.
-const lost = () => `${head({ title: 'Not found · Wireprobe', description: 'This page does not exist.', root: '/', path: '/' })}
+const lost = () => `${head({ title: 'Not found · Wireprobe', description: 'This page does not exist.', root: '/', path: '/', canonical: false })}
 ${siteHead('/')}
 <main id="content">
   <div class="wrap lost">
