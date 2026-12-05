@@ -3,7 +3,11 @@
 //   node check.mjs                          everything below
 //   node check.mjs --privacy <file>         also compare src/privacy.md with the extension's
 //                                           docs/privacy.md, byte for byte
-//   node check.mjs --links                  also list every address the pages link to
+//   node check.mjs --links                  also list every address the pages link to, with
+//                                           where it leads
+//   node check.mjs --links --extension <dir> --companion <dir>
+//                                           and look for each file and heading those addresses
+//                                           name in a checkout of that repository
 //
 // 1. public/ is exactly what `node build.mjs` writes: no stale page, no stray file.
 // 2. No page carries a script, an inline event handler, an inline style, a frame or a form, and
@@ -103,9 +107,45 @@ if (at !== -1) {
   else console.log(`src/privacy.md is ${canonical}, byte for byte`);
 }
 
+// --links: every outside address, and where it leads. An address into one of the two
+// repositories names a page, a folder, or a file and perhaps a heading in it. Given a checkout
+// (--extension <dir>, --companion <dir>), the folder, the file and the heading must be there.
 if (process.argv.includes('--links')) {
+  const given = (flag) => (process.argv.includes(flag) ? process.argv[process.argv.indexOf(flag) + 1] : null);
+  const repos = [
+    { base: config.links.repo, name: 'the extension\u2019s repository', dir: given('--extension') },
+    { base: config.links.companion, name: 'the companion\u2019s repository', dir: given('--companion') },
+  ];
+  for (const repo of repos) if (repo.dir && !existsSync(join(repo.dir, '.git'))) fail(`--links: ${repo.dir} is not a checkout of ${repo.name}`);
+  // A heading's anchor as GitHub writes it: lower case, punctuation dropped, spaces to hyphens.
+  const anchor = (heading) => heading.replace(/`|\*/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+  const leadsTo = (url) => {
+    const store = config.stores.find((s) => s.live && s.url === url);
+    if (store) return `the listing at ${store.name}: not looked at`;
+    const repo = repos.find((r) => url === r.base || url.startsWith(`${r.base}/`));
+    if (!repo) return 'another site: not looked at';
+    const rest = url.slice(repo.base.length);
+    if (rest === '') return `the page of ${repo.name}`;
+    if (rest === '/issues') return `the issue tracker of ${repo.name}`;
+    if (rest === '/releases') return `the releases of ${repo.name}`;
+    const m = /^\/(blob|tree)\/main\/([^#]+)(?:#(.+))?$/.exec(rest);
+    if (!m) return `an address in ${repo.name} this check does not know: not looked at`;
+    const [, kind, file, heading] = m;
+    const what = `${kind === 'tree' ? 'the folder' : 'the file'} ${file} in ${repo.name}${heading ? `, at the heading #${heading}` : ''}`;
+    if (!repo.dir) return `${what}: not looked for (no checkout given)`;
+    const target = join(repo.dir, file);
+    if (!existsSync(target) || statSync(target).isDirectory() !== (kind === 'tree')) {
+      fail(`${url}: ${repo.dir} has no ${kind === 'tree' ? 'folder' : 'file'} ${file}`);
+      return `${what}: MISSING`;
+    }
+    if (heading && !readFileSync(target, 'utf8').split('\n').some((line) => /^#{1,6}\s/.test(line) && anchor(line.replace(/^#+\s/, '')) === heading)) {
+      fail(`${url}: ${file} has no heading that makes the anchor #${heading}`);
+      return `${what}: the file is there, the heading is MISSING`;
+    }
+    return `${what}: found`;
+  };
   console.log('\nAddresses the pages link to:');
-  for (const [url, from] of [...links].sort()) console.log(`  ${url}\n      from ${[...new Set(from)].join(', ')}`);
+  for (const [url, from] of [...links].sort()) console.log(`  ${url}\n      from ${[...new Set(from)].join(', ')}\n      leads to ${leadsTo(url)}`);
 }
 
 if (failures.length) {

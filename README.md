@@ -61,7 +61,15 @@ The page is that file, word for word. The build understands the Markdown it uses
 (headings, paragraphs, bullet lists, bold, italic, code and links) and stops on anything else,
 so the page cannot drift from the file without someone noticing.
 
-**To see every address the pages link to:** `node check.mjs --links`.
+**To see every address the pages link to,** and where each one leads:
+
+```bash
+node check.mjs --links
+node check.mjs --links --extension /path/to/wireprobe --companion /path/to/companion
+```
+
+With a checkout of each repository, the check also looks for every file and heading the links
+name, and fails if one is missing.
 
 ## The captures
 
