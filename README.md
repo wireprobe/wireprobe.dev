@@ -32,6 +32,7 @@ extension for Laravel Livewire. Two pages: what Wireprobe is, and its privacy pa
 | `src/assets/wireprobe-lockup-any.svg` | The same in one file for a ground that may be light or dark, on a light plate. This README's header. |
 | `build.mjs` | Writes `public/`. No dependencies. |
 | `check.mjs` | Checks `public/`. No dependencies. |
+| `.github/workflows/pages.yml` | Runs the check on every push and pull request, and deploys `public/` from `main`. |
 
 ## Changing something
 
@@ -70,6 +71,12 @@ node check.mjs --links --extension /path/to/wireprobe --companion /path/to/compa
 
 With a checkout of each repository, the check also looks for every file and heading the links
 name, and fails if one is missing.
+
+## Deploying
+
+The site is served by GitHub Pages at `https://wireprobe.dev`. A push to `main` runs
+`node check.mjs` and, when it passes, uploads `public/` as it is committed. Nothing is built at
+deploy, and there is no `CNAME` file: the address is set in the repository's Pages settings.
 
 ## The captures
 

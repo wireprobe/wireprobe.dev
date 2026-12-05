@@ -1,0 +1,61 @@
+name: Pages
+
+# Two jobs.
+#
+# `check` runs on every push and pull request. It needs nothing a fork must not have: no
+# secret, and a token that can only read.
+#
+# `deploy` publishes public/ as it is committed: no build runs here. It runs only in this
+# repository, on main, and only while the repository is public. The site's address is set in
+# the repository's Pages settings, so there is no CNAME file.
+#
+# Every action is pinned to a commit, with its release beside it. A tag can be moved; a commit
+# cannot.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time for a branch. A deployment that has started is left to finish.
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: node check.mjs
+
+  deploy:
+    needs: check
+    if: >-
+      github.repository == 'wireprobe/wireprobe.dev'
+      && github.ref == 'refs/heads/main'
+      && github.event_name != 'pull_request'
+      && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: public
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
