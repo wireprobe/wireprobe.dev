@@ -14,7 +14,7 @@ page — and verifying it requires only the manifest.
   comes from the Livewire app in the tab you are inspecting, via Livewire's
   own public JavaScript APIs, and it never leaves your machine.
 - **Panel settings stay on your machine.** Split positions, filters, the
-  timestamp format and the theme override live in the panel page's own web
+  timestamp format and the theme you chose live in the panel page's own web
   storage. That needs no extension permission, and it holds settings only —
   never anything captured from your page.
 - **The on-page outline is ours, not yours.** Highlight and Locate draw
@@ -103,6 +103,6 @@ payload contract, ignores what does not match, and reads nothing larger
 than 128 KB. The panel tells you when the data came from an environment
 that is not `local`.
 
-The package's README has the full account, and it is the place to read
-before enabling it anywhere but your own machine:
-[What is sent, and what is not](https://github.com/wireprobe/companion#what-is-sent-and-what-is-not).
+The package's documentation has the full account, and it is the place to
+read before enabling it anywhere but your own machine:
+[What is sent, and what is not](https://github.com/wireprobe/companion/blob/main/docs/what-is-sent.md).
