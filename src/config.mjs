@@ -22,7 +22,7 @@ export default {
   // The two store buttons. Each store goes live on its own: set `live: true` and its listing's
   // address. While a store is not live its button says "in review" and links nowhere.
   stores: [
-    { name: 'Chrome Web Store', add: 'Add to Chrome', live: false, url: '' },
+    { name: 'Chrome Web Store', add: 'Add to Chrome', live: true, url: 'https://chromewebstore.google.com/detail/dhilkkojoefhemjjpbfgimelhdkiikbe' },
     { name: 'Firefox Add-ons', add: 'Add to Firefox', live: false, url: '' },
   ],
 
