@@ -23,7 +23,7 @@ export default {
   // address. While a store is not live its button says "in review" and links nowhere.
   stores: [
     { name: 'Chrome Web Store', add: 'Add to Chrome', live: true, url: 'https://chromewebstore.google.com/detail/dhilkkojoefhemjjpbfgimelhdkiikbe' },
-    { name: 'Firefox Add-ons', add: 'Add to Firefox', live: false, url: '' },
+    { name: 'Firefox Add-ons', add: 'Add to Firefox', live: true, url: 'https://addons.mozilla.org/firefox/addon/wireprobe/' },
   ],
 
   // The year in the footer's copyright line.
