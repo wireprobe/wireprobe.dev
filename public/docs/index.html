@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Documentation · Wireprobe</title>
-<meta name="description" content="Wireprobe’s documentation: installing the extension, each tab of the panel, the optional companion package, and guides to reading its numbers.">
+<title>Wireprobe docs: inspect and debug Livewire 3 and 4 apps</title>
+<meta name="description" content="Install the Wireprobe browser extension, learn each tab of its DevTools panel, add the optional companion package, and use the guides to read its numbers.">
 <link rel="canonical" href="https://wireprobe.dev/docs/">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wireprobe">
-<meta property="og:title" content="Documentation · Wireprobe">
-<meta property="og:description" content="Wireprobe’s documentation: installing the extension, each tab of the panel, the optional companion package, and guides to reading its numbers.">
+<meta property="og:title" content="Wireprobe docs: inspect and debug Livewire 3 and 4 apps">
+<meta property="og:description" content="Install the Wireprobe browser extension, learn each tab of its DevTools panel, add the optional companion package, and use the guides to read its numbers.">
 <meta property="og:url" content="https://wireprobe.dev/docs/">
 <meta property="og:image" content="https://wireprobe.dev/assets/social.png">
 <meta property="og:image:width" content="1280">
@@ -33,36 +33,36 @@
 <main id="content">
   <div class="wrap page-top">
     <h1>Documentation</h1>
-    <p>Wireprobe’s documentation: installing the extension, each tab of the panel, the optional companion package, and guides to reading its numbers.</p>
+    <p>Install the Wireprobe browser extension, learn each tab of its DevTools panel, add the optional companion package, and use the guides to read its numbers.</p>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
   <div class="wrap">
     <section class="sheet">
       <h2 class="where">The extension</h2>
-      <ul class="pages"><li><a href="../docs/installation/">Installation</a><p>Install Wireprobe in Chrome, Edge or Firefox: browser support, the stores, release archives, and building and loading from source.</p></li>
-<li><a href="../docs/getting-started/">Getting started</a><p>How Wireprobe detects Livewire, where its DevTools panel is, what survives a navigation, and how to move between the tabs.</p></li>
-<li><a href="../docs/components/">Components</a><p>The Components tab: the Livewire component tree, live state and uncommitted values, refreshing, calling a method, and Alpine scopes.</p></li>
-<li><a href="../docs/events/">Events</a><p>The Events tab: every Livewire event and DOM CustomEvent on the page, where each came from, firing one again, filtering and clearing.</p></li>
-<li><a href="../docs/timeline/">Timeline</a><p>The Timeline tab: commits on Livewire 3, and actions, skips and cancellations on Livewire 4, with filters and clearing.</p></li>
-<li><a href="../docs/requests/">Requests</a><p>The Requests tab: each Livewire request from four sides: what it was, what changed, what the server did, and what came back.</p></li>
-<li><a href="../docs/server/">Server</a><p>The Server tab: database queries, lifecycle timings and effects for each response, from the optional companion package.</p></li>
-<li><a href="../docs/diagnostics/">Diagnostics</a><p>The Diagnostics tab: what the panel knows about the page, the extension, the companion and its own connection.</p></li>
-<li><a href="../docs/keyboard/">Keyboard navigation</a><p>Keyboard navigation in the Wireprobe panel: moving through the lists and opening a row’s details without the mouse.</p></li>
-<li><a href="../docs/troubleshooting/">Troubleshooting</a><p>What to do about a gray icon, a panel that does not connect, a missing component or an empty Server tab, and how to report a bug.</p></li>
-<li><a href="../privacy/">Privacy</a><p>What Wireprobe reads, what it never does, and what the optional companion package sends.</p></li></ul>
+      <ul class="pages"><li><a href="../docs/installation/">Installation</a><p>Install the Wireprobe DevTools extension for Livewire from the Chrome Web Store or Firefox Add-ons, from a release archive, or by building it from source.</p></li>
+<li><a href="../docs/getting-started/">Getting started</a><p>How Wireprobe detects Livewire on a page, where its panel is in DevTools, what survives a navigation, and how to move between the tabs.</p></li>
+<li><a href="../docs/components/">Components</a><p>The Components tab: the Livewire component tree with live state and uncommitted values. Find a component, refresh it, call a method, read Alpine scopes.</p></li>
+<li><a href="../docs/events/">Events</a><p>The Events tab lists every Livewire event and DOM CustomEvent the page produced, with the component behind each. Fire one again, filter the list, or clear it.</p></li>
+<li><a href="../docs/timeline/">Timeline</a><p>The Timeline tab shows commits, morphs, events and Livewire 4 actions in one stream: what ran, whether it finished, failed or was skipped, and how long it took.</p></li>
+<li><a href="../docs/requests/">Requests</a><p>The Requests tab shows each Livewire request from four sides: what it was, what changed, what the server did, and what came back.</p></li>
+<li><a href="../docs/server/">Server</a><p>The Server tab shows the database queries, lifecycle timings and effects of each response, measured by the optional companion package.</p></li>
+<li><a href="../docs/diagnostics/">Diagnostics</a><p>The Diagnostics tab: the Livewire and Alpine versions detected, the extension, the companion, runtime coverage and the connection log, ready for a bug report.</p></li>
+<li><a href="../docs/keyboard/">Keyboard navigation</a><p>Use the Wireprobe panel without the mouse: getting into a list, moving through its rows, and how the detail follows the cursor.</p></li>
+<li><a href="../docs/troubleshooting/">Troubleshooting</a><p>What to do about a gray toolbar icon, a panel that does not connect, a missing component or an empty Server tab, and how to report a bug.</p></li>
+<li><a href="../privacy/">Privacy</a><p>What Wireprobe reads, what it never does, and what the optional companion package sends. No network requests of its own, no telemetry, empty permissions.</p></li></ul>
     </section>
     <section class="sheet">
       <h2 class="where">The companion</h2>
-      <ul class="pages"><li><a href="../docs/companion/">The companion package</a><p>The Wireprobe companion, an optional Laravel package: what it adds to the panel, how the panel behaves without it, installing it, and versions.</p></li>
-<li><a href="../docs/companion/gate/">The gate</a><p>Outside the local environment the companion sends its payload only for requests that pass a Laravel gate, viewWireprobe, which your application defines.</p></li>
+      <ul class="pages"><li><a href="../docs/companion/">The companion package</a><p>The Wireprobe companion is an optional Laravel package. What it adds to the panel, how the panel behaves without it, how to install it, and its versions.</p></li>
+<li><a href="../docs/companion/gate/">The gate</a><p>Outside the local environment the companion sends its data only for requests that pass a Laravel gate, viewWireprobe, which your application defines.</p></li>
 <li><a href="../docs/companion/what-is-sent/">What is sent, and what is not</a><p>What the Wireprobe companion puts in a response and what it leaves out. Read it before enabling the package anywhere but your own machine.</p></li>
-<li><a href="../docs/companion/limits/">Limits</a><p>What the Wireprobe companion adds to each request it measures, and the cap on every list it sends.</p></li>
+<li><a href="../docs/companion/limits/">Limits</a><p>The time the Wireprobe companion adds to each request it measures, the size limit of what it sends, and what is cut first when a payload is too large.</p></li>
 <li><a href="../docs/companion/troubleshooting/">Troubleshooting</a><p>The companion is installed and the Server tab stays empty: the command to run first, each answer it gives, and what to do about it.</p></li></ul>
     </section>
     <section class="sheet">
       <h2 class="where">Guides</h2>
-      <ul class="pages"><li><a href="../guides/reading-the-queries-view/">Reading the Queries view</a><ul class="tags" aria-label="Tags"><li>queries</li><li>debugging</li></ul><p>A guide to the Queries view of Wireprobe’s Server tab: statements and their variants, the N+1 and repeated-query labels, and a worked fix.</p></li>
-<li><a href="../guides/reading-the-performance-view/">Reading the Performance view</a><ul class="tags" aria-label="Tags"><li>performance</li></ul><p>A guide to the Performance view of Wireprobe’s Server tab: the lifecycle phases, the view inside Render, totals, memory, and a worked fix.</p></li></ul>
+      <ul class="pages"><li><a href="../guides/livewire-n-plus-one-queries/">Reading the Queries view</a><ul class="tags" aria-label="Tags"><li>queries</li><li>debugging</li></ul><p>How to find N+1 and repeated queries in a Livewire app: read each statement, its variants and where it first ran in Wireprobe’s Server tab, then a worked fix.</p></li>
+<li><a href="../guides/slow-livewire-components/">Reading the Performance view</a><ul class="tags" aria-label="Tags"><li>performance</li><li>debugging</li></ul><p>How to find where a slow Livewire component spends its server time: lifecycle phases, the view inside Render, totals and memory in Wireprobe, then a worked fix.</p></li></ul>
     </section>
   </div>
 </main>

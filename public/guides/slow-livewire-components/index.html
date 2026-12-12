@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Server time and memory in Livewire · Wireprobe guides</title>
-<meta name="description" content="A guide to the Performance view of Wireprobe’s Server tab: the lifecycle phases, the view inside Render, totals, memory, and a worked fix.">
-<link rel="canonical" href="https://wireprobe.dev/guides/reading-the-performance-view/">
+<title>Find what makes a Livewire component slow · Wireprobe</title>
+<meta name="description" content="How to find where a slow Livewire component spends its server time: lifecycle phases, the view inside Render, totals and memory in Wireprobe, then a worked fix.">
+<link rel="canonical" href="https://wireprobe.dev/guides/slow-livewire-components/">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wireprobe">
-<meta property="og:title" content="Server time and memory in Livewire · Wireprobe guides">
-<meta property="og:description" content="A guide to the Performance view of Wireprobe’s Server tab: the lifecycle phases, the view inside Render, totals, memory, and a worked fix.">
-<meta property="og:url" content="https://wireprobe.dev/guides/reading-the-performance-view/">
+<meta property="og:title" content="Find what makes a Livewire component slow · Wireprobe">
+<meta property="og:description" content="How to find where a slow Livewire component spends its server time: lifecycle phases, the view inside Render, totals and memory in Wireprobe, then a worked fix.">
+<meta property="og:url" content="https://wireprobe.dev/guides/slow-livewire-components/">
 <meta property="og:image" content="https://wireprobe.dev/assets/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -34,7 +34,7 @@
   <div class="wrap doc-top">
     <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../guides/">Guides</a></li></ol></nav>
     <h1>Reading the Performance view</h1>
-    <ul class="tags" aria-label="Tags"><li>performance</li></ul>
+    <ul class="tags" aria-label="Tags"><li>performance</li><li>debugging</li></ul>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
   <div class="wrap docs">
@@ -46,7 +46,7 @@
         <p class="group">The companion</p>
         <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
         <p class="group">Guides</p>
-        <ul><li><a href="../../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="#content" aria-current="page">Reading the Performance view</a></li></ul>
+        <ul><li><a href="../../guides/livewire-n-plus-one-queries/">Reading the Queries view</a></li><li><a href="#content" aria-current="page">Reading the Performance view</a></li></ul>
         <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
       </div>
     </nav>
@@ -248,7 +248,7 @@ time.</p>
 with it: one execution, <code>where &quot;ships&quot;.&quot;id&quot; in (1, 2, 3, 4, 5, 6)</code>, its origin now the line in
 <code>render()</code> that fetches the voyages. The page's <strong>Queries</strong> figure went from 32 to 21.</p>
       </div>
-      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../guides/reading-the-queries-view/"><span>Previous</span><b>Reading the Queries view</b></a></nav>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../guides/livewire-n-plus-one-queries/"><span>Previous</span><b>Reading the Queries view</b></a></nav>
       <p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/guides/performance.md"><code>docs/guides/performance.md</code></a> in the companion’s repository.</p>
     </article>
   </div>

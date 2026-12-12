@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>Guides · Wireprobe</title>
-<meta name="description" content="Guides to finding slow queries and slow components in a Livewire app with Wireprobe and its companion package.">
+<title>Livewire debugging guides: queries and performance · Wireprobe</title>
+<meta name="description" content="Step-by-step guides to finding N+1 queries, repeated queries and slow components in a Livewire app, with Wireprobe and its companion package.">
 <link rel="canonical" href="https://wireprobe.dev/guides/">
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wireprobe">
-<meta property="og:title" content="Guides · Wireprobe">
-<meta property="og:description" content="Guides to finding slow queries and slow components in a Livewire app with Wireprobe and its companion package.">
+<meta property="og:title" content="Livewire debugging guides: queries and performance · Wireprobe">
+<meta property="og:description" content="Step-by-step guides to finding N+1 queries, repeated queries and slow components in a Livewire app, with Wireprobe and its companion package.">
 <meta property="og:url" content="https://wireprobe.dev/guides/">
 <meta property="og:image" content="https://wireprobe.dev/assets/social.png">
 <meta property="og:image:width" content="1280">
@@ -33,14 +33,14 @@
 <main id="content">
   <div class="wrap page-top">
     <h1>Guides</h1>
-    <p>Guides to finding slow queries and slow components in a Livewire app with Wireprobe and its companion package.</p>
+    <p>Step-by-step guides to finding N+1 queries, repeated queries and slow components in a Livewire app, with Wireprobe and its companion package.</p>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
   <div class="wrap">
     <section class="sheet">
       <h2 class="where">Guides</h2>
-      <ul class="pages"><li><a href="../guides/reading-the-queries-view/">Reading the Queries view</a><ul class="tags" aria-label="Tags"><li>queries</li><li>debugging</li></ul><p>A guide to the Queries view of Wireprobe’s Server tab: statements and their variants, the N+1 and repeated-query labels, and a worked fix.</p></li>
-<li><a href="../guides/reading-the-performance-view/">Reading the Performance view</a><ul class="tags" aria-label="Tags"><li>performance</li></ul><p>A guide to the Performance view of Wireprobe’s Server tab: the lifecycle phases, the view inside Render, totals, memory, and a worked fix.</p></li></ul>
+      <ul class="pages"><li><a href="../guides/livewire-n-plus-one-queries/">Reading the Queries view</a><ul class="tags" aria-label="Tags"><li>queries</li><li>debugging</li></ul><p>How to find N+1 and repeated queries in a Livewire app: read each statement, its variants and where it first ran in Wireprobe’s Server tab, then a worked fix.</p></li>
+<li><a href="../guides/slow-livewire-components/">Reading the Performance view</a><ul class="tags" aria-label="Tags"><li>performance</li><li>debugging</li></ul><p>How to find where a slow Livewire component spends its server time: lifecycle phases, the view inside Render, totals and memory in Wireprobe, then a worked fix.</p></li></ul>
     </section>
   </div>
 </main>

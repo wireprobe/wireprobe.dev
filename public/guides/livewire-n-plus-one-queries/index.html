@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<title>N+1 and repeated queries in Livewire · Wireprobe guides</title>
-<meta name="description" content="A guide to the Queries view of Wireprobe’s Server tab: statements and their variants, the N+1 and repeated-query labels, and a worked fix.">
-<link rel="canonical" href="https://wireprobe.dev/guides/reading-the-queries-view/">
+<title>Find N+1 and repeated queries in Livewire · Wireprobe</title>
+<meta name="description" content="How to find N+1 and repeated queries in a Livewire app: read each statement, its variants and where it first ran in Wireprobe’s Server tab, then a worked fix.">
+<link rel="canonical" href="https://wireprobe.dev/guides/livewire-n-plus-one-queries/">
 <link rel="icon" href="../../favicon.ico" sizes="32x32">
 <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wireprobe">
-<meta property="og:title" content="N+1 and repeated queries in Livewire · Wireprobe guides">
-<meta property="og:description" content="A guide to the Queries view of Wireprobe’s Server tab: statements and their variants, the N+1 and repeated-query labels, and a worked fix.">
-<meta property="og:url" content="https://wireprobe.dev/guides/reading-the-queries-view/">
+<meta property="og:title" content="Find N+1 and repeated queries in Livewire · Wireprobe">
+<meta property="og:description" content="How to find N+1 and repeated queries in a Livewire app: read each statement, its variants and where it first ran in Wireprobe’s Server tab, then a worked fix.">
+<meta property="og:url" content="https://wireprobe.dev/guides/livewire-n-plus-one-queries/">
 <meta property="og:image" content="https://wireprobe.dev/assets/social.png">
 <meta property="og:image:width" content="1280">
 <meta property="og:image:height" content="640">
@@ -46,7 +46,7 @@
         <p class="group">The companion</p>
         <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
         <p class="group">Guides</p>
-        <ul><li><a href="#content" aria-current="page">Reading the Queries view</a></li><li><a href="../../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul><li><a href="#content" aria-current="page">Reading the Queries view</a></li><li><a href="../../guides/slow-livewire-components/">Reading the Performance view</a></li></ul>
         <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
       </div>
     </nav>
@@ -328,7 +328,7 @@ from a median 1.61 ms to 1.20 ms over five runs each. Six ships on SQLite is a s
 count is what scales. The N+1 is one query per ship; the fix is two queries whatever the number
 of ships.</p>
       </div>
-      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../docs/companion/troubleshooting/"><span>Previous</span><b>Troubleshooting</b></a><a class="next" href="../../guides/reading-the-performance-view/"><span>Next</span><b>Reading the Performance view</b></a></nav>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../docs/companion/troubleshooting/"><span>Previous</span><b>Troubleshooting</b></a><a class="next" href="../../guides/slow-livewire-components/"><span>Next</span><b>Reading the Performance view</b></a></nav>
       <p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/guides/queries.md"><code>docs/guides/queries.md</code></a> in the companion’s repository.</p>
     </article>
   </div>
