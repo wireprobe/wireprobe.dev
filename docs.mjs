@@ -2,10 +2,13 @@
 // into the pieces build.mjs puts on a page. One dependency, `marked`, which reads the Markdown;
 // the HTML is written here.
 //
-// A page is its file, word for word. Two things change on the way:
+// A page is its file, word for word. Four things change on the way:
 //   - a link to another documentation file, in either repository, becomes the address of that
 //     page on this site, with the heading it names;
-//   - a capture is served from this site, with its size stated.
+//   - a capture is served from this site, with its size stated, and is a link to its own file;
+//   - a heading is followed by a # that links to it;
+//   - the line that says which documentation a file is part of is left out: on the site the
+//     list of pages beside the text says so.
 // The build knows the Markdown the files use today and stops on anything else, so a page cannot
 // show something the stylesheet has no rule for.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -111,6 +114,9 @@ const link = (from, href) => {
   return toPage(from, from.repo, target, hash, href);
 };
 
+// The line a file opens with to say where it belongs, on GitHub, where no list stands beside it.
+const PART_OF = /^Part of the \[[^\]]+\]\(\.\.\/README\.md\) documentation\.$/;
+
 // ── Markdown to HTML ───────────────────────────────────────────────────────────────────────────
 // Thirteen kinds of block and inline, which is what the files use. Anything else stops the build.
 const unknown = (page, t) => new Error(`docs/${page.file}: ${t.type === 'html' ? 'raw HTML' : `a ${t.type}`} is not something this build has a style for: ${JSON.stringify((t.raw ?? '').slice(0, 60))}`);
@@ -122,15 +128,20 @@ export const render = (page) => {
   const headings = [];
   let heading = '';
 
-  const image = (t) => {
+  const shot = (t) => {
     const target = imageTarget(page, t.href);
     const copy = join(DOCS, page.repo, target);
     if (!existsSync(copy)) throw new Error(`src/docs/${page.repo}/${target} is missing: run node sync.mjs`);
     const size = webpSize(readFileSync(copy));
     if (!size) throw new Error(`src/docs/${page.repo}/${target}: its size cannot be read`);
     // Every capture is taken at twice the size it is shown at.
-    return `<img src="${root}${publicImage(page.repo, target)}" width="${Math.round(size.width / 2)}" height="${Math.round(size.height / 2)}" alt="${esc(t.text)}" loading="lazy">`;
+    const src = `${root}${publicImage(page.repo, target)}`;
+    return { src, img: `<img src="${src}" width="${Math.round(size.width / 2)}" height="${Math.round(size.height / 2)}" alt="${esc(t.text)}" loading="lazy">` };
   };
+  const image = (t) => shot(t).img;
+  // A capture on a line of its own is a figure, and a link to its file: at full size the panel's
+  // own text is readable, which on a phone it is not.
+  const figure = (t) => `<figure><a href="${shot(t).src}">${shot(t).img}</a></figure>`;
   const inline = (tokens) =>
     tokens
       .map((t) => {
@@ -161,9 +172,12 @@ export const render = (page) => {
           const id = anchor(t.text);
           if (!id || headings.some((h) => h.id === id)) throw new Error(`docs/${page.file}: two headings make the anchor #${id}`);
           headings.push({ depth: t.depth, id, html: inline(t.tokens) });
-          return `<h${t.depth} id="${id}">${inline(t.tokens)}</h${t.depth}>`;
+          // The # after a heading is its own address, for the pointer; the list above the text
+          // serves the keyboard.
+          return `<h${t.depth} id="${id}">${inline(t.tokens)} <a class="hash" href="#${id}" aria-hidden="true" tabindex="-1">#</a></h${t.depth}>`;
         }
-        if (t.type === 'paragraph') return t.tokens.length === 1 && t.tokens[0].type === 'image' ? `<figure>${image(t.tokens[0])}</figure>` : `<p>${inline(t.tokens)}</p>`;
+        if (t.type === 'paragraph' && top && PART_OF.test(t.raw.trim())) return '';
+        if (t.type === 'paragraph') return t.tokens.length === 1 && t.tokens[0].type === 'image' ? figure(t.tokens[0]) : `<p>${inline(t.tokens)}</p>`;
         // The words of a list item that has no blank line in it.
         if (t.type === 'text' && !top) return inline(t.tokens);
         if (t.type === 'list') {

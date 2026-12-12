@@ -31,21 +31,34 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../docs/">Documentation</a></li><li>The extension</li></ol></nav>
     <h1>Troubleshooting</h1>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">The extension</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../docs/installation/">Installation</a></li><li><a href="../../docs/getting-started/">Getting started</a></li><li><a href="../../docs/components/">Components</a></li><li><a href="../../docs/events/">Events</a></li><li><a href="../../docs/timeline/">Timeline</a></li><li><a href="../../docs/requests/">Requests</a></li><li><a href="../../docs/server/">Server</a></li><li><a href="../../docs/diagnostics/">Diagnostics</a></li><li><a href="../../docs/keyboard/">Keyboard navigation</a></li><li><a href="#content" aria-current="page">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="../../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-toolbar-icon-stays-gray">The toolbar icon stays gray</a></li><li><a href="#the-panel-says-page-inaccessible-or-not-connected">The panel says &quot;page inaccessible or not connected&quot;</a></li><li><a href="#the-panel-shows-connecting-or-disconnected--reconnecting">The panel shows &quot;Connecting…&quot; or &quot;Disconnected — reconnecting…&quot;</a></li><li><a href="#a-component-i-expected-is-missing">A component I expected is missing</a></li><li><a href="#installed-but-the-server-tab-stays-empty">Installed, but the Server tab stays empty</a></li><li><a href="#events-seem-missing-after-a-reload">Events seem missing after a reload</a></li><li><a href="#diagnostics-says-the-livewire-release-is-not-identified">Diagnostics says the Livewire release is &quot;not identified&quot;</a></li><li><a href="#a-feature-in-the-docs-does-not-appear-in-my-panel">A feature in the docs does not appear in my panel</a></li><li><a href="#reporting-bugs">Reporting bugs</a></li></ul></nav>
       <div class="prose">
-<h2 id="the-toolbar-icon-stays-gray">The toolbar icon stays gray</h2>
+<h2 id="the-toolbar-icon-stays-gray">The toolbar icon stays gray <a class="hash" href="#the-toolbar-icon-stays-gray" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li>The page has no Livewire on it, or Livewire hasn't initialized (yet).</li>
 <li>The page runs <strong>Livewire v2 or older</strong> — Wireprobe detects this and the
 panel shows &quot;unsupported&quot;, but no features are available for v2.</li>
 <li>The page is one the browser doesn't allow extensions to touch
 (<code>chrome://…</code>, <code>about:…</code>, the extension stores, PDF viewers).</li></ul>
-<h2 id="the-panel-says-page-inaccessible-or-not-connected">The panel says &quot;page inaccessible or not connected&quot;</h2>
+<h2 id="the-panel-says-page-inaccessible-or-not-connected">The panel says &quot;page inaccessible or not connected&quot; <a class="hash" href="#the-panel-says-page-inaccessible-or-not-connected" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Nothing of Wireprobe is listening in that tab. The message is about the
 extension's connection to the page and says nothing about your app — an
 expired login or a failing Livewire request looks quite different, and shows
@@ -59,7 +72,7 @@ common one during development, and the one <strong>Retry</strong> cannot fix.</l
 <p>For the first two: make sure a normal web page is loaded, then click
 <strong>Retry</strong>, which appears in the panel's top bar beside that message
 (navigating the tab also resets this state automatically).</p>
-<h3 id="after-reloading-the-extension">After reloading the extension</h3>
+<h3 id="after-reloading-the-extension">After reloading the extension <a class="hash" href="#after-reloading-the-extension" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Reloading an extension orphans the content scripts already injected into open
 tabs. The old ones are still in the page but no longer belong to the live
 extension, and browsers do not inject the new ones into tabs that are already
@@ -72,11 +85,11 @@ you want to inspect, then DevTools.</p>
 <p>Wireprobe cannot re-inject for you — that needs the <code>scripting</code> permission,
 and Wireprobe ships with an empty permission list on purpose. See
 <a href="../../privacy/">Privacy</a>.</p>
-<h2 id="the-panel-shows-connecting-or-disconnected--reconnecting">The panel shows &quot;Connecting…&quot; or &quot;Disconnected — reconnecting…&quot;</h2>
+<h2 id="the-panel-shows-connecting-or-disconnected--reconnecting">The panel shows &quot;Connecting…&quot; or &quot;Disconnected — reconnecting…&quot; <a class="hash" href="#the-panel-shows-connecting-or-disconnected--reconnecting" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Transient — Wireprobe reconnects on its own with backoff, including after
 the browser suspends the extension's background process. If it persists for
 more than a few seconds on a normal page, reload the tab.</p>
-<h2 id="a-component-i-expected-is-missing">A component I expected is missing</h2>
+<h2 id="a-component-i-expected-is-missing">A component I expected is missing <a class="hash" href="#a-component-i-expected-is-missing" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Livewire puts a <code>wire:id</code> attribute on the outer element of each of its
 components, and Wireprobe lists one row for each. The <strong>Page scan</strong> line,
 directly under the component count, reports how many of those elements the
@@ -101,7 +114,7 @@ to show one component.</p>
 <p>To check the page yourself, in the browser console:</p>
 <pre data-lang="js"><code>document.querySelectorAll('[wire\\:id]').length</code></pre>
 <p>If that number is larger than the one Wireprobe shows, it is a bug.</p>
-<h2 id="installed-but-the-server-tab-stays-empty">Installed, but the Server tab stays empty</h2>
+<h2 id="installed-but-the-server-tab-stays-empty">Installed, but the Server tab stays empty <a class="hash" href="#installed-but-the-server-tab-stays-empty" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The <strong>Server</strong> tab fills in when a response carries data from the optional
 <a href="../../docs/companion/">companion package</a>. If you installed the package and the tab
 still reads <em>No companion response observed on this page</em>, the extension
@@ -139,12 +152,12 @@ extension</em> means the package is newer than the extension; update the
 extension. <em>not read</em> means a payload was larger than the extension reads.</p>
 <p>The package's documentation covers each of these in full:
 <a href="../../docs/companion/troubleshooting/">Troubleshooting</a>.</p>
-<h2 id="events-seem-missing-after-a-reload">Events seem missing after a reload</h2>
+<h2 id="events-seem-missing-after-a-reload">Events seem missing after a reload <a class="hash" href="#events-seem-missing-after-a-reload" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>A full page reload starts a fresh session: the panel replaces its state with
 the new page's activity and notes <code>session replaced</code> in the connection log.
 Activity from before the reload belongs to the previous session and is
 intentionally cleared.</p>
-<h2 id="diagnostics-says-the-livewire-release-is-not-identified">Diagnostics says the Livewire release is &quot;not identified&quot;</h2>
+<h2 id="diagnostics-says-the-livewire-release-is-not-identified">Diagnostics says the Livewire release is &quot;not identified&quot; <a class="hash" href="#diagnostics-says-the-livewire-release-is-not-identified" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The release is worked out from the byte length of the bundle your app loaded,
 which the browser records for every request it makes. The row says which of
 three things happened, and they have different causes:</p>
@@ -165,14 +178,14 @@ Network panel, tick <strong>Disable cache</strong>, and reload.</p>
 arrived and no release Wireprobe knows ships it. Almost always a Livewire
 release newer than the version of Wireprobe you installed. Nothing is broken —
 the panel declines to guess a nearby release rather than name the wrong one.</p>
-<h2 id="a-feature-in-the-docs-does-not-appear-in-my-panel">A feature in the docs does not appear in my panel</h2>
+<h2 id="a-feature-in-the-docs-does-not-appear-in-my-panel">A feature in the docs does not appear in my panel <a class="hash" href="#a-feature-in-the-docs-does-not-appear-in-my-panel" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Open <strong>Diagnostics</strong> and look at <strong>Runtime coverage</strong> first.</p>
 <p>Wireprobe works with every Livewire 3.x and 4.x release, but not every release
 provides everything it reads. Where one does not, the feature is absent rather
 than broken, and that section names it — for example <em>morph durations: this
 runtime does not report when a morph completes</em>, which is what you see on
 Livewire below 3.5.11.</p>
-<h2 id="reporting-bugs">Reporting bugs</h2>
+<h2 id="reporting-bugs">Reporting bugs <a class="hash" href="#reporting-bugs" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Bugs are reported at
 <a href="https://github.com/wireprobe/wireprobe/issues">github.com/wireprobe/wireprobe/issues</a>;
 the panel links there from <strong>Diagnostics</strong>, under Extension. A security
@@ -186,9 +199,10 @@ pages you visited, so it is safe to paste in public; add a path yourself if
 it matters. See <a href="../../docs/diagnostics/">Diagnostics</a> for what each row means.</p>
 <p>Wireprobe never writes errors to your page's console — if you see one
 mentioning Wireprobe, that alone is a bug worth reporting.</p>
-<p class="source">This page is <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/troubleshooting.md"><code>docs/troubleshooting.md</code></a> in the extension’s repository.</p>
       </div>
-    </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../docs/keyboard/"><span>Previous</span><b>Keyboard navigation</b></a><a class="next" href="../../docs/companion/"><span>Next</span><b>The companion package</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/troubleshooting.md"><code>docs/troubleshooting.md</code></a> in the extension’s repository.</p>
+    </article>
   </div>
 </main>
 <footer class="site-foot">

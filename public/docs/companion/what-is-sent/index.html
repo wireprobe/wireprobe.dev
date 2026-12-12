@@ -31,20 +31,32 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../../docs/">Documentation</a></li><li><a href="../../../docs/companion/">The companion</a></li></ol></nav>
     <h1>What is sent, and what is not</h1>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">The companion</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../../docs/installation/">Installation</a></li><li><a href="../../../docs/getting-started/">Getting started</a></li><li><a href="../../../docs/components/">Components</a></li><li><a href="../../../docs/events/">Events</a></li><li><a href="../../../docs/timeline/">Timeline</a></li><li><a href="../../../docs/requests/">Requests</a></li><li><a href="../../../docs/server/">Server</a></li><li><a href="../../../docs/diagnostics/">Diagnostics</a></li><li><a href="../../../docs/keyboard/">Keyboard navigation</a></li><li><a href="../../../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../../docs/companion/">The companion package</a></li><li><a href="../../../docs/companion/gate/">The gate</a></li><li><a href="#content" aria-current="page">What is sent, and what is not</a></li><li><a href="../../../docs/companion/limits/">Limits</a></li><li><a href="../../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../../../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="../../../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="../../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#where-it-goes">Where it goes</a></li><li><a href="#what-it-carries">What it carries</a></li><li><a href="#what-it-leaves-out">What it leaves out</a></li><li><a href="#what-is-still-exposed">What is still exposed</a></li><li><a href="#what-it-cannot-see">What it cannot see</a></li></ul></nav>
       <div class="prose">
-<p>Part of the <a href="https://github.com/wireprobe/companion/blob/main/README.md">Wireprobe companion</a> documentation.</p>
 <p>Read this page before enabling the package anywhere but your own machine.
 <strong><a href="../../../docs/companion/gate/">The gate</a> decides who receives the payload, and nearly everything the request did
 is sent to whoever it admits.</strong> Nothing below is a filter that makes the payload safe to show
 to a visitor. What keeps it from visitors is the gate.</p>
-<h2 id="where-it-goes">Where it goes</h2>
+<h2 id="where-it-goes">Where it goes <a class="hash" href="#where-it-goes" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The package adds its payload to the response, in one of two places:</p>
 <ul><li>In a <strong>Livewire update</strong>, as a <code>__wireprobe</code> key at the end of the JSON response.</li>
 <li>In a <strong>full page load</strong>, as a <code>&lt;script type=&quot;application/json&quot; data-wireprobe&gt;</code> block before
@@ -56,7 +68,7 @@ or a 304), because a CDN would hand one developer's payload to every later visit
 marks the response as cacheable after the payload was added, the package removes the payload
 again. It checks twice before the response is sent: as the response leaves the last middleware,
 and at Laravel's <code>RequestHandled</code> event. The package never changes your cache headers.</p>
-<h2 id="what-it-carries">What it carries</h2>
+<h2 id="what-it-carries">What it carries <a class="hash" href="#what-it-carries" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li>The package's version and the payload contract's version.</li>
 <li>Livewire, Laravel and PHP versions, the environment's name, and whether <code>APP_DEBUG</code> is on
 (reported; nothing depends on it).</li>
@@ -68,7 +80,7 @@ counts, times, the phase, the first place in your code that issued it (a project
 path and line), and for each distinct set of values it ran with, <strong>those values</strong> (the
 bindings).</li>
 <li>Notes: anything the package cut, skipped or could not measure, and why.</li></ul>
-<h2 id="what-it-leaves-out">What it leaves out</h2>
+<h2 id="what-it-leaves-out">What it leaves out <a class="hash" href="#what-it-leaves-out" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li><strong>The request.</strong> Nothing is recorded from the session, the request's input, its headers, its
 cookies or the signed-in user. The package looks at the request only to decide whether to
 collect (is it a Livewire request, does it ask for JSON), to time it, and to hand the
@@ -91,7 +103,7 @@ and these values should not reach it. The query is still listed, and the panel s
 <em>withheld</em>. You can add tables of your own to the list in <code>config/wireprobe.php</code>.</li></ul>
 <p>Counts, times and memory are exact in every case, including a query whose values are withheld
 and a payload that was cut to fit.</p>
-<h2 id="what-is-still-exposed">What is still exposed</h2>
+<h2 id="what-is-still-exposed">What is still exposed <a class="hash" href="#what-is-still-exposed" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li><strong>Values written into raw SQL.</strong> Queries built with the query builder or Eloquent send their
 values as bindings. A raw statement with values written into its text sends that text. Quoted
 strings are replaced by placeholders when statements are grouped, but numbers are not, and the
@@ -110,7 +122,7 @@ sets. It cannot see a header the web server adds after PHP has answered (an ngin
 or <code>add_header</code> rule), or a CDN told to cache a path regardless of its headers. Either can
 store a page sent to a developer the gate admitted, payload included, and serve it to later
 visitors.</li></ul>
-<h2 id="what-it-cannot-see">What it cannot see</h2>
+<h2 id="what-it-cannot-see">What it cannot see <a class="hash" href="#what-it-cannot-see" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li><strong>Requests that ask for JSON and are not Livewire updates</strong>, such as a DataTables or API call.
 A payload has nowhere to ride on such a response, so nothing is collected for it.
 <code>wireprobe:status</code> says so each time it runs.</li>
@@ -119,9 +131,10 @@ results to the response. What the request does after that is in none of the figu
 <ul><li>On a page load: terminating middleware and work dispatched after the response.</li>
 <li>On a Livewire update: the same, and the middleware that runs after Livewire has built its
 response, which includes the session save.</li></ul></li></ul>
-<p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/what-is-sent.md"><code>docs/what-is-sent.md</code></a> in the companion’s repository.</p>
       </div>
-    </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../../docs/companion/gate/"><span>Previous</span><b>The gate</b></a><a class="next" href="../../../docs/companion/limits/"><span>Next</span><b>Limits</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/what-is-sent.md"><code>docs/what-is-sent.md</code></a> in the companion’s repository.</p>
+    </article>
   </div>
 </main>
 <footer class="site-foot">

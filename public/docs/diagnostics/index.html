@@ -31,15 +31,28 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../docs/">Documentation</a></li><li>The extension</li></ol></nav>
     <h1>Diagnostics</h1>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">The extension</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../docs/installation/">Installation</a></li><li><a href="../../docs/getting-started/">Getting started</a></li><li><a href="../../docs/components/">Components</a></li><li><a href="../../docs/events/">Events</a></li><li><a href="../../docs/timeline/">Timeline</a></li><li><a href="../../docs/requests/">Requests</a></li><li><a href="../../docs/server/">Server</a></li><li><a href="#content" aria-current="page">Diagnostics</a></li><li><a href="../../docs/keyboard/">Keyboard navigation</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="../../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#session">Session</a></li><li><a href="#extension">Extension</a></li><li><a href="#companion">Companion</a></li><li><a href="#runtime-coverage">Runtime coverage</a></li><li><a href="#connection-log">Connection log</a></li><li><a href="#for-a-bug-report">For a bug report</a></li></ul></nav>
       <div class="prose">
-<figure><img src="../../assets/docs/extension/diagnostics.webp" width="1280" height="800" alt="The Diagnostics tab: the Session, Extension, Companion, Runtime coverage and Connection log sections" loading="lazy"></figure>
+<figure><a href="../../assets/docs/extension/diagnostics.webp"><img src="../../assets/docs/extension/diagnostics.webp" width="1280" height="800" alt="The Diagnostics tab: the Session, Extension, Companion, Runtime coverage and Connection log sections" loading="lazy"></a></figure>
 <p><strong>Diagnostics</strong> is where Wireprobe says what it knows about its own
 situation: which page it is connected to, which Livewire and Alpine it
 found, what this build of the extension can read, whether the optional
@@ -49,7 +62,7 @@ report</strong>, under <a href="#extension">Extension</a>, puts it on the clipbo
 <p>Wireprobe states only what it observed. Where it cannot know something, the
 row says so instead of guessing, and that is why several rows below read
 <em>not identified</em>, <em>not observed</em> or <em>nothing reported</em>.</p>
-<h2 id="session">Session</h2>
+<h2 id="session">Session <a class="hash" href="#session" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="table"><table><thead><tr><th>Row</th><th>What it is</th></tr></thead><tbody><tr><td><strong>session id</strong></td><td>An identifier the page agent makes up when the document loads. A new one means a new document: a full reload replaces it, a <code>wire:navigate</code> visit does not. It has a copy button</td></tr>
 <tr><td><strong>Livewire version</strong></td><td>The major version detected, <code>v3</code> or <code>v4</code>. On Livewire 2 or older it reads <em>v2 or older</em> and <em>unsupported — detection only</em></td></tr>
 <tr><td><strong>Livewire release</strong></td><td>The exact release, where it can be known. See below</td></tr>
@@ -58,7 +71,7 @@ row says so instead of guessing, and that is why several rows below read
 <tr><td><strong>page scan</strong></td><td>The <code>wire:id</code> roots on the page against the components registered, as <em>11 / 11</em>. A difference means a component was missed; see <a href="../../docs/troubleshooting/#a-component-i-expected-is-missing">A component I expected is missing</a></td></tr>
 <tr><td><strong>buffered events</strong> and <strong>buffered size</strong></td><td>How much activity the panel is holding. The history keeps the most recent 500 events, or about 4 MB of them, whichever comes first, and drops the oldest first</td></tr>
 <tr><td><strong>panel preferences</strong></td><td><em>saved in this browser</em>, or <em>in memory only</em> when the browser does not let the panel keep them; then split positions, filters and the theme reset each time the panel opens</td></tr></tbody></table></div>
-<h3 id="the-livewire-release">The Livewire release</h3>
+<h3 id="the-livewire-release">The Livewire release <a class="hash" href="#the-livewire-release" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Livewire publishes no version number to the browser, so the release is
 worked out. The row says how:</p>
 <ul><li><em>identified from the bundle it loaded</em>: from the byte length of the
@@ -73,7 +86,7 @@ bundle — nothing here can tell them apart</em>.</li>
 explains each one.</li></ul>
 <p><a href="../../docs/installation/#the-release-diagnostics-shows">Installation</a> has the full
 account.</p>
-<h2 id="extension">Extension</h2>
+<h2 id="extension">Extension <a class="hash" href="#extension" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="table"><table><thead><tr><th>Row</th><th>What it is</th></tr></thead><tbody><tr><td><strong>version</strong></td><td>This build of Wireprobe</td></tr>
 <tr><td><strong>build target</strong></td><td><code>chrome</code> or <code>firefox</code></td></tr>
 <tr><td><strong>companion contract</strong></td><td>The payload versions this build reads. An older companion always keeps working; see <a href="../../docs/companion/#versions">Versions</a></td></tr>
@@ -84,7 +97,7 @@ itself requests nothing.</p>
 <p>Beside them, <strong>Copy for a bug report</strong> copies this tab as text, ready to
 paste into an issue. The session id, the site's name and the paths of visited
 pages are left out of the copy.</p>
-<h2 id="companion">Companion</h2>
+<h2 id="companion">Companion <a class="hash" href="#companion" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>What has arrived from the <a href="../../docs/companion/">companion package</a> in this
 document. The first row is the one that matters:</p>
 <ul><li><strong>status · observed on this page</strong>: at least one response carried data.</li>
@@ -108,7 +121,7 @@ cannot say whether a package is installed.</p>
 <tr><td><strong>not read</strong></td><td>How many payloads were larger than this extension reads (128 KB) and were left unread</td></tr></tbody></table></div>
 <p>Under the rows are the package's <strong>notes</strong> from the last payload, each
 with its code and its sentence: what it cut, skipped or could not measure.</p>
-<h2 id="runtime-coverage">Runtime coverage</h2>
+<h2 id="runtime-coverage">Runtime coverage <a class="hash" href="#runtime-coverage" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Wireprobe works with every Livewire 3.x and 4.x release, but not every
 release provides everything it reads. Where one does not, the feature is
 absent instead of broken, and this section names it:</p>
@@ -123,7 +136,7 @@ a promise that everything works, only that nothing has shown otherwise.</p>
 <p>The section never tells you to upgrade. It reports what was observed in the
 page, not what a version number implies: the release under Session is
 identified where it can be, and nothing is decided from it.</p>
-<h2 id="connection-log">Connection log</h2>
+<h2 id="connection-log">Connection log <a class="hash" href="#connection-log" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>A read-only list of what happened to the panel's connection:</p>
 <ul><li><strong>synced</strong> — the panel caught up with the page. A run of syncs is counted
 on one line, as <code>synced (throughSeq 7) · 3 times since 14:44:41</code>,
@@ -137,7 +150,7 @@ old document and is cleared.</li>
 listening in the tab; see <a href="../../docs/troubleshooting/#the-panel-says-page-inaccessible-or-not-connected">Troubleshooting</a>.</li></ul>
 <p>When the tab loads a different site the log starts over, and its first line
 names the site. That is the one place the panel names a site's origin.</p>
-<h2 id="for-a-bug-report">For a bug report</h2>
+<h2 id="for-a-bug-report">For a bug report <a class="hash" href="#for-a-bug-report" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Press <strong>Copy for a bug report</strong>, under <a href="#extension">Extension</a>, and paste the
 result into the report. It carries what makes most reports answerable:</p>
 <ul><li>the <strong>extension's version</strong>, its <strong>build target</strong> and your browser;</li>
@@ -146,9 +159,10 @@ result into the report. It carries what makes most reports answerable:</p>
 installed;</li>
 <li><strong>runtime coverage</strong> and the <strong>connection log</strong>.</li></ul>
 <p>See <a href="../../docs/troubleshooting/#reporting-bugs">Reporting bugs</a>.</p>
-<p class="source">This page is <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/diagnostics.md"><code>docs/diagnostics.md</code></a> in the extension’s repository.</p>
       </div>
-    </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../docs/server/"><span>Previous</span><b>Server</b></a><a class="next" href="../../docs/keyboard/"><span>Next</span><b>Keyboard navigation</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/diagnostics.md"><code>docs/diagnostics.md</code></a> in the extension’s repository.</p>
+    </article>
   </div>
 </main>
 <footer class="site-foot">

@@ -220,34 +220,78 @@ ${siteFoot('')}`;
 // docs.mjs reads a file into its heading and its text; src/docs/pages.mjs says where the page
 // lives and what a search result says about it. A page names the file it is.
 const PRIVACY = 'privacy/';
+const guides = PAGES.filter((p) => p.guide);
+const name = (page) => render(page).heading;
+// The pages in the order a reader takes them, in three groups; a group's `home` is the page that
+// stands for it. The privacy page is beside them: it is listed, and it is nobody's next page.
+const COMPANION = 'docs/companion/';
+const GROUPS = [
+  { name: REPOS.extension.where, pages: PAGES.filter((p) => p.path.startsWith('docs/') && !p.path.startsWith(COMPANION)) },
+  { name: REPOS.companion.where, home: COMPANION, pages: PAGES.filter((p) => p.path.startsWith(COMPANION)) },
+  { name: 'Guides', home: INDEXES.guides.path, pages: guides },
+];
+const ORDER = GROUPS.flatMap((g) => g.pages);
+const privacy = PAGES.find((p) => p.path === PRIVACY);
 const tags = (page) => (page.tags ? `<ul class="tags" aria-label="Tags">${page.tags.map((t) => `<li>${t}</li>`).join('')}</ul>` : '');
+
+// The list of pages beside the text, with the page it is on marked. Below 860 px it is folded
+// above the text behind its own name; no script: the name is the label of a checkbox.
+const pageList = (page, root) => {
+  const item = (p) => `<li><a href="${p === page ? '#content' : root + p.path}"${p === page ? ' aria-current="page"' : ''}>${name(p)}</a></li>`;
+  return `<nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        ${GROUPS.map((g) => `<p class="group">${g.name}</p>\n        <ul>${g.pages.map(item).join('')}</ul>`).join('\n        ')}
+        <ul class="alone">${item(privacy)}</ul>
+      </div>
+    </nav>`;
+};
+// Where a page is: the documentation's index, then its group.
+const crumbs = (page, root) => {
+  const group = GROUPS.find((g) => g.pages.includes(page));
+  if (!group) return '';
+  const here = group.home && group.home !== page.path ? `<a href="${root}${group.home}">${group.name}</a>` : group.name;
+  const steps = page.guide ? [here] : [`<a href="${root}${INDEXES.docs.path}">${INDEXES.docs.heading}</a>`, here];
+  return `<nav aria-label="Where this page is"><ol class="crumbs">${steps.map((s) => `<li>${s}</li>`).join('')}</ol></nav>\n    `;
+};
+// The page's own sections, when it has enough of them to lose one's place in.
+const onThisPage = (doc) => {
+  const sections = doc.headings.filter((h) => h.depth === 2);
+  return sections.length < 3 ? '' : `<nav class="toc" aria-label="On this page"><p>On this page</p><ul>${sections.map((h) => `<li><a href="#${h.id}">${h.html.replace(/<\/?a\b[^>]*>/g, '')}</a></li>`).join('')}</ul></nav>\n      `;
+};
+const step = (page, root) => {
+  const i = ORDER.indexOf(page);
+  if (i < 0) return '';
+  const to = (p, cls, word) => (p ? `<a class="${cls}" href="${root}${p.path}"><span>${word}</span><b>${name(p)}</b></a>` : '');
+  return `\n      <nav class="step" aria-label="Previous and next page">${to(ORDER[i - 1], 'prev', 'Previous')}${to(ORDER[i + 1], 'next', 'Next')}</nav>`;
+};
 const docPage = (page) => {
   const doc = render(page);
   const root = rootOf(page.path);
   const source = `<a href="${sourceOf(page)}"><code>docs/${page.file}</code></a> in ${REPOS[page.repo].name}`;
   // The privacy page says so before its text: that file is the one that holds.
-  const mirrors = page.path === PRIVACY;
+  const mirrors = page === privacy;
   return `${head({ title: page.title, description: page.description, root, path: `/${page.path}` })}
 ${siteHead(root)}
 <main id="content">
-  <div class="wrap page-top">
-    <h1>${doc.heading}</h1>${mirrors ? `\n    <p>This page mirrors ${source}, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>` : ''}${tags(page) && `\n    ${tags(page)}`}
+  <div class="wrap doc-top">
+    ${crumbs(page, root)}<h1>${doc.heading}</h1>${mirrors ? `\n    <p>This page mirrors ${source}, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>` : ''}${tags(page) && `\n    ${tags(page)}`}
   </div>
   ${wire}
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">${mirrors ? 'The extension, then the companion' : page.guide ? 'Guide' : REPOS[page.repo].where}</p>
-      <div class="prose">
-${doc.html}${mirrors ? '' : `\n<p class="source">This page is ${source}.</p>`}
-      </div>
-    </div>
+  <div class="wrap docs">
+    ${pageList(page, root)}
+    <article>
+      ${onThisPage(doc)}<div class="prose">
+${doc.html}
+      </div>${step(page, root)}${mirrors ? '' : `\n      <p class="source">This page is ${source}.</p>`}
+    </article>
   </div>
 </main>
 ${siteFoot(root)}`;
 };
 
 // The two pages that list the others, written from the table: a page's name is its own heading.
-const listed = (root, list) => `<ul class="pages">${list.map((p) => `<li><a href="${root}${p.path}">${render(p).heading}</a>${tags(p)}<p>${p.description}</p></li>`).join('\n')}</ul>`;
+const listed = (root, list) => `<ul class="pages">${list.map((p) => `<li><a href="${root}${p.path}">${name(p)}</a>${tags(p)}<p>${p.description}</p></li>`).join('\n')}</ul>`;
 const indexPage = (index, sections) => {
   const root = rootOf(index.path);
   return `${head({ title: index.title, description: index.description, root, path: `/${index.path}` })}
@@ -260,17 +304,14 @@ ${siteHead(root)}
   ${wire}
   <div class="wrap">
     ${sections.map(([where, list]) => `<section class="sheet">
-      <p class="where">${where}</p>
-      <div class="prose">
-${listed(root, list)}
-      </div>
+      <h2 class="where">${where}</h2>
+      ${listed(root, list)}
     </section>`).join('\n    ')}
   </div>
 </main>
 ${siteFoot(root)}`;
 };
-const guides = PAGES.filter((p) => p.guide);
-const docsIndex = () => indexPage(INDEXES.docs, [...Object.entries(REPOS).map(([repo, { where }]) => [where, PAGES.filter((p) => p.repo === repo && !p.guide)]), ['Guides', guides]]);
+const docsIndex = () => indexPage(INDEXES.docs, GROUPS.map((g, i) => [g.name, i === 0 ? [...g.pages, privacy] : g.pages]));
 const guidesIndex = () => indexPage(INDEXES.guides, [['Guides', guides]]);
 
 // ── the page for an address that does not exist ────────────────────────────────────────────────

@@ -31,15 +31,28 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../docs/">Documentation</a></li><li>The extension</li></ol></nav>
     <h1>Timeline</h1>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">The extension</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../docs/installation/">Installation</a></li><li><a href="../../docs/getting-started/">Getting started</a></li><li><a href="../../docs/components/">Components</a></li><li><a href="../../docs/events/">Events</a></li><li><a href="#content" aria-current="page">Timeline</a></li><li><a href="../../docs/requests/">Requests</a></li><li><a href="../../docs/server/">Server</a></li><li><a href="../../docs/diagnostics/">Diagnostics</a></li><li><a href="../../docs/keyboard/">Keyboard navigation</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="../../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#rows-shared-by-livewire-v3-and-v4">Rows shared by Livewire v3 and v4</a></li><li><a href="#livewire-v3-behavior">Livewire v3 behavior</a></li><li><a href="#livewire-v4-behavior">Livewire v4 behavior</a></li><li><a href="#dom-customevent-rows">DOM CustomEvent rows</a></li><li><a href="#replay-and-incomplete-rows">Replay and incomplete rows</a></li><li><a href="#why-action-rows-do-not-appear">Why action rows do not appear</a></li><li><a href="#filtering-the-stream">Filtering the stream</a></li><li><a href="#the-details-of-a-row">The details of a row</a></li><li><a href="#opening-the-request-behind-a-commit">Opening the request behind a commit</a></li><li><a href="#lifecycle-rows">Lifecycle rows</a></li></ul></nav>
       <div class="prose">
-<figure><img src="../../assets/docs/extension/timeline.webp" width="1280" height="800" alt="The Timeline tab: commits newest first, one selected with its phases and details" loading="lazy"></figure>
+<figure><a href="../../assets/docs/extension/timeline.webp"><img src="../../assets/docs/extension/timeline.webp" width="1280" height="800" alt="The Timeline tab: commits newest first, one selected with its phases and details" loading="lazy"></a></figure>
 <p>The <strong>Timeline</strong> tab shows recent Livewire activity for the inspected page,
 newest first. It groups related events by identifiers supplied by Livewire and
 Wireprobe; it never guesses relationships from timing.</p>
@@ -51,8 +64,8 @@ Wireprobe; it never guesses relationships from timing.</p>
 <li>Which events did the server dispatch?</li></ul>
 <p>The Timeline is a lifecycle view. For HTTP payloads, headers, response sizes,
 and state diffs, use the <strong>Requests</strong> tab instead.</p>
-<h2 id="rows-shared-by-livewire-v3-and-v4">Rows shared by Livewire v3 and v4</h2>
-<h3 id="commits">Commits</h3>
+<h2 id="rows-shared-by-livewire-v3-and-v4">Rows shared by Livewire v3 and v4 <a class="hash" href="#rows-shared-by-livewire-v3-and-v4" aria-hidden="true" tabindex="-1">#</a></h2>
+<h3 id="commits">Commits <a class="hash" href="#commits" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>A commit is one component synchronization with Livewire. Its row shows the
 component, a short commit identifier, status, and duration when available.</p>
 <div class="table"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td><code>pending</code></td><td>Wireprobe observed the commit starting but has not seen it end.</td></tr>
@@ -62,11 +75,11 @@ component, a short commit identifier, status, and duration when available.</p>
 <p>Server-dispatched Livewire events appear beneath the commit that produced
 them: the event's name, its source (<em>server</em>), then its serialized
 parameters, separately from the commit status.</p>
-<h3 id="morphs">Morphs</h3>
+<h3 id="morphs">Morphs <a class="hash" href="#morphs" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>A <code>morph</code> row shows the component and how long the morph took. Livewire
 reports which component was morphed but not which commit caused it, so a morph
 is its own row and is not attached to a commit.</p>
-<h3 id="navigation">Navigation</h3>
+<h3 id="navigation">Navigation <a class="hash" href="#navigation" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>A <code>navigation</code> divider marks a <code>wire:navigate</code> transition and says where the
 visit landed: the path and query string, as in <code>navigation · /members?page=2</code>.
 The Server tab names the same path on the payload that visit produced. With
@@ -75,7 +88,7 @@ history continues across this soft navigation. A full browser reload starts a
 new Wireprobe session and replaces the previous page's timeline.</p>
 <p>The same rule governs the Events and Requests tabs — see
 <a href="../../docs/getting-started/#what-survives-a-navigation">What survives a navigation</a>.</p>
-<h2 id="livewire-v3-behavior">Livewire v3 behavior</h2>
+<h2 id="livewire-v3-behavior">Livewire v3 behavior <a class="hash" href="#livewire-v3-behavior" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Livewire v3 exposes commit-level lifecycle hooks, so its Timeline contains
 commit, morph, navigation, and dispatched-event information.</p>
 <p>On Livewire v3 the Timeline shows the commit, but not the method calls inside
@@ -84,7 +97,7 @@ names or times <code>increment()</code>. Livewire v3's public hooks report the c
 a whole. The method and its parameters are in the <strong>Requests</strong> tab, under
 <strong>Calls</strong>.</p>
 <pre data-lang="text"><code>success  Counter  commit a1b2c3  42.0 ms</code></pre>
-<h2 id="livewire-v4-behavior">Livewire v4 behavior</h2>
+<h2 id="livewire-v4-behavior">Livewire v4 behavior <a class="hash" href="#livewire-v4-behavior" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Livewire v4 exposes individual actions as well as their containing messages.
 Wireprobe therefore adds action rows with the method, serialized parameters,
 status, and duration.</p>
@@ -94,7 +107,7 @@ and an HTTP request can contain more than one commit:</p>
 └── commit for a component
     ├── action mark(&quot;one&quot;)
     └── action mark(&quot;two&quot;)</code></pre>
-<h3 id="actions-linked-to-a-commit">Actions linked to a commit</h3>
+<h3 id="actions-linked-to-a-commit">Actions linked to a commit <a class="hash" href="#actions-linked-to-a-commit" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>When Livewire associates an action with a message, Wireprobe nests that action
 beneath the corresponding commit. Linked actions can have these statuses:</p>
 <div class="table"><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody><tr><td><code>pending</code></td><td>The action started and Wireprobe has not seen it end.</td></tr>
@@ -104,17 +117,17 @@ beneath the corresponding commit. Linked actions can have these statuses:</p>
 <p>Multiple action rows beneath one commit are normal. They mean Livewire bundled
 several method calls into the same component message; Wireprobe still gives
 each action its own identifier and duration.</p>
-<h3 id="unlinked-cancelled-actions">Unlinked cancelled actions</h3>
+<h3 id="unlinked-cancelled-actions">Unlinked cancelled actions <a class="hash" href="#unlinked-cancelled-actions" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>An action can be cancelled before Livewire adds it to any message. Such an
 action has no commit to nest beneath, so Wireprobe renders it as a standalone
 row labelled <code>unlinked</code>.</p>
 <p>Wireprobe does not attach an unlinked action to whichever commit happens to be
 nearby. Doing so would imply a relationship that Livewire never reported.</p>
-<h3 id="skipped-commits">Skipped commits</h3>
+<h3 id="skipped-commits">Skipped commits <a class="hash" href="#skipped-commits" aria-hidden="true" tabindex="-1">#</a></h3>
 <p>Livewire v4 can start a message and later decide that it has nothing to
 process — for example, an unchanged reactive child. The corresponding commit
 finishes with the distinct <code>skipped</code> status rather than <code>success</code> or <code>error</code>.</p>
-<h2 id="dom-customevent-rows">DOM CustomEvent rows</h2>
+<h2 id="dom-customevent-rows">DOM CustomEvent rows <a class="hash" href="#dom-customevent-rows" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The Timeline can also show <code>DOM CustomEvent</code> rows observed inside Livewire
 component subtrees. These commonly come from Alpine's <code>$dispatch</code>, but any
 page code can create them.</p>
@@ -126,7 +139,7 @@ prove the event caused the commit: Wireprobe sees both happen, not what links
 them. An event the server dispatched is different. It arrives in a commit's
 response, so it is shown under that commit, and it is never merged with a DOM
 CustomEvent of the same name.</p>
-<h2 id="replay-and-incomplete-rows">Replay and incomplete rows</h2>
+<h2 id="replay-and-incomplete-rows">Replay and incomplete rows <a class="hash" href="#replay-and-incomplete-rows" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Wireprobe keeps a bounded in-memory history, so recent activity can be replayed
 when you open the panel after interacting with the page. Older events are
 removed as the history reaches <a href="../../docs/diagnostics/#session">its limits</a>.</p>
@@ -138,7 +151,7 @@ outcome.</li>
 identifiers; its start time may be unavailable.</li></ul>
 <p>This truthful partial rendering can also appear briefly during navigation or
 connection recovery.</p>
-<h2 id="why-action-rows-do-not-appear">Why action rows do not appear</h2>
+<h2 id="why-action-rows-do-not-appear">Why action rows do not appear <a class="hash" href="#why-action-rows-do-not-appear" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Check the detected Livewire version in the panel header:</p>
 <ul><li>On Livewire v3, action-level rows are unavailable by design; use the commit
 and Requests views.</li>
@@ -146,7 +159,7 @@ and Requests views.</li>
 <li>Very old activity may have left the replay history, which has <a href="../../docs/diagnostics/#session">limits</a>.</li>
 <li>A cancellation that occurred before Wireprobe could observe the action is
 not reconstructed or guessed.</li></ul>
-<h2 id="filtering-the-stream">Filtering the stream</h2>
+<h2 id="filtering-the-stream">Filtering the stream <a class="hash" href="#filtering-the-stream" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The filter bar hides rows; it never rewrites or reinterprets them.</p>
 <ul><li><strong>Kind chips</strong> — commits, actions, morphs, events, DOM, lifecycle. Turning
 off <code>actions</code> or <code>events</code> also hides those lines nested under a commit.
@@ -159,7 +172,7 @@ the Events tab.</li>
 hidden rows stay hidden through reconnects and re-syncs.</li></ul>
 <p>Navigation markers are never filtered out: they are the boundary that tells
 you the stream restarted.</p>
-<h2 id="the-details-of-a-row">The details of a row</h2>
+<h2 id="the-details-of-a-row">The details of a row <a class="hash" href="#the-details-of-a-row" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>A row keeps to one line, so long params or a long payload are cut where the
 line ends. Click a row, or move to it with <code>↑</code> / <code>↓</code>, and its <strong>Details</strong> open
 with the rest. <code>Esc</code> or the ✕ closes them.</p>
@@ -175,22 +188,23 @@ dispatched. Each opens its own details and leads back to the commit.</li>
 <p>The details sit beside the stream in a wide panel and under it in a narrow
 one. <strong>Show in Timeline →</strong> on an event, in another tab, opens them on the
 commit that dispatched it.</p>
-<h2 id="opening-the-request-behind-a-commit">Opening the request behind a commit</h2>
+<h2 id="opening-the-request-behind-a-commit">Opening the request behind a commit <a class="hash" href="#opening-the-request-behind-a-commit" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Where Livewire itself tells Wireprobe which request carried a commit, that
 commit row offers <strong>Open request →</strong>, which jumps to the row in <strong>Requests</strong>.</p>
 <p>Livewire v4 provides that link; Livewire v3 does not. On v3 a finished commit
 says <em>no request link</em> where the link would be — Wireprobe will not pair a
 commit with a request because their timings happen to line up.</p>
-<h2 id="lifecycle-rows">Lifecycle rows</h2>
+<h2 id="lifecycle-rows">Lifecycle rows <a class="hash" href="#lifecycle-rows" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>With the <code>lifecycle</code> chip on, the stream also shows the documented Livewire
 and Alpine document events: <code>livewire:init</code>, <code>livewire:initializing</code>,
 <code>livewire:initialized</code>, <code>livewire:navigate</code>, <code>livewire:navigating</code>,
 <code>livewire:navigated</code>, and the four matching <code>alpine:</code> events.</p>
 <p>That list is fixed. Wireprobe listens for exactly those names and no others,
 so turning the chip on cannot flood the stream with unknown traffic.</p>
-<p class="source">This page is <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/timeline.md"><code>docs/timeline.md</code></a> in the extension’s repository.</p>
       </div>
-    </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../docs/events/"><span>Previous</span><b>Events</b></a><a class="next" href="../../docs/requests/"><span>Next</span><b>Requests</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/timeline.md"><code>docs/timeline.md</code></a> in the extension’s repository.</p>
+    </article>
   </div>
 </main>
 <footer class="site-foot">

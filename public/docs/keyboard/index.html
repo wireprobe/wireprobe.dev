@@ -31,22 +31,35 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../docs/">Documentation</a></li><li>The extension</li></ol></nav>
     <h1>Keyboard navigation</h1>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">The extension</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../docs/installation/">Installation</a></li><li><a href="../../docs/getting-started/">Getting started</a></li><li><a href="../../docs/components/">Components</a></li><li><a href="../../docs/events/">Events</a></li><li><a href="../../docs/timeline/">Timeline</a></li><li><a href="../../docs/requests/">Requests</a></li><li><a href="../../docs/server/">Server</a></li><li><a href="../../docs/diagnostics/">Diagnostics</a></li><li><a href="#content" aria-current="page">Keyboard navigation</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="../../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#getting-into-a-list">Getting into a list</a></li><li><a href="#moving">Moving</a></li><li><a href="#the-detail-follows-the-cursor">The detail follows the cursor</a></li><li><a href="#where-the-cursor-does-not-go">Where the cursor does not go</a></li></ul></nav>
       <div class="prose">
 <p>The master-detail lists — <strong>Components</strong>, <strong>Events</strong>, <strong>Requests</strong> and
 <strong>Server</strong> — and the <strong>Timeline</strong>'s stream can be driven from the keyboard.</p>
-<h2 id="getting-into-a-list">Getting into a list</h2>
+<h2 id="getting-into-a-list">Getting into a list <a class="hash" href="#getting-into-a-list" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><code>Tab</code> moves into the list and lands on the row that is currently open: the
 selected row, or the first one when nothing is selected yet. That is one
 press, not one per row, and the next <code>Tab</code> leaves the list again. Clicking a
 row puts the cursor there too.</p>
-<h2 id="moving">Moving</h2>
+<h2 id="moving">Moving <a class="hash" href="#moving" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="table"><table><thead><tr><th>Key</th><th>Moves the cursor</th></tr></thead><tbody><tr><td><code>↑</code> / <code>↓</code></td><td>One row</td></tr>
 <tr><td><code>Page Up</code> / <code>Page Down</code></td><td>As many rows as the pane shows, less one for context</td></tr>
 <tr><td><code>Home</code> / <code>End</code></td><td>First / last row</td></tr></tbody></table></div>
@@ -57,7 +70,7 @@ row does not lead back to the first.</p>
 <p>Wireprobe claims only the bare keystroke. Hold <code>Ctrl</code>, <code>Alt</code>, <code>Shift</code> or <code>⌘</code>
 and the arrow goes to the browser, and while you are typing in a filter field
 the arrows belong to that field.</p>
-<h2 id="the-detail-follows-the-cursor">The detail follows the cursor</h2>
+<h2 id="the-detail-follows-the-cursor">The detail follows the cursor <a class="hash" href="#the-detail-follows-the-cursor" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Moving the cursor selects the row, exactly as clicking it would, so arrowing
 down a list reads each row's detail in turn.</p>
 <div class="table"><table><thead><tr><th>Tab</th><th>What follows the cursor</th></tr></thead><tbody><tr><td><strong>Components</strong></td><td>The state pane. Reading it is local: walking the tree sends nothing to your server</td></tr>
@@ -65,16 +78,17 @@ down a list reads each row's detail in turn.</p>
 <tr><td><strong>Requests</strong></td><td>The request's detail. The newest request is already open before you select anything</td></tr>
 <tr><td><strong>Timeline</strong></td><td>The row's details. <code>Enter</code> or <code>Space</code> opens them for the row you are on, and <code>Esc</code> closes them</td></tr>
 <tr><td><strong>Server</strong></td><td>The query's details, under its row. <code>Enter</code> or <code>Space</code> closes the row you are on. The <strong>Performance</strong> list works the same way</td></tr></tbody></table></div>
-<h2 id="where-the-cursor-does-not-go">Where the cursor does not go</h2>
+<h2 id="where-the-cursor-does-not-go">Where the cursor does not go <a class="hash" href="#where-the-cursor-does-not-go" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li>In <strong>Components</strong> the cursor walks the rows you can see: a collapsed
 subtree is stepped over, and a name filter narrows what it moves through.
 The arrow keys move between rows; collapsing and expanding a row is a click
 on its chevron.</li>
 <li>The <strong>Diagnostics</strong> connection log has no cursor. There is nothing to
 select in it; scroll it with the wheel or the scrollbar.</li></ul>
-<p class="source">This page is <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/keyboard.md"><code>docs/keyboard.md</code></a> in the extension’s repository.</p>
       </div>
-    </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../docs/diagnostics/"><span>Previous</span><b>Diagnostics</b></a><a class="next" href="../../docs/troubleshooting/"><span>Next</span><b>Troubleshooting</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/keyboard.md"><code>docs/keyboard.md</code></a> in the extension’s repository.</p>
+    </article>
   </div>
 </main>
 <footer class="site-foot">

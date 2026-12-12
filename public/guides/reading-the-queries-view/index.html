@@ -31,21 +31,34 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../guides/">Guides</a></li></ol></nav>
     <h1>Reading the Queries view</h1>
     <ul class="tags" aria-label="Tags"><li>queries</li><li>debugging</li></ul>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">Guide</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../docs/installation/">Installation</a></li><li><a href="../../docs/getting-started/">Getting started</a></li><li><a href="../../docs/components/">Components</a></li><li><a href="../../docs/events/">Events</a></li><li><a href="../../docs/timeline/">Timeline</a></li><li><a href="../../docs/requests/">Requests</a></li><li><a href="../../docs/server/">Server</a></li><li><a href="../../docs/diagnostics/">Diagnostics</a></li><li><a href="../../docs/keyboard/">Keyboard navigation</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="#content" aria-current="page">Reading the Queries view</a></li><li><a href="../../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#running-the-demo">Running the demo</a></li><li><a href="#where-the-view-is">Where the view is</a></li><li><a href="#1-statements-and-variants">1. Statements and variants</a></li><li><a href="#2-the-two-labels-and-their-different-fixes">2. The two labels, and their different fixes</a></li><li><a href="#3-n1-across-components">3. N+1 across components</a></li><li><a href="#4-reading-the-phase">4. Reading the phase</a></li><li><a href="#5-origin-where-it-was-first-seen">5. Origin: where it was first seen</a></li><li><a href="#6-execution-order">6. Execution order</a></li><li><a href="#7-slowest-versus-mean">7. Slowest versus mean</a></li><li><a href="#8-attribution">8. Attribution</a></li><li><a href="#9-withheld-rows">9. Withheld rows</a></li><li><a href="#10-what-the-view-does-not-catch">10. What the view does not catch</a></li><li><a href="#11-worked-example-count-cargo">11. Worked example: count cargo</a></li></ul></nav>
       <div class="prose">
 <p>This guide helps you read and understand the Queries view in the Wireprobe panel's Server tab.</p>
 <p>Every label below is what the panel shows. The numbers come from the demo application in the
 extension's repository (<code>demo/livewire-v4</code>, its <code>/harbor</code> page: Livewire 4.4.9, Laravel 13,
 PHP 8.3, SQLite). A figure quoted alone is one payload; a median is of five runs. Yours will
 differ.</p>
-<h2 id="running-the-demo">Running the demo</h2>
+<h2 id="running-the-demo">Running the demo <a class="hash" href="#running-the-demo" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>To follow along, run the demo with the companion installed in it. You need Docker, Node.js, pnpm
 and Python 3.</p>
 <pre data-lang="bash"><code>git clone https://github.com/wireprobe/wireprobe
@@ -58,7 +71,7 @@ scripts/demo up v4                               # the demo, on http://localhost
 and choose the <strong>Wireprobe</strong> panel. <code>scripts/demo down v4</code> stops the demo.</p>
 <p>The demo also comes with Livewire 3: give <code>v3</code> in place of <code>v4</code>, as in <code>scripts/demo up v3</code>, and
 open <code>http://localhost:8080/harbor</code>. The numbers in the guides are from the Livewire 4 demo.</p>
-<h2 id="where-the-view-is">Where the view is</h2>
+<h2 id="where-the-view-is">Where the view is <a class="hash" href="#where-the-view-is" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Open the Wireprobe panel in DevTools and choose <strong>Server</strong>. The list on the left has one row per
 response the companion annotated on this page, newest at the top. In the image below the lower
 row is the <strong>page load</strong> and the row above it is a Livewire <strong>update</strong> that came after it. A
@@ -69,7 +82,7 @@ query count, as in <em>32 q</em>. A ⚠ before the count marks a payload with an
 <p>Until you pick a row, the detail shows the newest payload and moves to each new one as it
 arrives: the list's header says <em>following newest</em>. Pick a row and the detail stays on it: the
 header says <strong>Pinned</strong>. <strong>Jump to newest</strong> goes back to following.</p>
-<figure><img src="../../assets/docs/companion/guides/queries-view.webp" width="1280" height="800" alt="The Server tab: two payloads in the list, the page load pinned, and its Queries view" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-view.webp"><img src="../../assets/docs/companion/guides/queries-view.webp" width="1280" height="800" alt="The Server tab: two payloads in the list, the page load pinned, and its Queries view" loading="lazy"></a></figure>
 <p>An update's row ends with an arrow, and its detail carries an <strong>Open request</strong> link: both switch
 to the <strong>Requests</strong> tab with the request that payload rode selected. A page load or a navigation
 has no request, so no link. The Requests tab keeps a limited history and drops its oldest
@@ -87,7 +100,7 @@ control at the top right orders rows by <strong>Time</strong> (total time, the d
 <p>Inside each request, the <strong>Requests</strong> tab's <strong>Server</strong> sub-tab ends with a summary of these
 queries (the count, the time, the labels that fired, the rows withheld) and <strong>Open in Server</strong>,
 which brings you here with that request's payload selected. The full list is read here only.</p>
-<h2 id="1-statements-and-variants">1. Statements and variants</h2>
+<h2 id="1-statements-and-variants">1. Statements and variants <a class="hash" href="#1-statements-and-variants" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>A row is a <strong>statement</strong>: its SQL as Laravel prepared it, with <code>?</code> where each binding goes, and
 with the contents of any quoted strings blanked to <code>'?'</code> as well. So every execution of
 <code>select * from &quot;ships&quot; where &quot;ships&quot;.&quot;id&quot; = ? limit 1</code> is one row, whatever the id.</p>
@@ -106,7 +119,7 @@ every run's position (section 6) and the connection.</li>
 each with its own <strong>Count</strong> and <strong>Time</strong>. A variant that ran more than once carries a chip,
 <em>identical query ran 2×</em>.</li>
 <li><strong>Component timing</strong>: the phases of the component that ran it (section 8).</li></ul>
-<figure><img src="../../assets/docs/companion/guides/queries-row.webp" width="972" height="548" alt="A query row selected: its line of facts, its label, and its details with six variants under Bindings and samples" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-row.webp"><img src="../../assets/docs/companion/guides/queries-row.webp" width="972" height="548" alt="A query row selected: its line of facts, its label, and its details with six variants under Bindings and samples" loading="lazy"></a></figure>
 <p>On a row with a label, Bindings and samples starts open, because the values are what the label
 is about; everything else starts closed. In the Details pane beside the list all three start
 open. Each stays as you left it while you move from row to row.</p>
@@ -131,11 +144,11 @@ both cases.</p>
 shows a mask in place of every binding and sample, and the Queries heading says <em>values masked</em>.
 The SQL, counts, times and origins stay visible. It changes only what the panel draws: the
 payload in the Network tab still holds the values.</p>
-<h2 id="2-the-two-labels-and-their-different-fixes">2. The two labels, and their different fixes</h2>
+<h2 id="2-the-two-labels-and-their-different-fixes">2. The two labels, and their different fixes <a class="hash" href="#2-the-two-labels-and-their-different-fixes" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>A row carries at most one label, and the label always says why:</p>
 <div class="table"><table><thead><tr><th>Label</th><th>Rule</th><th>Shown as</th></tr></thead><tbody><tr><td><strong>N+1 suspected</strong></td><td>a <code>select</code> with <strong>5 or more</strong> distinct variants</td><td><em>N+1 suspected — same query, 6 different values (threshold 5)</em></td></tr>
 <tr><td><strong>Repeated query</strong></td><td>otherwise, a variant that ran <strong>2 or more</strong> times</td><td><em>Repeated query — identical query ran 3×</em>, or <em>Repeated query — 2 repeated — 2 identical queries each ran more than once</em></td></tr></tbody></table></div>
-<figure><img src="../../assets/docs/companion/guides/queries-labels.webp" width="972" height="263" alt="Two components' query rows: a Repeated query label on ship-log's row, an N+1 suspected label on voyage-board's" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-labels.webp"><img src="../../assets/docs/companion/guides/queries-labels.webp" width="972" height="263" alt="Two components' query rows: a Repeated query label on ship-log's row, an N+1 suspected label on voyage-board's" loading="lazy"></a></figure>
 <p>They point at different fixes:</p>
 <ul><li><strong>N+1 suspected</strong>: the same query for many different values, almost always a relation loaded
 one model at a time. Eager-load it: <code>with()</code> on the query, <code>load()</code> / <code>loadMissing()</code> on a
@@ -146,7 +159,7 @@ a relation; the result is just not kept. Hold it: a local variable, a <code>#[Co
 <p>A label is a suspicion the payload's own counts support, never a verdict. Five different ids
 from a paginated list of five is not a bug; a settings lookup repeated twice may not be worth a
 line of code. The thresholds are the panel's, fixed, and the same for every application.</p>
-<h2 id="3-n1-across-components">3. N+1 across components</h2>
+<h2 id="3-n1-across-components">3. N+1 across components <a class="hash" href="#3-n1-across-components" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>When each child component loads its own model, every child has one row of <code>1×</code> and no row is
 labelled. The demo's <code>crew-roster</code> renders six <code>crew-badge</code> children, and each badge runs
 <code>Ship::find($shipId)</code> in <code>mount()</code>.</p>
@@ -157,7 +170,7 @@ and gets one of the same two labels, with the component count:</p>
 badges' <code>find()</code> plus the voyage board's twelve.</li>
 <li><em>Repeated across 7 components — 9 runs of 2 different values</em>: the six badges' <code>flag</code> lookup
 plus <code>ship-log</code>'s three <code>tide</code> reads.</li></ul>
-<figure><img src="../../assets/docs/companion/guides/queries-across.webp" width="972" height="175" alt="The Across components section: two statements, each with its component count and its label" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-across.webp"><img src="../../assets/docs/companion/guides/queries-across.webp" width="972" height="175" alt="The Across components section: two statements, each with its component count and its label" loading="lazy"></a></figure>
 <p>Select an entry and its details list the components it ran in, each with its own count
 (<code>voyage-board · 12×</code>, <code>crew-badge · in crew-roster · 1×</code>). Click one to go to that component's
 row, where the values are.</p>
@@ -166,7 +179,7 @@ eager-load. Load the models once and pass them down: <code>Ship::whereIn('id', $
 <code>crew-roster</code>, then <code>:ship=&quot;$ship&quot;</code> instead of <code>:ship-id=&quot;$shipId&quot;</code>. The queries drop from N to
 one. The cost is a larger snapshot: each child now carries a model in its public state instead
 of an integer.</p>
-<h2 id="4-reading-the-phase">4. Reading the phase</h2>
+<h2 id="4-reading-the-phase">4. Reading the phase <a class="hash" href="#4-reading-the-phase" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><strong>first seen</strong> names the lifecycle phase that was open when the statement <em>first</em> ran, in the
 Performance tab's words:</p>
 <ul><li><strong>render</strong>: in <code>render()</code> or in the template. With an N+1, it is the template's lazy load.
@@ -185,11 +198,11 @@ method on an update.</li>
 <li><strong>dehydrate</strong>: a <code>dehydrate*</code> hook, after rendering.</li></ul>
 <p>Rows outside every component have no phase. Their line ends <em>no origin recorded</em>, and under
 <strong>Order</strong> it reads <em>no phase · no origin recorded</em>.</p>
-<h2 id="5-origin-where-it-was-first-seen">5. Origin: where it was first seen</h2>
+<h2 id="5-origin-where-it-was-first-seen">5. Origin: where it was first seen <a class="hash" href="#5-origin-where-it-was-first-seen" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The origin is the first execution's file and line, the nearest frame outside <code>vendor/</code>, relative
 to the application's root: <code>app/Livewire/ShipLog.php:29</code>. It ends the row's line, and it is in
 the details under <strong>First seen</strong>.</p>
-<figure><img src="../../assets/docs/companion/guides/queries-origin.webp" width="972" height="484" alt="A query row's Origin and execution details: component, runs, time, First seen, Ran at and connection" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-origin.webp"><img src="../../assets/docs/companion/guides/queries-origin.webp" width="972" height="484" alt="A query row's Origin and execution details: component, runs, time, First seen, Ran at and connection" loading="lazy"></a></figure>
 <ul><li>It is the <strong>first</strong> execution's line. A statement run from two places shows only the first.</li>
 <li>A Blade origin carries no line (<code>resources/views/livewire/voyage-board.blade.php</code>) because the
 frame is in the compiled view, not the template you wrote.</li>
@@ -203,7 +216,7 @@ phase (section 4).</li>
 <li>A Blade origin appears only when the template itself queries, such as a lazy-loaded relation
 in a <code>@foreach</code>. An application whose components prepare everything in <code>render()</code> shows none,
 on Livewire 3 and 4 alike.</li></ul>
-<h2 id="6-execution-order">6. Execution order</h2>
+<h2 id="6-execution-order">6. Execution order <a class="hash" href="#6-execution-order" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Sort by <strong>Order</strong> and a number appears in each row's line, before <em>first seen</em>: <strong>#n</strong> is the
 statement's first execution in the request, counted request-wide across every section. On the
 demo's page load:</p>
@@ -211,17 +224,17 @@ demo's page load:</p>
 <li><strong>#1</strong>: <code>ship-log</code>'s setting, in <code>mount</code>;</li>
 <li><strong>#4</strong>, <strong>#5</strong>: <code>voyage-board</code>'s voyages, then its ships, in <code>render</code>;</li>
 <li><strong>#17</strong>: <code>ship-editor</code>'s query.</li></ul>
-<figure><img src="../../assets/docs/companion/guides/queries-order.webp" width="972" height="567" alt="The Queries list sorted by Order: each row's line carries its number, #1, #4, #5, #17" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-order.webp"><img src="../../assets/docs/companion/guides/queries-order.webp" width="972" height="567" alt="The Queries list sorted by Order: each row's line carries its number, #1, #4, #5, #17" loading="lazy"></a></figure>
 <p>The jump from #5 to #17 is the loop: the ships statement ran twelve times, so #6 to #16 are its
 repeats. A row's details list every run under <strong>Ran at</strong> (<code>#5, #6, #7, …, #16</code>).</p>
-<h2 id="7-slowest-versus-mean">7. Slowest versus mean</h2>
+<h2 id="7-slowest-versus-mean">7. Slowest versus mean <a class="hash" href="#7-slowest-versus-mean" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><strong>mean</strong> is total ÷ count; <strong>slowest</strong> is the single worst execution. When they are close, every
 run costs about the same and the count is the problem. When slowest is far above mean, one
 execution is the story (a cold cache, a lock, one unlucky value), and the variant list, each
 variant with its own time, shows which.</p>
 <p>The demo's <code>survey</code> action runs one deliberately slow statement: <code>1× · 1 distinct · 18.37 ms</code>,
 in a request of 24.29 ms. One row, one execution, most of the request.</p>
-<h2 id="8-attribution">8. Attribution</h2>
+<h2 id="8-attribution">8. Attribution <a class="hash" href="#8-attribution" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The list has three sections:</p>
 <ul><li><strong>Across components</strong> (section 3).</li>
 <li><strong>By component</strong>: one group per component, in the order they appeared, each with its name,
@@ -240,7 +253,7 @@ Performance tab, with the row's share named: <em>12 runs · 0.32 ms in total, co
 voyage-board's 2.76 ms total.</em> A row outside components has no component to count it: <em>Ran
 outside every component, so it is in no component's total — its 0.27 ms counts toward the
 request's 14.42 ms only.</em></p>
-<h2 id="9-withheld-rows">9. Withheld rows</h2>
+<h2 id="9-withheld-rows">9. Withheld rows <a class="hash" href="#9-withheld-rows" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Some statements carry credentials or tokens in their values, so the companion never sends their
 values, and a lock marks the row. Select it and the details give the reason under the statement:</p>
 <ul><li><em>withheld by the companion — framework credential table sessions</em>: the framework's own tables.
@@ -251,10 +264,10 @@ values, and a lock marks the row. Select it and the details give the reason unde
 reads or writes the auth provider's password or remember-token column.</li>
 <li><em>withheld by application rule — table state_secrets</em>: a table the application named in
 <code>config/wireprobe.php</code> under <code>withheld_tables</code>.</li></ul>
-<figure><img src="../../assets/docs/companion/guides/queries-withheld.webp" width="972" height="412" alt="Outside components: two withheld sessions rows, one selected, its details giving the reason" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-withheld.webp"><img src="../../assets/docs/companion/guides/queries-withheld.webp" width="972" height="412" alt="Outside components: two withheld sessions rows, one selected, its details giving the reason" loading="lazy"></a></figure>
 <p>A withheld row keeps its count, distinct count, times and order: only the values are missing. If
 the SQL itself contains a literal value, the statement is withheld too (<em>statement withheld</em>).</p>
-<h2 id="10-what-the-view-does-not-catch">10. What the view does not catch</h2>
+<h2 id="10-what-the-view-does-not-catch">10. What the view does not catch <a class="hash" href="#10-what-the-view-does-not-catch" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li><p><strong>Numbers written into the SQL.</strong> Blanking covers quoted strings only. Numbers are left alone
 because many are part of the query, as in <code>limit 10</code>. The demo's <code>audit</code> action runs
 <code>DB::select(&quot;select * from ships where id = {$id}&quot;)</code> in a loop: six rows,
@@ -262,7 +275,7 @@ because many are part of the query, as in <code>limit 10</code>. The demo's <cod
 rows with consecutive <strong>#n</strong> is how this looks. Laravel does it too: an eager load of integer
 keys is written <code>where &quot;ships&quot;.&quot;id&quot; in (1, 2, 3, 4, 5, 6)</code>, so the same eager load for a
 different page of ids is a different row.</p>
-<figure><img src="../../assets/docs/companion/guides/queries-audit.webp" width="987" height="416" alt="ship-log's rows after audit ships, sorted by Order: six statements that differ only in the id, #3 to #8" loading="lazy"></figure></li>
+<figure><a href="../../assets/docs/companion/guides/queries-audit.webp"><img src="../../assets/docs/companion/guides/queries-audit.webp" width="987" height="416" alt="ship-log's rows after audit ships, sorted by Order: six statements that differ only in the id, #3 to #8" loading="lazy"></a></figure></li>
 <li><p><strong>Queries at the very end of the request.</strong> The companion stops recording when it hands its
 results to the response. What runs after that is not listed: terminating middleware,
 <code>defer()</code> and queued work. On a Livewire update it stops earlier, before the session is
@@ -283,7 +296,7 @@ that are left.</li></ul>
 <p>What is past a limit is not in the payload. The panel marks each cut where it happened, as in
 <em>80 rows listed</em> with a ⚠ <em>truncated</em> mark. Counts and times stay exact. The whole list is in
 <a href="../../docs/companion/limits/">Limits</a>.</p></li></ul>
-<h2 id="11-worked-example-count-cargo">11. Worked example: count cargo</h2>
+<h2 id="11-worked-example-count-cargo">11. Worked example: count cargo <a class="hash" href="#11-worked-example-count-cargo" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The demo's <code>ship-log</code> counts cargo by walking every ship's voyages:</p>
 <pre data-lang="php"><code>public function countCargo(): void
 {
@@ -297,7 +310,7 @@ top of the Server list with ⚠ before <em>9 q</em>, and the detail's <strong>Qu
 <p>Under By component, <code>ship-log</code> has two rows:</p>
 <div class="table"><table><thead><tr><th>Statement</th><th>Runs</th><th>Distinct</th><th>First seen</th></tr></thead><tbody><tr><td><code>select * from &quot;voyages&quot; where &quot;voyages&quot;.&quot;ship_id&quot; = ? and &quot;voyages&quot;.&quot;ship_id&quot; is not null</code></td><td>6×</td><td>6</td><td>actions · <code>app/Livewire/ShipLog.php:38</code></td></tr>
 <tr><td><code>select * from &quot;ships&quot;</code></td><td>1×</td><td>1</td><td>actions · <code>app/Livewire/ShipLog.php:37</code></td></tr></tbody></table></div>
-<figure><img src="../../assets/docs/companion/guides/queries-cargo-before.webp" width="987" height="164" alt="ship-log's two rows after count cargo: the voyages row with an N+1 suspected label" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-cargo-before.webp"><img src="../../assets/docs/companion/guides/queries-cargo-before.webp" width="987" height="164" alt="ship-log's two rows after count cargo: the voyages row with an N+1 suspected label" loading="lazy"></a></figure>
 <p>The voyages row has the label <em>N+1 suspected — same query, 6 different values (threshold 5)</em>.
 Its phase is <strong>actions</strong>, so the query ran in the method the button called, not in the template.
 Its origin is line 38, the <code>$ship-&gt;voyages</code> inside the loop. Sorted by <strong>Order</strong>, the ships row
@@ -307,16 +320,17 @@ is <strong>#2</strong> and the voyages row <strong>#3</strong>: one query for th
 <p>Click <strong>count cargo</strong> again:</p>
 <div class="table"><table><thead><tr><th>Statement</th><th>Runs</th><th>Distinct</th><th>First seen</th></tr></thead><tbody><tr><td><code>select * from &quot;voyages&quot; where &quot;voyages&quot;.&quot;ship_id&quot; in (1, 2, 3, 4, 5, 6)</code></td><td>1×</td><td>1</td><td>actions · <code>app/Livewire/ShipLog.php:37</code></td></tr>
 <tr><td><code>select * from &quot;ships&quot;</code></td><td>1×</td><td>1</td><td>actions · <code>app/Livewire/ShipLog.php:37</code></td></tr></tbody></table></div>
-<figure><img src="../../assets/docs/companion/guides/queries-cargo-after.webp" width="987" height="141" alt="ship-log's two rows after the fix: one ships query, one voyages query, no label" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/queries-cargo-after.webp"><img src="../../assets/docs/companion/guides/queries-cargo-after.webp" width="987" height="141" alt="ship-log's two rows after the fix: one ships query, one voyages query, no label" loading="lazy"></a></figure>
 <p>No label; both queries now come from line 37. The update's <strong>Queries</strong> figure drops from 9 to 4.
 The other two are outside components: the session read, and a read of the <code>cache</code> table that
 Livewire 4 makes on every update. In the Performance tab <code>ship-log</code>'s <strong>Actions</strong> phase drops
 from a median 1.61 ms to 1.20 ms over five runs each. Six ships on SQLite is a small table; the
 count is what scales. The N+1 is one query per ship; the fix is two queries whatever the number
 of ships.</p>
-<p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/guides/queries.md"><code>docs/guides/queries.md</code></a> in the companion’s repository.</p>
       </div>
-    </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../docs/companion/troubleshooting/"><span>Previous</span><b>Troubleshooting</b></a><a class="next" href="../../guides/reading-the-performance-view/"><span>Next</span><b>Reading the Performance view</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/guides/queries.md"><code>docs/guides/queries.md</code></a> in the companion’s repository.</p>
+    </article>
   </div>
 </main>
 <footer class="site-foot">

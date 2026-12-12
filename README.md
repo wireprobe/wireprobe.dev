@@ -74,7 +74,9 @@ Markdown file in either `docs/` folder stops it until the file has a line in
 `src/docs/pages.mjs`. `check.mjs --docs` fails when a copy differs from its file by one byte.
 
 A page is its file, word for word; the privacy page is `docs/privacy.md` of the extension.
-Links between the files become links between the pages. The build understands the Markdown the
+Links between the files become links between the pages, and the line a companion file opens
+with ("Part of the Wireprobe companion documentation.") is left out, since the list of pages
+beside the text says so. The build understands the Markdown the
 files use today (headings to the third level, paragraphs, lists, tables, code blocks, quotes,
 captures, bold, italic, code and links) and stops on anything else, raw HTML included, so a
 page cannot show something the stylesheet has no rule for.

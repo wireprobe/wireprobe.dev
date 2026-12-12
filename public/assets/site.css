@@ -80,7 +80,7 @@ code,pre{font-family:var(--mono)}
 .site-foot p+p{margin-top:10px}
 .site-foot .small{color:var(--quiet);font-size:14px}
 
-/* The privacy page: the same grid, one long reading column. */
+/* A page's top, and the reading column the documentation's text is set in. */
 .page-top{padding-block:40px 48px}
 .page-top h1{font-size:clamp(42px,5.3vw,76px);line-height:1;letter-spacing:-.03em}
 .page-top p{color:var(--ink2);max-width:60ch;margin-top:18px}
@@ -154,28 +154,98 @@ code,pre{font-family:var(--mono)}
 .lost{padding-block:40px 96px}
 .lost h1{font-size:clamp(42px,5.3vw,76px);line-height:1;letter-spacing:-.03em}
 .lost p{color:var(--ink2);max-width:60ch;margin-top:18px}
-/* The documentation pages: what a file's text holds beyond the privacy page's. */
+/* The documentation pages. The list of pages is a wire down the left, lit where the reader is.
+   The text keeps a reading measure; a capture, a table and a code block may take the whole column. */
+.doc-top{padding-block:26px 40px}
+.doc-top h1{font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.025em}
+.doc-top p{color:var(--ink2);max-width:60ch;margin-top:16px}
+.crumbs{display:flex;flex-wrap:wrap;font-size:15px;color:var(--quiet);margin-bottom:12px}
+.crumbs a{color:var(--ink2);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.crumbs li+li::before{content:"/";margin-inline:10px;color:var(--line-strong)}
+.docs{--measure:640px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 40px;padding-top:56px}
+.pages-nav{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow-y:auto;margin:-4px;padding:4px;font-size:15px;line-height:1.35}
+.pages-nav .pages-open,.pages-nav>label{display:none}
+.pages-nav .group{font-family:var(--head);font-weight:600;word-spacing:.08em;font-size:16px;color:var(--accent);margin:24px 0 8px}
+.pages-nav .group:first-child{margin-top:0}
+.pages-nav ul{border-left:2px solid var(--line)}
+.pages-nav .alone{margin-top:24px}
+.pages-nav li a{display:block;margin-left:-2px;padding:5px 0 5px 14px;border-left:2px solid transparent;color:var(--ink2);text-decoration:none}
+.pages-nav li a:hover{color:var(--ink);border-left-color:var(--line-strong)}
+.pages-nav li a[aria-current]{color:var(--ink);font-weight:600;border-left-color:var(--accent)}
+.toc{max-width:var(--measure);margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--line);font-size:15px;line-height:1.4}
+.toc p{font-family:var(--head);font-weight:600;word-spacing:.08em;font-size:16px;margin-bottom:8px}
+.toc ul{columns:2;column-gap:32px}
+.toc li{break-inside:avoid;padding-block:3px}
+.toc a{color:var(--ink2);text-decoration:none}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+/* A path or an address longer than a narrow window breaks rather than widen the page. */
+.docs .prose{max-width:none;overflow-wrap:break-word}
+.docs .prose>*{max-width:var(--measure)}
+/* A code block is as wide as the text until its lines need more. */
+.docs .prose>figure,.docs .prose>.table{max-width:none}
+.docs .prose>pre{width:fit-content;min-width:min(100%,var(--measure));max-width:100%}
+.prose h2,.prose h3{scroll-margin-top:16px}
 .prose h3{font-size:21px;line-height:1.25;margin-top:36px}
+.prose h2+h3{margin-top:20px}
+.prose .hash{margin-left:.2em;font-weight:400;color:var(--line-strong);text-decoration:none;opacity:0}
+.prose :is(h2,h3):hover .hash{opacity:1}
+.prose .hash:hover{color:var(--accent)}
+.prose ul,.prose ol{grid-template-columns:minmax(0,1fr)}
 .prose li>p:first-child{margin-top:0}
 .prose li ul,.prose li ol{margin-top:12px}
-.prose ol{margin-top:16px;display:grid;gap:10px;padding-left:1.6em;list-style:decimal}
-.prose ol>li{padding-left:6px;border-left:0}
-.prose figure{margin-top:20px}
+.prose ol{margin-top:16px;display:grid;gap:12px;padding-left:1.5em;list-style:decimal}
+.prose ol>li{padding-left:8px;border-left:0}
+.prose ol>li::marker{font-family:var(--head);font-weight:600;color:var(--accent)}
+.prose figure{margin-top:24px}
+.prose figure a{display:block;border-radius:10px}
 .prose figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
-.prose pre{margin:16px 0 0;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px;line-height:1.5;overflow-x:auto;color:var(--ink)}
+.prose figure+p{margin-top:24px}
+.prose pre{margin:16px 0 0;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px;line-height:1.55;overflow-x:auto;color:var(--ink);tab-size:4}
 .prose pre code{font-size:inherit;background:none;border:0;border-radius:0;padding:0}
-/* A table wider than the column scrolls inside it, so the page never does. */
-.prose .table{margin-top:16px;overflow-x:auto}
-.prose table{border-collapse:collapse;min-width:100%;font-size:.94em}
-.prose th,.prose td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
-.prose th{color:var(--ink);font-weight:600;border-bottom-color:var(--line-strong)}
-.prose blockquote{margin:16px 0 0;padding-left:18px;border-left:2px solid var(--accent)}
+/* A table is as wide as its words need, up to the column; past that it scrolls, so the page never does. */
+.prose .table{margin-top:20px;overflow-x:auto}
+.prose table{border-collapse:collapse;min-width:min(100%,var(--measure,100%));font-size:15.5px;line-height:1.5}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:9px 24px 9px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.prose th:last-child,.prose td:last-child{padding-right:0}
+.prose th{font-size:14px;font-weight:600;color:var(--ink);border-bottom-color:var(--line-strong)}
+.prose td:first-child{color:var(--ink)}
+.prose blockquote{margin:20px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--accent)}
 .prose blockquote>p:first-child{margin-top:0}
-.prose .source{margin-top:56px;font-size:15px;color:var(--quiet)}
-/* The pages that list the others, and a guide's tags. */
-.pages a{font-family:var(--head);font-weight:600;word-spacing:.08em;font-size:19px}
-.pages li p{margin-top:2px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.step{max-width:var(--measure);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:64px;padding-top:22px;border-top:1px solid var(--line)}
+.step a{display:block;text-decoration:none}
+.step .next{grid-column:2;text-align:right}
+.step span{display:block;font-size:14px;color:var(--quiet)}
+.step b{display:block;font-family:var(--head);font-weight:600;word-spacing:.08em;font-size:19px;line-height:1.3}
+.source{margin-top:28px;font-size:14.5px;color:var(--quiet)}
+.source code{font-size:.92em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .tags li{font-size:13.5px;line-height:1.5;color:var(--ink2);border:1px solid var(--line-strong);border-radius:999px;padding:1px 10px}
-.pages .tags{display:inline-flex;margin:0 0 0 10px;vertical-align:middle}
-.pages .tags li{padding-left:10px;border-left:1px solid var(--line-strong)}
+/* The pages that list the others. */
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;padding-top:8px}
+.pages a{font-family:var(--head);font-weight:600;word-spacing:.08em;font-size:20px;line-height:1.3;text-decoration:none}
+.pages a:hover{text-decoration:underline}
+.pages p{margin-top:4px;color:var(--ink2);font-size:16px;max-width:44ch}
+.pages .tags{margin-top:6px}
+.pages .tags+p{margin-top:8px}
+@media (max-width:860px){
+  .doc-top{padding-block:14px 30px}
+  .docs{grid-template-columns:minmax(0,1fr);padding-top:28px}
+  .pages-nav{position:relative;top:auto;max-height:none;overflow:visible;margin:0 0 28px;padding:0;border:1px solid var(--line-strong);border-radius:8px}
+  .pages-nav .pages-open{display:block}
+  .pages-nav>label{display:flex;align-items:center;justify-content:space-between;padding:11px 16px;font-weight:600;cursor:pointer}
+  .pages-nav>label::after{content:"";width:8px;height:8px;margin-top:-4px;border-right:2px solid var(--quiet);border-bottom:2px solid var(--quiet);transform:rotate(45deg)}
+  .pages-open:checked+label::after{margin-top:4px;transform:rotate(-135deg)}
+  .pages-open:focus-visible+label{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+  .pages-nav .list{display:none;padding:16px 16px 18px;border-top:1px solid var(--line)}
+  .pages-open:checked~.list{display:block}
+  .pages-nav li a{padding-block:8px}
+  .toc ul{columns:1}
+  .step{margin-top:48px}
+  .pages{grid-template-columns:minmax(0,1fr);padding-top:0}
+  .prose .hash{display:none}
+}
+/* On a phone a table of three columns keeps columns one can read, and scrolls. */
+@media (max-width:600px){
+  .prose td:not(:first-child){min-width:11em}
+}

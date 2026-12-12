@@ -31,14 +31,27 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../guides/">Guides</a></li></ol></nav>
     <h1>Reading the Performance view</h1>
     <ul class="tags" aria-label="Tags"><li>performance</li></ul>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">Guide</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../docs/installation/">Installation</a></li><li><a href="../../docs/getting-started/">Getting started</a></li><li><a href="../../docs/components/">Components</a></li><li><a href="../../docs/events/">Events</a></li><li><a href="../../docs/timeline/">Timeline</a></li><li><a href="../../docs/requests/">Requests</a></li><li><a href="../../docs/server/">Server</a></li><li><a href="../../docs/diagnostics/">Diagnostics</a></li><li><a href="../../docs/keyboard/">Keyboard navigation</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="#content" aria-current="page">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#running-the-demo">Running the demo</a></li><li><a href="#where-the-view-is">Where the view is</a></li><li><a href="#1-the-phases">1. The phases</a></li><li><a href="#2-view-inside-render">2. View inside Render</a></li><li><a href="#3-a-slow-phase-points-at-code">3. A slow phase points at code</a></li><li><a href="#4-totals">4. Totals</a></li><li><a href="#5-memory">5. Memory</a></li><li><a href="#6-debug-mode-does-not-change-the-numbers">6. Debug mode does not change the numbers</a></li><li><a href="#7-outside-the-measurement">7. Outside the measurement</a></li><li><a href="#8-what-the-companion-costs">8. What the companion costs</a></li><li><a href="#9-queries-and-performance-together-the-voyage-board">9. Queries and Performance together: the voyage board</a></li></ul></nav>
       <div class="prose">
 <p>This guide helps you read and understand the Performance view in the Wireprobe panel's Server
 tab.</p>
@@ -46,7 +59,7 @@ tab.</p>
 numbers come from the demo application in the extension's repository (<code>demo/livewire-v4</code>, its
 <code>/harbor</code> page: Livewire 4.4.9, Laravel 13, PHP 8.3, SQLite). A figure quoted alone is one
 payload; a median is of five runs. Yours will differ.</p>
-<h2 id="running-the-demo">Running the demo</h2>
+<h2 id="running-the-demo">Running the demo <a class="hash" href="#running-the-demo" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>To follow along, run the demo with the companion installed in it. You need Docker, Node.js, pnpm
 and Python 3.</p>
 <pre data-lang="bash"><code>git clone https://github.com/wireprobe/wireprobe
@@ -59,14 +72,14 @@ scripts/demo up v4                               # the demo, on http://localhost
 and choose the <strong>Wireprobe</strong> panel. <code>scripts/demo down v4</code> stops the demo.</p>
 <p>The demo also comes with Livewire 3: give <code>v3</code> in place of <code>v4</code>, as in <code>scripts/demo up v3</code>, and
 open <code>http://localhost:8080/harbor</code>. The numbers in the guides are from the Livewire 4 demo.</p>
-<h2 id="where-the-view-is">Where the view is</h2>
+<h2 id="where-the-view-is">Where the view is <a class="hash" href="#where-the-view-is" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>In the Wireprobe panel's <strong>Server</strong> tab, pick a payload and choose <strong>Performance</strong>. One row per
 component the request touched: its name and short id, a <strong>Phases</strong> bar, <strong>Total (ms)</strong> and <strong>Net
 memory change</strong>. <strong>Sort</strong> orders by <strong>Total</strong> (largest first, the default) or <strong>Order</strong> (as the
 request met them). Children sit under their parent; a parent's row says <em>6 children</em> and folds
 them away with its chevron. <strong>Effects</strong>, the jobs, mail and notifications the request
 dispatched, are on their own tab beside Performance, its count the number dispatched.</p>
-<figure><img src="../../assets/docs/companion/guides/performance-view.webp" width="1280" height="800" alt="The Server tab on its Performance view: one row per component with its phases bar, total and net memory change" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/performance-view.webp"><img src="../../assets/docs/companion/guides/performance-view.webp" width="1280" height="800" alt="The Server tab on its Performance view: one row per component with its phases bar, total and net memory change" loading="lazy"></a></figure>
 <p>Click a row (or move with the arrow keys) and its details open under it, or in a <strong>Details</strong>
 pane beside the list when the panel is short and wide: who the component is, its phases one per
 line, its children and its queries.</p>
@@ -76,7 +89,7 @@ the companion measured it</em>, with its net memory change, its phases and its s
 <strong>Overview</strong> sub-tab gives each component's server line in one row (total, the largest phase,
 queries, labels, net memory) with a link to Server:</p>
 <pre><code>2.12 ms · Actions 1.57 · 9 queries 0.48 ms · 1 N+1 suspected · +224.4 KB</code></pre>
-<h2 id="1-the-phases">1. The phases</h2>
+<h2 id="1-the-phases">1. The phases <a class="hash" href="#1-the-phases" aria-hidden="true" tabindex="-1">#</a></h2>
 <div class="table"><table><thead><tr><th>Phase</th><th>Starts</th><th>Contains</th></tr></thead><tbody><tr><td><strong>Mount</strong></td><td>before the component's <code>boot()</code> / <code>mount()</code>, on its first render only</td><td>the component's own <code>boot</code>, <code>mount</code>, <code>booted</code> and Livewire's mount hooks</td></tr>
 <tr><td><strong>Hydrate</strong></td><td>when Livewire starts restoring it, on every update</td><td>restoring public properties from the snapshot (model queries included) and the hydrate hooks</td></tr>
 <tr><td><strong>Updates</strong></td><td>after Hydrate</td><td>applying the update's property changes: your <code>updating*</code> / <code>updated*</code> hooks</td></tr>
@@ -97,13 +110,13 @@ Render  · 13 queries 0.37 ms        2.32   84%
   View  inside Render               1.94
 Dehydrate                           0.35   13%
 Total                               2.76   ms</code></pre>
-<figure><img src="../../assets/docs/companion/guides/performance-phases.webp" width="987" height="464" alt="voyage-board's details on the page load: Mount, Render with View inside it, Dehydrate, the total, and its queries" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/performance-phases.webp"><img src="../../assets/docs/companion/guides/performance-phases.webp" width="987" height="464" alt="voyage-board's details on the page load: Mount, Render with View inside it, Dehydrate, the total, and its queries" loading="lazy"></a></figure>
 <p>and <code>ship-log</code> on a <strong>count cargo</strong> update: Hydrate instead of Mount, Actions for the method,
 no Updates because no property changed:</p>
-<figure><img src="../../assets/docs/companion/guides/performance-update.webp" width="987" height="492" alt="ship-log's details on the count cargo update: Hydrate, Actions, Render with View inside it, Dehydrate" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/performance-update.webp"><img src="../../assets/docs/companion/guides/performance-update.webp" width="987" height="492" alt="ship-log's details on the count cargo update: Hydrate, Actions, Render with View inside it, Dehydrate" loading="lazy"></a></figure>
 <p>The two-decimal numbers the panel prints can be off by 0.01 from their sum; the payload's own
 values add up.</p>
-<h2 id="2-view-inside-render">2. View inside Render</h2>
+<h2 id="2-view-inside-render">2. View inside Render <a class="hash" href="#2-view-inside-render" aria-hidden="true" tabindex="-1">#</a></h2>
 <p><strong>View</strong> is the time spent rendering the component's Blade view: Livewire's own view render,
 measured as a span inside <strong>Render</strong>. It is not a sixth phase and is never added. In the bar it
 is the hatched part of Render, and in the phases list it is indented under Render, <em>View inside
@@ -111,7 +124,7 @@ Render</em>.</p>
 <p><strong>Render minus View</strong> is the time spent in the component's own <code>render()</code> method before the
 view: building queries, preparing data. For <code>voyage-board</code> above: Render 2.32, View 1.94, so
 0.38 ms in <code>render()</code> and 1.94 ms in the template.</p>
-<h2 id="3-a-slow-phase-points-at-code">3. A slow phase points at code</h2>
+<h2 id="3-a-slow-phase-points-at-code">3. A slow phase points at code <a class="hash" href="#3-a-slow-phase-points-at-code" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li><strong>Hydrate</strong> → model-bound public properties, re-queried on every update. Keep the id in a
 public property (<code>#[Locked]</code>, so the browser cannot change it) and load the model in
 a <code>#[Computed]</code> property, which queries only on the requests that read it. On Livewire 4 with
@@ -139,14 +152,14 @@ another service, Redis, the filesystem. On a real application, a matching page s
 beside 382.35. There the time was PHP: the component comparing 549 records in memory, with
 collection lookups and Eloquent attribute reads in a loop. The panel stops at the phase; the
 next tool is a profiler (xhprof, SPX), which names the function or the call.</p>
-<h2 id="4-totals">4. Totals</h2>
+<h2 id="4-totals">4. Totals <a class="hash" href="#4-totals" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li><p><strong>A parent's total includes its children's.</strong> A child mounted from the parent's template runs
 inside the parent's Render, and inside its View. The demo's <code>crew-roster</code> renders six
 <code>crew-badge</code> children: its row says <em>6 children</em> and <em>incl. children</em> <strong>3.82</strong>, and its View
 is 3.36 ms of a 3.58 ms Render; each badge has its own total, 0.47 to 0.63 ms. A parent's
 footnote adds <em>Render and the total include the children's lifecycles</em>, and its details list
 <strong>Children · 6 · inside its total</strong>, each a link to that child's row.</p>
-<figure><img src="../../assets/docs/companion/guides/performance-parent.webp" width="987" height="625" alt="crew-roster's details: its phases, its six children inside its total, and its own query" loading="lazy"></figure></li>
+<figure><a href="../../assets/docs/companion/guides/performance-parent.webp"><img src="../../assets/docs/companion/guides/performance-parent.webp" width="987" height="625" alt="crew-roster's details: its phases, its six children inside its total, and its own query" loading="lazy"></a></figure></li>
 <li><p><strong>The request's time is the only request-wide total</strong>: the <strong>Request</strong> figure at the top of
 the payload, 14.42 ms here.</p></li>
 <li><p><strong>Time and memory are inclusive; queries are exclusive.</strong> A parent's time contains its
@@ -154,7 +167,7 @@ children's, but each query belongs to exactly one component: a badge's queries a
 badge's group in the Queries view, not in the roster's. The details' <strong>Queries</strong> section lists
 only the component's own: <em>1 row · 1 run · 0.03 ms, inside its phases</em> for <code>crew-roster</code>.
 Click a query there and the Queries tab opens with that row selected.</p></li></ul>
-<h2 id="5-memory">5. Memory</h2>
+<h2 id="5-memory">5. Memory <a class="hash" href="#5-memory" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The panel shows two memory figures. They measure different things and are not compared.</p>
 <ul><li><strong>Peak memory</strong>, at the top of the payload: the most memory PHP held during the request, for
 the whole process. On the demo's page load it is <em>2.0 MB</em>. Compare it with PHP's
@@ -168,14 +181,14 @@ with.</p>
 <p>Under Octane on PHP 8.1 the payload has no Peak memory figure: that PHP version cannot reset the
 peak between requests. In that case a note above the Performance list and in Diagnostics says
 so.</p>
-<h2 id="6-debug-mode-does-not-change-the-numbers">6. Debug mode does not change the numbers</h2>
+<h2 id="6-debug-mode-does-not-change-the-numbers">6. Debug mode does not change the numbers <a class="hash" href="#6-debug-mode-does-not-change-the-numbers" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The companion measures the same way with <code>APP_DEBUG</code> on or off. One phase does differ, and the
 difference is Livewire's: in debug mode Livewire does extra work in <strong>Dehydrate</strong>, so that phase
 is slower with debug on. On one page of a real application it took 1.3 to 2.3 ms with debug on
 and 0.27 ms with it off.</p>
 <p>Livewire has its own profiler, active only in debug mode. Its spans match the companion's
 phases: <code>render</code> is Render, <code>call</code> is Actions, and <code>hydrate</code> is Hydrate and Updates together.</p>
-<h2 id="7-outside-the-measurement">7. Outside the measurement</h2>
+<h2 id="7-outside-the-measurement">7. Outside the measurement <a class="hash" href="#7-outside-the-measurement" aria-hidden="true" tabindex="-1">#</a></h2>
 <ul><li><strong>Work outside components</strong>: middleware, routing, the controller, the layout, the session. It
 is in the request's time and in no component's total.</li>
 <li><strong>Work at the very end of the request</strong>, after the companion has stopped measuring:
@@ -183,7 +196,7 @@ terminating middleware, <code>defer()</code>.</li>
 <li><strong>Queued work</strong>: a dispatched job shows under Effects, but it runs in another process.</li>
 <li><strong>Requests that ask for JSON</strong> and are not Livewire updates, such as DataTables or API calls:
 the companion does not collect for them.</li></ul>
-<h2 id="8-what-the-companion-costs">8. What the companion costs</h2>
+<h2 id="8-what-the-companion-costs">8. What the companion costs <a class="hash" href="#8-what-the-companion-costs" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Measuring has a cost, and it grows with the queries a request runs, most with how many distinct
 statements they include: each distinct statement is scanned once (to find framework credential
 tables), and each query gets a backtrace for its origin. On ordinary pages and Livewire updates
@@ -194,7 +207,7 @@ slower machine or an older PHP raises the milliseconds; the share moves less.</p
 <p>To see it on your own application, load the same page with <code>WIREPROBE_ENABLED=false</code> and
 compare. Part of it lands inside the phases: a query is recorded while its phase is open, so a
 component that runs many queries carries a little of the companion's cost in its own numbers.</p>
-<h2 id="9-queries-and-performance-together-the-voyage-board">9. Queries and Performance together: the voyage board</h2>
+<h2 id="9-queries-and-performance-together-the-voyage-board">9. Queries and Performance together: the voyage board <a class="hash" href="#9-queries-and-performance-together-the-voyage-board" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The demo's <code>voyage-board</code> lists voyages with their ship's name:</p>
 <pre data-lang="php"><code>public function render()
 {
@@ -229,14 +242,15 @@ time.</p>
 <tr><td>Render minus View</td><td>0.38</td><td>0.75</td></tr>
 <tr><td>Total</td><td>1.98</td><td>1.18</td></tr>
 <tr><td>ships query</td><td>12 runs, 6 values, first seen render, the Blade file</td><td>1 run, first seen render, <code>app/Livewire/VoyageBoard.php:40</code></td></tr></tbody></table></div>
-<figure><img src="../../assets/docs/companion/guides/performance-after.webp" width="987" height="464" alt="voyage-board's details after the fix: View is a small part of Render, and two queries ran once each" loading="lazy"></figure>
+<figure><a href="../../assets/docs/companion/guides/performance-after.webp"><img src="../../assets/docs/companion/guides/performance-after.webp" width="987" height="464" alt="voyage-board's details after the fix: View is a small part of Render, and two queries ran once each" loading="lazy"></a></figure>
 <p>View fell by about 1.1 ms; Render minus View <em>rose</em>, because the ships query now runs in
 <code>render()</code>: the work moved out of the template, and there is far less of it. The query row moved
 with it: one execution, <code>where &quot;ships&quot;.&quot;id&quot; in (1, 2, 3, 4, 5, 6)</code>, its origin now the line in
 <code>render()</code> that fetches the voyages. The page's <strong>Queries</strong> figure went from 32 to 21.</p>
-<p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/guides/performance.md"><code>docs/guides/performance.md</code></a> in the companion’s repository.</p>
       </div>
-    </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../guides/reading-the-queries-view/"><span>Previous</span><b>Reading the Queries view</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/guides/performance.md"><code>docs/guides/performance.md</code></a> in the companion’s repository.</p>
+    </article>
   </div>
 </main>
 <footer class="site-foot">

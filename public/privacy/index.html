@@ -31,14 +31,25 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
     <h1>Privacy</h1>
     <p>This page mirrors <a href="https://github.com/wireprobe/wireprobe/blob/main/docs/privacy.md"><code>docs/privacy.md</code></a> in the extension’s repository, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">The extension, then the companion</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../docs/installation/">Installation</a></li><li><a href="../docs/getting-started/">Getting started</a></li><li><a href="../docs/components/">Components</a></li><li><a href="../docs/events/">Events</a></li><li><a href="../docs/timeline/">Timeline</a></li><li><a href="../docs/requests/">Requests</a></li><li><a href="../docs/server/">Server</a></li><li><a href="../docs/diagnostics/">Diagnostics</a></li><li><a href="../docs/keyboard/">Keyboard navigation</a></li><li><a href="../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../docs/companion/">The companion package</a></li><li><a href="../docs/companion/gate/">The gate</a></li><li><a href="../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../docs/companion/limits/">Limits</a></li><li><a href="../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="#content" aria-current="page">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
       <div class="prose">
 <p>Wireprobe is built so that trusting it requires reading nothing but this
 page — and verifying it requires only the manifest.</p>
@@ -93,7 +104,7 @@ contributes only its filename and content type — never the file itself.</li>
 manifests are verified in CI to keep the permissions empty.</li></ul>
 <p>If a future feature ever needed more than this, it would be opt-in and
 documented here first.</p>
-<h2 id="the-companion">The companion</h2>
+<h2 id="the-companion">The companion <a class="hash" href="#the-companion" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>Everything above is about the extension, and all of it still holds when the
 optional <a href="../docs/companion/">companion package</a> is installed in your
 application: the extension makes no network request, has no permissions and
@@ -138,7 +149,7 @@ that is not <code>local</code>.</p>
 read before enabling it anywhere but your own machine:
 <a href="../docs/companion/what-is-sent/">What is sent, and what is not</a>.</p>
       </div>
-    </div>
+    </article>
   </div>
 </main>
 <footer class="site-foot">

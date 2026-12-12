@@ -31,15 +31,26 @@
   <nav aria-label="Site"><a href="https://github.com/wireprobe/wireprobe/tree/main/docs">Docs</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
 </header>
 <main id="content">
-  <div class="wrap page-top">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../../docs/">Documentation</a></li><li><a href="../../../docs/companion/">The companion</a></li></ol></nav>
     <h1>The gate</h1>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
-  <div class="wrap">
-    <div class="sheet">
-      <p class="where">The companion</p>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../../docs/installation/">Installation</a></li><li><a href="../../../docs/getting-started/">Getting started</a></li><li><a href="../../../docs/components/">Components</a></li><li><a href="../../../docs/events/">Events</a></li><li><a href="../../../docs/timeline/">Timeline</a></li><li><a href="../../../docs/requests/">Requests</a></li><li><a href="../../../docs/server/">Server</a></li><li><a href="../../../docs/diagnostics/">Diagnostics</a></li><li><a href="../../../docs/keyboard/">Keyboard navigation</a></li><li><a href="../../../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../../docs/companion/">The companion package</a></li><li><a href="#content" aria-current="page">The gate</a></li><li><a href="../../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../../docs/companion/limits/">Limits</a></li><li><a href="../../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../../../guides/reading-the-queries-view/">Reading the Queries view</a></li><li><a href="../../../guides/reading-the-performance-view/">Reading the Performance view</a></li></ul>
+        <ul class="alone"><li><a href="../../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
       <div class="prose">
-<p>Part of the <a href="https://github.com/wireprobe/companion/blob/main/README.md">Wireprobe companion</a> documentation.</p>
 <p>Outside <code>local</code> the payload is sent only for requests that pass a Laravel authorization gate
 named <code>viewWireprobe</code>, which your application defines. It is the same pattern as Telescope's
 <code>viewTelescope</code>, Horizon's <code>viewHorizon</code> and Pulse's <code>viewPulse</code>.</p>
@@ -75,9 +86,10 @@ Gate::define('viewWireprobe', fn (?User $user = null) =&gt; in_array(
 // A development machine that is not called &quot;local&quot;
 Gate::define('viewWireprobe', fn (?User $user = null) =&gt; app()-&gt;environment('development'));</code></pre>
 <p>The gate is asked once per request.</p>
-<p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/gate.md"><code>docs/gate.md</code></a> in the companion’s repository.</p>
       </div>
-    </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../../docs/companion/"><span>Previous</span><b>The companion package</b></a><a class="next" href="../../../docs/companion/what-is-sent/"><span>Next</span><b>What is sent, and what is not</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/gate.md"><code>docs/gate.md</code></a> in the companion’s repository.</p>
+    </article>
   </div>
 </main>
 <footer class="site-foot">
