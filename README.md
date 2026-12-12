@@ -10,8 +10,8 @@ privacy page.
 
 ## What the site promises
 
-- **Plain files.** `public/` is the whole site: HTML pages, one stylesheet, one font file, and
-  the captures of the panel.
+- **Plain files.** `public/` is the whole site: HTML pages, one stylesheet, one font file, the
+  captures of the panel, and `sitemap.xml` and `robots.txt` for search engines.
 - **No script.** Not one line of JavaScript runs on any page.
 - **Nothing from anywhere else.** No analytics, no cookie, no font service, no CDN. Every file a
   page loads is in `public/`. Each page also says so to the browser: its
@@ -33,7 +33,7 @@ privacy page.
 | `src/partials/lockup.svg` | The mark with the word Wireprobe, drawn in the text colour around it, for the pages. |
 | `src/assets/wireprobe-lockup.svg`, `-dark.svg` | The same as files, for light and for dark grounds. |
 | `src/assets/wireprobe-lockup-any.svg` | The same in one file for a ground that may be light or dark, on a light plate. This README's header. |
-| `build.mjs` | Writes `public/`. |
+| `build.mjs` | Writes `public/`: the pages, `sitemap.xml` and `robots.txt`. |
 | `docs.mjs` | Reads a documentation file into a page's heading and text. |
 | `sync.mjs` | Copies the documentation from a checkout of each repository. |
 | `check.mjs` | Checks `public/`. |
@@ -68,6 +68,9 @@ node sync.mjs --extension /path/to/wireprobe --companion /path/to/companion
 node build.mjs
 node check.mjs --docs --extension /path/to/wireprobe --companion /path/to/companion
 ```
+
+The sitemap gives each documentation page the day its file, or a capture it shows, last
+changed in its repository; `sync.mjs` records those days.
 
 `sync.mjs` copies the files `src/docs/pages.mjs` lists and the captures they show. A new
 Markdown file in either `docs/` folder stops it until the file has a line in

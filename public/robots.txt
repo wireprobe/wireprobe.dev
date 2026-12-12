@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wireprobe.dev/sitemap.xml

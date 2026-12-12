@@ -86,6 +86,19 @@ export const imagesOf = (page, md) => {
   return [...found];
 };
 
+// The day a page's text last changed in its repository: its file's day or a later one of a
+// capture it shows, as `node sync.mjs` recorded them.
+let recorded;
+export const changedOn = (page) => {
+  recorded ??= JSON.parse(readFileSync(join(DOCS, 'source.json'), 'utf8'));
+  const days = recorded[page.repo]?.files ?? {};
+  const all = [page.file, ...imagesOf(page, readFileSync(join(DOCS, page.repo, page.file), 'utf8'))].map((file) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(days[file] ?? '')) throw new Error(`src/docs/source.json has no day for ${page.repo}/${file}: run node sync.mjs`);
+    return days[file];
+  });
+  return all.sort().at(-1);
+};
+
 // ── links ──────────────────────────────────────────────────────────────────────────────────────
 // The address of a documentation file on this site, from the page that links to it.
 const toPage = (from, repo, file, hash, href) => {

@@ -11,7 +11,7 @@
 import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { INDEXES, PAGES, REPOS, docImages, render, rootOf, sourceOf } from './docs.mjs';
+import { INDEXES, PAGES, REPOS, changedOn, docImages, render, rootOf, sourceOf } from './docs.mjs';
 import config from './src/config.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -55,9 +55,13 @@ const head = ({ title, description, root, path, canonical = true }) => `<!doctyp
 <body>
 <a class="skip" href="#content">Skip to the content</a>`;
 
-const siteHead = (root) => `<header class="wrap site-head">
+// `part` is the part of the site a page belongs to, when it is the docs or the guides.
+const DOCS_HOME = INDEXES.docs.path;
+const GUIDES_HOME = INDEXES.guides.path;
+const partOf = (path) => [DOCS_HOME, GUIDES_HOME].find((home) => path.startsWith(home));
+const siteHead = (root, part) => `<header class="wrap site-head">
   <a class="lockup" href="${root || './'}" aria-label="Wireprobe, home">${lockup('head')}</a>
-  <nav aria-label="Site"><a href="${links.docs}">Docs</a><a href="${links.repo}">GitHub</a></nav>
+  <nav aria-label="Site">${[[DOCS_HOME, 'Docs'], [GUIDES_HOME, 'Guides']].map(([home, word]) => `<a href="${root}${home}"${part === home ? ' aria-current="true"' : ''}>${word}</a>`).join('')}<a href="${links.repo}">GitHub</a></nav>
 </header>`;
 
 const siteFoot = (root) => `<footer class="site-foot">
@@ -68,7 +72,7 @@ const siteFoot = (root) => `<footer class="site-foot">
       <p class="small">Wireprobe is an independent project and an original work. It is not affiliated with Laravel or Livewire.</p>${config.publisher ? `\n      <p>${config.publisher}</p>` : ''}${config.sponsor.live ? `\n      <p><a href="${config.sponsor.url}">${config.sponsor.label}</a></p>` : ''}
     </div>
     <div>
-      <nav aria-label="More"><a href="${links.docs}">Docs</a><a href="${links.repo}">Extension source</a><a href="${links.companion}">Companion source</a><a href="${links.issues}">Issues</a><a href="${root}privacy/">Privacy</a></nav>
+      <nav aria-label="More"><a href="${root}${DOCS_HOME}">Docs</a><a href="${root}${GUIDES_HOME}">Guides</a><a href="${links.repo}">Extension source</a><a href="${links.companion}">Companion source</a><a href="${links.issues}">Issues</a><a href="${root}privacy/">Privacy</a></nav>
       <p class="small">wireprobe.dev © ${config.year}</p>
     </div>
   </div>
@@ -82,7 +86,7 @@ const stores = () => {
   for (const s of config.stores) if (s.live && !/^https:\/\//.test(s.url)) throw new Error(`src/config.mjs: ${s.name} is live but has no https address`);
   const buttons = config.stores.map((s) => (s.live ? `<a class="btn" href="${s.url}">${s.add}</a>` : `<span class="btn wait"><b>${s.name}</b> in review</span>`)).join('');
   const waiting = config.stores.filter((s) => !s.live);
-  const source = `<a href="${links.installFromSource}">install from source</a>`;
+  const source = `<a href="${at('installation.md')}#from-source">install from source</a>`;
   const note =
     waiting.length === 0
       ? ''
@@ -114,12 +118,19 @@ const collage = `<div class="collage" role="img" aria-label="Three views of the 
 // ── the landing page ───────────────────────────────────────────────────────────────────────────
 // The words are the ones the extension's README and docs and the companion's README carry.
 const LEAD = 'Wireprobe is a browser extension that shows a Livewire app from the inside: its components and their live state, every event, a timeline of commits, and each request with what it changed. For Livewire 3 and 4, in Chrome, Edge and Firefox.';
+// A documentation page's address from the home page, by the file it is made from.
+const at = (file, repo = 'extension') => {
+  const page = PAGES.find((p) => p.repo === repo && p.file === file);
+  if (!page) throw new Error(`the home page links to docs/${file}, which has no page in src/docs/pages.mjs`);
+  return page.path;
+};
+// A tab: its name, what it shows, and the file of its page.
 const TABS = {
-  components: ['Components', 'The component hierarchy, live state with uncommitted values marked, editing, and Alpine state inside Livewire components.'],
-  events: ['Events', 'Every event the page produced, in one place: server-dispatched Livewire events and DOM CustomEvents fired inside components. Any of them can be fired again.'],
-  timeline: ['Timeline', 'Commits, morphs, dispatched events and Livewire 4 action spans in one stream. Pick a row to read it in full.'],
-  requests: ['Requests', 'Each Livewire request: its payload and response sizes, the captured data, and the state it changed.'],
-  server: ['Server', 'With the optional companion package: queries, lifecycle timings, memory, and the jobs, mail and notifications a request dispatched.'],
+  components: ['Components', 'The component hierarchy, live state with uncommitted values marked, editing, and Alpine state inside Livewire components.', 'components.md'],
+  events: ['Events', 'Every event the page produced, in one place: server-dispatched Livewire events and DOM CustomEvents fired inside components. Any of them can be fired again.', 'events.md'],
+  timeline: ['Timeline', 'Commits, morphs, dispatched events and Livewire 4 action spans in one stream. Pick a row to read it in full.', 'timeline.md'],
+  requests: ['Requests', 'Each Livewire request: its payload and response sizes, the captured data, and the state it changed.', 'requests.md'],
+  server: ['Server', 'With the optional companion package: queries, lifecycle timings, memory, and the jobs, mail and notifications a request dispatched.', 'server.md'],
 };
 const TRUST = [
   ['No network requests', 'Wireprobe makes none of its own: no telemetry, no analytics, no update pings, no accounts. There is nothing to opt out of.'],
@@ -157,7 +168,7 @@ const STATIONS = [
     text: COMPANION_TEXT,
     key: 'server',
     views: [{ tab: TABS.server, shot: shot('server', 'The Server tab: the queries of one response, with one statement opened to show where it ran.') }],
-    extra: `<pre class="cmd">composer require --dev wireprobe/companion</pre>${requirements}<p class="sends">${COMPANION_SENDS} <a href="${links.companion}">The companion on GitHub</a></p>`,
+    extra: `<pre class="cmd">composer require --dev wireprobe/companion</pre>${requirements}<p class="sends">${COMPANION_SENDS} <a href="${at('companion.md')}">The companion package</a></p><p class="sends">Two guides show how to read its numbers: <a href="${at('guides/queries.md', 'companion')}">finding N+1 and repeated queries</a> and <a href="${at('guides/performance.md', 'companion')}">finding what makes a component slow</a>.</p>`,
   },
 ];
 
@@ -168,7 +179,8 @@ const station = (s) => {
   const many = s.views.length > 1;
   const id = (i) => `show-${s.key}-${s.views[i].tab[0].toLowerCase()}`;
   const inputs = many ? s.views.map((v, i) => `<input class="pick-input" type="radio" name="show-${s.key}" id="${id(i)}"${i === 0 ? ' checked' : ''}>`).join('') : '';
-  const tabs = s.views.map((v, i) => (many ? `<div class="tab"><h3><label for="${id(i)}">${v.tab[0]}</label></h3><p>${v.tab[1]}</p></div>` : `<div><h3>${v.tab[0]}</h3><p>${v.tab[1]}</p></div>`)).join('');
+  const docs = (v) => `<a href="${at(v.tab[2])}">${v.tab[0]} docs</a>`;
+  const tabs = s.views.map((v, i) => (many ? `<div class="tab"><h3><label for="${id(i)}">${v.tab[0]}</label></h3><p>${v.tab[1]}</p>${docs(v)}</div>` : `<div><h3>${v.tab[0]}</h3><p>${v.tab[1]}</p>${docs(v)}</div>`)).join('');
   const views = many
     ? `<div class="views">
           ${s.views.map((v) => v.shot.replace('<figure>', '<figure class="view">')).join('\n          ')}
@@ -272,7 +284,7 @@ const docPage = (page) => {
   // The privacy page says so before its text: that file is the one that holds.
   const mirrors = page === privacy;
   return `${head({ title: page.title, description: page.description, root, path: `/${page.path}` })}
-${siteHead(root)}
+${siteHead(root, partOf(page.path))}
 <main id="content">
   <div class="wrap doc-top">
     ${crumbs(page, root)}<h1>${doc.heading}</h1>${mirrors ? `\n    <p>This page mirrors ${source}, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>` : ''}${tags(page) && `\n    ${tags(page)}`}
@@ -295,7 +307,7 @@ const listed = (root, list) => `<ul class="pages">${list.map((p) => `<li><a href
 const indexPage = (index, sections) => {
   const root = rootOf(index.path);
   return `${head({ title: index.title, description: index.description, root, path: `/${index.path}` })}
-${siteHead(root)}
+${siteHead(root, index.path)}
 <main id="content">
   <div class="wrap page-top">
     <h1>${index.heading}</h1>
@@ -321,7 +333,7 @@ ${siteHead('/')}
 <main id="content">
   <div class="wrap lost">
     <h1>There is nothing at this address</h1>
-    <p>The site has two pages: <a href="/">what Wireprobe is</a> and <a href="/privacy/">its privacy page</a>. The documentation is <a href="${links.docs}">on GitHub</a>.</p>
+    <p>Start again from <a href="/">what Wireprobe is</a>, <a href="/${DOCS_HOME}">the documentation</a> or <a href="/${GUIDES_HOME}">the guides</a>.</p>
   </div>
   ${wire}
 </main>
@@ -330,6 +342,15 @@ ${siteFoot('/')}`;
 // ── what the site is: every file public/ holds, by path ────────────────────────────────────────
 let written;
 export const pages = () => (written ??= { 'index.html': landing(), ...Object.fromEntries(PAGES.map((p) => [`${p.path}index.html`, docPage(p)])), [`${INDEXES.docs.path}index.html`]: docsIndex(), [`${INDEXES.guides.path}index.html`]: guidesIndex(), '404.html': lost() });
+// The two files a search engine reads first. The sitemap names every page that has an address,
+// in the order a reader meets them, with the day its text last changed where the build knows
+// it; so the same sources always write the same file.
+const sitemap = () => {
+  const listed = [['', null], [DOCS_HOME, null], ...GROUPS[0].pages.map((p) => [p.path, changedOn(p)]), ...GROUPS[1].pages.map((p) => [p.path, changedOn(p)]), [GUIDES_HOME, null], ...guides.map((p) => [p.path, changedOn(p)]), [privacy.path, changedOn(privacy)]];
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${listed.map(([path, day]) => `  <url><loc>${config.url}/${path}</loc>${day ? `<lastmod>${day}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`;
+};
+export const SITEMAP = 'sitemap.xml';
+export const texts = () => ({ [SITEMAP]: sitemap(), 'robots.txt': `User-agent: *\nAllow: /\n\nSitemap: ${config.url}/${SITEMAP}\n` });
 // The files copied as they are, as [the file, its path in public/]: the assets, the files served
 // from the site's root (the icon browsers ask for by its old address), the documentation's captures.
 const walk = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [join(dir, name)]));
@@ -341,7 +362,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     mkdirSync(dirname(join(out, path)), { recursive: true });
     writeFileSync(join(out, path), bytes);
   };
-  for (const [path, html] of Object.entries(pages())) write(path, html);
+  for (const [path, text] of Object.entries({ ...pages(), ...texts() })) write(path, text);
   for (const [file, path] of copies()) write(path, readFileSync(file));
-  console.log(`built ${Object.keys(pages()).length} pages and ${copies().length} files beside them into public/`);
+  console.log(`built ${Object.keys(pages()).length} pages, ${Object.keys(texts()).join(' and ')}, and ${copies().length} files beside them into public/`);
 }

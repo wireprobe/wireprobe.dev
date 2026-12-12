@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://wireprobe.dev/</loc></url>
+  <url><loc>https://wireprobe.dev/docs/</loc></url>
+  <url><loc>https://wireprobe.dev/docs/installation/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/getting-started/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/components/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/events/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/timeline/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/requests/</loc><lastmod>2026-11-28</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/server/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/diagnostics/</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/keyboard/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/troubleshooting/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/companion/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/companion/gate/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/companion/what-is-sent/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/companion/limits/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://wireprobe.dev/docs/companion/troubleshooting/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://wireprobe.dev/guides/</loc></url>
+  <url><loc>https://wireprobe.dev/guides/livewire-n-plus-one-queries/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://wireprobe.dev/guides/slow-livewire-components/</loc><lastmod>2026-12-05</lastmod></url>
+  <url><loc>https://wireprobe.dev/privacy/</loc><lastmod>2026-12-05</lastmod></url>
+</urlset>

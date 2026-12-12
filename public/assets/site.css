@@ -21,6 +21,7 @@ code,pre{font-family:var(--mono)}
 .site-head nav{display:flex;gap:26px;font-size:15.5px}
 .site-head nav a{color:var(--ink2);text-decoration:none}
 .site-head nav a:hover{color:var(--ink)}
+.site-head nav a[aria-current]{color:var(--ink);text-decoration:underline 2px var(--accent);text-underline-offset:7px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;font-size:16px;text-decoration:none;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent)}
 .btn:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--on-accent)}
@@ -62,8 +63,12 @@ code,pre{font-family:var(--mono)}
 .station .tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 40px;margin-block:28px 32px}
 .station .tabs h3,.end h3{font-size:19px;line-height:1.3}
 .station .tabs p{color:var(--ink2);font-size:16px;margin-top:4px}
+/* A tab's way into its page of the docs; above the switch's click area, which covers the tab. */
+.station .tabs a{display:inline-block;position:relative;z-index:1;margin-top:8px;font-size:15px}
 .station .cmd{margin-bottom:18px;max-width:560px}
 .station .sends{color:var(--ink2);font-size:16px;max-width:58ch;margin-block:16px 32px}
+.station .sends:has(+.sends){margin-bottom:0}
+.station .sends+.sends{margin-top:10px}
 .end{padding-top:96px}
 .end h2{max-width:20ch}
 .end ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 40px;margin-top:32px}
@@ -244,6 +249,12 @@ code,pre{font-family:var(--mono)}
   .step{margin-top:48px}
   .pages{grid-template-columns:minmax(0,1fr);padding-top:0}
   .prose .hash{display:none}
+}
+/* The narrowest phones: the header's three links tighten, and go under the lockup if they must. */
+@media (max-width:380px){
+  .site-head{flex-wrap:wrap;row-gap:10px}
+  .site-head .lockup svg{height:26px}
+  .site-head nav{gap:14px;font-size:15px}
 }
 /* On a phone a table of three columns keeps columns one can read, and scrolls. */
 @media (max-width:600px){

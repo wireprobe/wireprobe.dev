@@ -11,9 +11,7 @@ export default {
   links: {
     repo: REPO,
     companion: COMPANION,
-    docs: `${REPO}/tree/main/docs`,
     issues: `${REPO}/issues`,
-    installFromSource: `${REPO}/blob/main/docs/installation.md#from-source`,
   },
 
   // The two store buttons. Each store goes live on its own: set `live: true` and its listing's

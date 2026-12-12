@@ -20,10 +20,12 @@
 // 6. Every page states its own address on this site, once. The not-found page has none.
 // 7. Every page has one h1, and a title and a description no other page has, of a length a
 //    search result shows whole.
+// 8. The sitemap names every page that states an address, and no other; robots.txt names the
+//    sitemap and closes nothing.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { copies, pages } from './build.mjs';
+import { SITEMAP, copies, pages, texts } from './build.mjs';
 import { DOCS, REPOS, anchor } from './docs.mjs';
 import config from './src/config.mjs';
 import { RECORD, given, record, snapshot } from './sync.mjs';
@@ -35,7 +37,7 @@ const fail = (message) => failures.push(message);
 const walk = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [join(dir, name)]));
 
 // 1. public/ matches a fresh build.
-const built = pages();
+const built = { ...pages(), ...texts() };
 const copied = copies();
 const expected = new Set([...Object.keys(built), ...copied.map(([, path]) => path)]);
 const present = existsSync(out) ? walk(out).map((f) => relative(out, f)) : [];
@@ -61,6 +63,7 @@ const local = (from, ref) => {
   if (!existsSync(file)) fail(`${from}: refers to ${ref}, which is not in public/`);
   else if (heading && file.endsWith('.html') && !ids(file).has(heading)) fail(`${from}: links to ${ref}, and that page has nothing named #${heading}`);
 };
+const addresses = [];
 const titles = new Map();
 const descriptions = new Map();
 for (const path of present.filter((p) => p.endsWith('.html'))) {
@@ -78,6 +81,7 @@ for (const path of present.filter((p) => p.endsWith('.html'))) {
   if (path === '404.html') {
     if (canonical.length) fail(`${path}: states an address, and it has none of its own`);
   } else if (canonical.length !== 1 || canonical[0] !== address) fail(`${path}: must state its address once, as ${address}`);
+  else addresses.push(address);
   // One heading for the page; a title and a description of its own.
   if ((html.match(/<h1\b/g) ?? []).length !== 1) fail(`${path}: a page has one h1`);
   for (const [what, seen, pattern, min, max] of [
@@ -117,6 +121,19 @@ for (const path of present.filter((p) => p.endsWith('.css'))) {
   const css = readFileSync(join(out, path), 'utf8');
   if (/@import/i.test(css)) fail(`${path}: imports another stylesheet`);
   for (const m of css.matchAll(/url\(\s*["']?([^"')]+)["']?\s*\)/g)) (/^(https?:)?\/\//.test(m[1]) || m[1].startsWith('data:') ? fail(`${path}: loads ${m[1].slice(0, 60)} from outside public/`) : local(path, m[1]));
+}
+
+// 8. The sitemap and robots.txt, read as a search engine reads them.
+if (present.includes(SITEMAP)) {
+  const named = [...readFileSync(join(out, SITEMAP), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map((m) => m[1]);
+  for (const address of addresses) if (!named.includes(address)) fail(`${SITEMAP}: does not name ${address}`);
+  for (const address of named) if (!addresses.includes(address)) fail(`${SITEMAP}: names ${address}, which no page states as its address`);
+  if (new Set(named).size !== named.length) fail(`${SITEMAP}: names an address twice`);
+}
+if (present.includes('robots.txt')) {
+  const robots = readFileSync(join(out, 'robots.txt'), 'utf8');
+  if (!robots.split('\n').includes(`Sitemap: ${config.url}/${SITEMAP}`)) fail(`robots.txt: does not name ${config.url}/${SITEMAP}`);
+  if (/^Disallow:\s*\S/m.test(robots)) fail('robots.txt: closes part of the site to search engines');
 }
 
 // 5. The licence travels with the font.
