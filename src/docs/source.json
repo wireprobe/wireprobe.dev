@@ -1,0 +1,51 @@
+{
+  "extension": {
+    "commit": "b3e5f92625ad481ec987f05727420f313a97b371",
+    "files": {
+      "companion.md": "2026-12-05",
+      "components.md": "2026-12-01",
+      "diagnostics.md": "2026-12-01",
+      "events.md": "2026-12-01",
+      "getting-started.md": "2026-12-01",
+      "images/components.webp": "2026-11-28",
+      "images/diagnostics.webp": "2026-12-01",
+      "images/events.webp": "2026-12-01",
+      "images/requests.webp": "2026-11-28",
+      "images/server.webp": "2026-11-28",
+      "images/timeline.webp": "2026-11-28",
+      "installation.md": "2026-12-10",
+      "keyboard.md": "2026-11-29",
+      "privacy.md": "2026-12-05",
+      "requests.md": "2026-11-28",
+      "server.md": "2026-12-01",
+      "timeline.md": "2026-12-01",
+      "troubleshooting.md": "2026-12-05"
+    }
+  },
+  "companion": {
+    "commit": "0cded2fd460cd897fd87a92651399bc795795bd3",
+    "files": {
+      "gate.md": "2026-12-04",
+      "guides/performance.md": "2026-12-05",
+      "guides/queries.md": "2026-12-05",
+      "images/guides/performance-after.webp": "2026-12-05",
+      "images/guides/performance-parent.webp": "2026-12-05",
+      "images/guides/performance-phases.webp": "2026-12-05",
+      "images/guides/performance-update.webp": "2026-12-05",
+      "images/guides/performance-view.webp": "2026-12-05",
+      "images/guides/queries-across.webp": "2026-12-05",
+      "images/guides/queries-audit.webp": "2026-12-05",
+      "images/guides/queries-cargo-after.webp": "2026-12-05",
+      "images/guides/queries-cargo-before.webp": "2026-12-05",
+      "images/guides/queries-labels.webp": "2026-12-05",
+      "images/guides/queries-order.webp": "2026-12-05",
+      "images/guides/queries-origin.webp": "2026-12-05",
+      "images/guides/queries-row.webp": "2026-12-05",
+      "images/guides/queries-view.webp": "2026-12-05",
+      "images/guides/queries-withheld.webp": "2026-12-05",
+      "limits.md": "2026-12-05",
+      "troubleshooting.md": "2026-12-04",
+      "what-is-sent.md": "2026-12-05"
+    }
+  }
+}

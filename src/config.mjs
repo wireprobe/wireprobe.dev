@@ -14,9 +14,6 @@ export default {
     docs: `${REPO}/tree/main/docs`,
     issues: `${REPO}/issues`,
     installFromSource: `${REPO}/blob/main/docs/installation.md#from-source`,
-    privacyDoc: `${REPO}/blob/main/docs/privacy.md`,
-    // Where a relative link inside src/privacy.md points: its neighbours in the extension's docs.
-    privacyNeighbours: `${REPO}/blob/main/docs/`,
   },
 
   // The two store buttons. Each store goes live on its own: set `live: true` and its listing's

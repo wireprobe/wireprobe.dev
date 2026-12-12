@@ -1,0 +1,12 @@
+{
+  "name": "wireprobe.dev",
+  "private": true,
+  "description": "The site of Wireprobe. One build dependency: the Markdown reader for the documentation pages.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "marked": "18.4.1"
+  }
+}

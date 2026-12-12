@@ -1,8 +1,10 @@
-// Checks what public/ holds against the site's promises. No dependencies; Node 20 or newer.
+// Checks what public/ holds against the site's promises. Node 20 or newer; `npm ci` once, for
+// the Markdown reader the build uses.
 //
 //   node check.mjs                          everything below
-//   node check.mjs --privacy <file>         also compare src/privacy.md with the extension's
-//                                           docs/privacy.md, byte for byte
+//   node check.mjs --docs --extension <dir> --companion <dir>
+//                                           also compare src/docs/ with the docs folder of each
+//                                           checkout, byte for byte, and the recorded dates
 //   node check.mjs --links                  also list every address the pages link to, with
 //                                           where it leads
 //   node check.mjs --links --extension <dir> --companion <dir>
@@ -13,14 +15,18 @@
 // 2. No page carries a script, an inline event handler, an inline style, a frame or a form, and
 //    every page states the policy that makes its browser refuse anything from elsewhere.
 // 3. Nothing is loaded from another origin: every stylesheet, font and image is a file in public/.
-// 4. Every file a page refers to exists.
+// 4. Every file a page refers to exists, and every heading a link names is in the page it names.
 // 5. The font's licence is served beside the font.
 // 6. Every page states its own address on this site, once. The not-found page has none.
+// 7. Every page has one h1, and a title and a description no other page has, of a length a
+//    search result shows whole.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ASSETS, ROOT, pages } from './build.mjs';
+import { copies, pages } from './build.mjs';
+import { DOCS, REPOS, anchor } from './docs.mjs';
 import config from './src/config.mjs';
+import { RECORD, given, record, snapshot } from './sync.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const out = join(here, 'public');
@@ -30,7 +36,7 @@ const walk = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, nam
 
 // 1. public/ matches a fresh build.
 const built = pages();
-const copied = [...walk(join(here, 'src', ASSETS)).map((f) => [f, join(ASSETS, relative(join(here, 'src', ASSETS), f))]), ...walk(join(here, 'src', ROOT)).map((f) => [f, relative(join(here, 'src', ROOT), f)])];
+const copied = copies();
 const expected = new Set([...Object.keys(built), ...copied.map(([, path]) => path)]);
 const present = existsSync(out) ? walk(out).map((f) => relative(out, f)) : [];
 for (const path of expected) if (!present.includes(path)) fail(`public/${path} is missing: run node build.mjs`);
@@ -44,19 +50,25 @@ for (const [file, path] of copied) {
 
 // 2–4. What the pages and the stylesheet contain.
 const links = new Map();
+// The anchors a page offers: every id in it.
+const idsOf = new Map();
+const ids = (file) => idsOf.get(file) ?? idsOf.set(file, new Set([...readFileSync(file, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))).get(file);
 const local = (from, ref) => {
-  const clean = ref.split('#')[0].split('?')[0];
-  if (!clean) return;
-  const target = clean.startsWith('/') ? join(out, clean) : join(dirname(join(out, from)), clean);
+  const [before, heading] = ref.split('#');
+  const clean = before.split('?')[0];
+  const target = !clean ? join(out, from) : clean.startsWith('/') ? join(out, clean) : join(dirname(join(out, from)), clean);
   const file = clean.endsWith('/') || (existsSync(target) && statSync(target).isDirectory()) ? join(target, 'index.html') : target;
   if (!existsSync(file)) fail(`${from}: refers to ${ref}, which is not in public/`);
+  else if (heading && file.endsWith('.html') && !ids(file).has(heading)) fail(`${from}: links to ${ref}, and that page has nothing named #${heading}`);
 };
+const titles = new Map();
+const descriptions = new Map();
 for (const path of present.filter((p) => p.endsWith('.html'))) {
   const html = readFileSync(join(out, path), 'utf8');
   for (const [pattern, what] of [
     [/<script\b/i, 'a script'],
     [/<(iframe|frame|object|embed|form)\b/i, 'a frame, an embed or a form'],
-    [/\son[a-z]+\s*=/i, 'an inline event handler'],
+    [/<[a-z][^>]*\son[a-z]+\s*=/i, 'an inline event handler'],
     [/<meta[^>]+http-equiv\s*=\s*["']?refresh/i, 'a redirect'],
     [/<base\b/i, 'a base address'],
   ]) if (pattern.test(html)) fail(`${path}: carries ${what}`);
@@ -66,6 +78,18 @@ for (const path of present.filter((p) => p.endsWith('.html'))) {
   if (path === '404.html') {
     if (canonical.length) fail(`${path}: states an address, and it has none of its own`);
   } else if (canonical.length !== 1 || canonical[0] !== address) fail(`${path}: must state its address once, as ${address}`);
+  // One heading for the page; a title and a description of its own.
+  if ((html.match(/<h1\b/g) ?? []).length !== 1) fail(`${path}: a page has one h1`);
+  for (const [what, seen, pattern, min, max] of [
+    ['title', titles, /<title>([^<]*)<\/title>/, 10, 65],
+    ['description', descriptions, /<meta name="description" content="([^"]*)">/, 50, 160],
+  ]) {
+    const text = pattern.exec(html)?.[1];
+    if (!text) fail(`${path}: no ${what}`);
+    else if (seen.has(text)) fail(`${path}: its ${what} is also the ${what} of ${seen.get(text)}`);
+    else if (path !== '404.html' && (text.length < min || text.length > max)) fail(`${path}: its ${what} is ${text.length} characters, outside ${min} to ${max}`);
+    if (text) seen.set(text, path);
+  }
   // Everything the browser fetches by itself: stylesheets, preloads, images.
   for (const m of html.matchAll(/<link\b[^>]*\bhref="([^"]+)"/g)) {
     if (m[0].startsWith('<link rel="canonical" ')) continue;
@@ -98,34 +122,60 @@ for (const path of present.filter((p) => p.endsWith('.css'))) {
 // 5. The licence travels with the font.
 for (const path of present.filter((p) => /\.woff2?$/.test(p))) if (!present.includes(join(dirname(path), 'OFL.txt'))) fail(`${path}: its licence text is not beside it`);
 
-// --privacy <file>: the mirror's source is the extension's file, byte for byte.
-const at = process.argv.indexOf('--privacy');
-if (at !== -1) {
-  const canonical = process.argv[at + 1];
-  if (!canonical || !existsSync(canonical)) fail(`--privacy: no file at ${canonical}`);
-  else if (!readFileSync(canonical).equals(readFileSync(join(here, 'src/privacy.md')))) fail(`src/privacy.md differs from ${canonical}: copy the file again and rebuild`);
-  else console.log(`src/privacy.md is ${canonical}, byte for byte`);
+// --docs: src/docs/ is the docs folder of each repository, byte for byte: every file a page is
+// made from and every capture it shows, no file more, and the day each one last changed.
+if (process.argv.includes('--docs')) {
+  const snapshots = {};
+  for (const repo of Object.keys(REPOS)) {
+    const dir = given(`--${repo}`);
+    if (!dir || !existsSync(join(dir, '.git'))) {
+      fail(`--docs: --${repo} <dir> must be a checkout of ${REPOS[repo].name}`);
+      continue;
+    }
+    snapshots[repo] = snapshot(repo, dir);
+    for (const problem of snapshots[repo].problems) fail(problem);
+    const held = existsSync(join(DOCS, repo)) ? walk(join(DOCS, repo)).map((f) => relative(join(DOCS, repo), f).split('\\').join('/')) : [];
+    for (const [path, { bytes }] of snapshots[repo].files) {
+      if (!held.includes(path)) fail(`src/docs/${repo}/${path} is missing: run node sync.mjs`);
+      else if (!bytes.equals(readFileSync(join(DOCS, repo, path)))) fail(`src/docs/${repo}/${path} differs from ${dir}/docs/${path}: run node sync.mjs`);
+    }
+    for (const path of held) if (!snapshots[repo].files.has(path)) fail(`src/docs/${repo}/${path} is not a file the pages use: run node sync.mjs`);
+  }
+  if (Object.keys(snapshots).length === Object.keys(REPOS).length) {
+    const now = JSON.parse(record(snapshots));
+    const kept = existsSync(RECORD) ? JSON.parse(readFileSync(RECORD, 'utf8')) : {};
+    for (const repo of Object.keys(REPOS)) {
+      if (JSON.stringify(now[repo].files) !== JSON.stringify(kept[repo]?.files)) fail(`src/docs/source.json: the dates recorded for ${REPOS[repo].name} are not the ones its history gives: run node sync.mjs`);
+    }
+    if (!failures.length) console.log('src/docs/ is the two docs folders, byte for byte, with the dates their histories give');
+  }
 }
 
 // --links: every outside address, and where it leads. An address into one of the two
 // repositories names a page, a folder, or a file and perhaps a heading in it. Given a checkout
 // (--extension <dir>, --companion <dir>), the folder, the file and the heading must be there.
 if (process.argv.includes('--links')) {
-  const given = (flag) => (process.argv.includes(flag) ? process.argv[process.argv.indexOf(flag) + 1] : null);
   const repos = [
     { base: config.links.repo, name: 'the extension\u2019s repository', dir: given('--extension') },
     { base: config.links.companion, name: 'the companion\u2019s repository', dir: given('--companion') },
   ];
   for (const repo of repos) if (repo.dir && !existsSync(join(repo.dir, '.git'))) fail(`--links: ${repo.dir} is not a checkout of ${repo.name}`);
-  // A heading's anchor as GitHub writes it: lower case, punctuation dropped, spaces to hyphens.
-  const anchor = (heading) => heading.replace(/`|\*/g, '').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+  const headingIn = (file, heading) => existsSync(file) && readFileSync(file, 'utf8').split('\n').some((line) => /^#{1,6}\s/.test(line) && anchor(line.replace(/^#+\s/, '')) === heading);
   const leadsTo = (url) => {
     const store = config.stores.find((s) => s.live && s.url === url);
     if (store) return `the listing at ${store.name}: not looked at`;
-    const repo = repos.find((r) => url === r.base || url.startsWith(`${r.base}/`));
+    const repo = repos.find((r) => url === r.base || url.startsWith(`${r.base}/`) || url.startsWith(`${r.base}#`));
     if (!repo) return 'another site: not looked at';
     const rest = url.slice(repo.base.length);
     if (rest === '') return `the page of ${repo.name}`;
+    // A heading of the README, which the repository's page shows.
+    if (rest.startsWith('#')) {
+      const what = `the README of ${repo.name}, at the heading ${rest}`;
+      if (!repo.dir) return `${what}: not looked for (no checkout given)`;
+      if (headingIn(join(repo.dir, 'README.md'), rest.slice(1))) return `${what}: found`;
+      fail(`${url}: the README has no heading that makes the anchor ${rest}`);
+      return `${what}: the heading is MISSING`;
+    }
     if (rest === '/issues') return `the issue tracker of ${repo.name}`;
     if (rest === '/releases') return `the releases of ${repo.name}`;
     const m = /^\/(blob|tree)\/main\/([^#]+)(?:#(.+))?$/.exec(rest);
@@ -138,7 +188,7 @@ if (process.argv.includes('--links')) {
       fail(`${url}: ${repo.dir} has no ${kind === 'tree' ? 'folder' : 'file'} ${file}`);
       return `${what}: MISSING`;
     }
-    if (heading && !readFileSync(target, 'utf8').split('\n').some((line) => /^#{1,6}\s/.test(line) && anchor(line.replace(/^#+\s/, '')) === heading)) {
+    if (heading && !headingIn(target, heading)) {
       fail(`${url}: ${file} has no heading that makes the anchor #${heading}`);
       return `${what}: the file is there, the heading is MISSING`;
     }

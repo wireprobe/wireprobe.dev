@@ -88,7 +88,7 @@ code,pre{font-family:var(--mono)}
 .prose{max-width:68ch}
 .prose h2{font-size:clamp(26px,3vw,34px);line-height:1.12;letter-spacing:-.01em;margin-top:56px}
 .prose p{margin-top:16px;color:var(--ink2)}
-.prose p:first-child{margin-top:0;font-size:19px;color:var(--ink)}
+.prose>p:first-child{margin-top:0;font-size:19px;color:var(--ink)}
 .prose ul{margin-top:16px;display:grid;gap:14px}
 .prose li{color:var(--ink2);padding-left:18px;border-left:2px solid var(--line)}
 .prose strong{color:var(--ink)}
@@ -154,3 +154,28 @@ code,pre{font-family:var(--mono)}
 .lost{padding-block:40px 96px}
 .lost h1{font-size:clamp(42px,5.3vw,76px);line-height:1;letter-spacing:-.03em}
 .lost p{color:var(--ink2);max-width:60ch;margin-top:18px}
+/* The documentation pages: what a file's text holds beyond the privacy page's. */
+.prose h3{font-size:21px;line-height:1.25;margin-top:36px}
+.prose li>p:first-child{margin-top:0}
+.prose li ul,.prose li ol{margin-top:12px}
+.prose ol{margin-top:16px;display:grid;gap:10px;padding-left:1.6em;list-style:decimal}
+.prose ol>li{padding-left:6px;border-left:0}
+.prose figure{margin-top:20px}
+.prose figure img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:var(--raised)}
+.prose pre{margin:16px 0 0;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:14px 16px;font-size:14.5px;line-height:1.5;overflow-x:auto;color:var(--ink)}
+.prose pre code{font-size:inherit;background:none;border:0;border-radius:0;padding:0}
+/* A table wider than the column scrolls inside it, so the page never does. */
+.prose .table{margin-top:16px;overflow-x:auto}
+.prose table{border-collapse:collapse;min-width:100%;font-size:.94em}
+.prose th,.prose td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.prose th{color:var(--ink);font-weight:600;border-bottom-color:var(--line-strong)}
+.prose blockquote{margin:16px 0 0;padding-left:18px;border-left:2px solid var(--accent)}
+.prose blockquote>p:first-child{margin-top:0}
+.prose .source{margin-top:56px;font-size:15px;color:var(--quiet)}
+/* The pages that list the others, and a guide's tags. */
+.pages a{font-family:var(--head);font-weight:600;word-spacing:.08em;font-size:19px}
+.pages li p{margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags li{font-size:13.5px;line-height:1.5;color:var(--ink2);border:1px solid var(--line-strong);border-radius:999px;padding:1px 10px}
+.pages .tags{display:inline-flex;margin:0 0 0 10px;vertical-align:middle}
+.pages .tags li{padding-left:10px;border-left:1px solid var(--line-strong)}

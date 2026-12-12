@@ -1,14 +1,17 @@
-// Builds the site: plain files in public/, from src/. No dependencies; Node 20 or newer.
+// Builds the site: plain files in public/, from src/. Node 20 or newer, and one dependency, the
+// Markdown reader docs.mjs uses: `npm ci` once.
 //
 //   node build.mjs          write public/
 //   node check.mjs          verify what public/ holds (see that file)
+//   node sync.mjs           copy the documentation from its two repositories (see that file)
 //
 // The pages carry no script. Everything they load comes from public/ itself, and each page tells
 // the browser so: its Content-Security-Policy allows the site's own stylesheet, images and font
 // and nothing else, so even a mistake in a page could not make a browser fetch from elsewhere.
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { INDEXES, PAGES, REPOS, docImages, render, rootOf, sourceOf } from './docs.mjs';
 import config from './src/config.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -213,64 +216,62 @@ ${siteHead('')}
 </main>
 ${siteFoot('')}`;
 
-// ── the privacy page: src/privacy.md, word for word ────────────────────────────────────────────
-// src/privacy.md is a copy of docs/privacy.md in the extension's repository, which is the
-// canonical text. The Markdown that file uses is small: one h1, h2, paragraphs, bullet lists,
-// **bold**, *italic*, `code` and links. Anything else stops the build, so the page cannot drift
-// from the file without someone noticing.
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const inline = (s) =>
-  esc(s)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, text, href) => `<a href="${/^https?:/.test(href) ? href : links.privacyNeighbours + href}">${text}</a>`);
-export const mirror = (md) => {
-  const blocks = md.replace(/\r/g, '').trim().split(/\n{2,}/);
-  let title = '';
-  const out = [];
-  for (const block of blocks) {
-    const lines = block.split('\n');
-    if (/^# /.test(block)) {
-      if (title) throw new Error('privacy.md: a second h1');
-      title = block.slice(2).trim();
-    } else if (/^## /.test(block)) out.push(`<h2>${inline(block.slice(3).trim())}</h2>`);
-    else if (/^- /.test(block)) {
-      const items = [];
-      for (const line of lines) {
-        if (/^- /.test(line)) items.push(line.slice(2));
-        else if (/^ {2}\S/.test(line) && items.length) items[items.length - 1] += ` ${line.trim()}`;
-        else throw new Error(`privacy.md: a list line this build does not know: ${line}`);
-      }
-      out.push(`<ul>${items.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`);
-    } else if (/^(#{3,}|>|\||```|\d+\. )/.test(block)) throw new Error(`privacy.md: a block this build does not know: ${lines[0]}`);
-    else out.push(`<p>${inline(lines.map((l) => l.trim()).join(' '))}</p>`);
-  }
-  if (!title) throw new Error('privacy.md: no h1');
-  return { title, html: out.join('\n        ') };
-};
-
-const privacy = () => {
-  const doc = mirror(readFileSync(src('privacy.md'), 'utf8'));
-  return `${head({ title: `${doc.title} · Wireprobe`, description: 'What Wireprobe reads, what it never does, and what the optional companion package sends.', root: '../', path: '/privacy/' })}
-${siteHead('../')}
+// ── the documentation: the files in src/docs/, each on a page of its own ───────────────────────
+// docs.mjs reads a file into its heading and its text; src/docs/pages.mjs says where the page
+// lives and what a search result says about it. A page names the file it is.
+const PRIVACY = 'privacy/';
+const tags = (page) => (page.tags ? `<ul class="tags" aria-label="Tags">${page.tags.map((t) => `<li>${t}</li>`).join('')}</ul>` : '');
+const docPage = (page) => {
+  const doc = render(page);
+  const root = rootOf(page.path);
+  const source = `<a href="${sourceOf(page)}"><code>docs/${page.file}</code></a> in ${REPOS[page.repo].name}`;
+  // The privacy page says so before its text: that file is the one that holds.
+  const mirrors = page.path === PRIVACY;
+  return `${head({ title: page.title, description: page.description, root, path: `/${page.path}` })}
+${siteHead(root)}
 <main id="content">
   <div class="wrap page-top">
-    <h1>${doc.title}</h1>
-    <p>This page mirrors <a href="${links.privacyDoc}"><code>docs/privacy.md</code></a> in the extension’s repository, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>
+    <h1>${doc.heading}</h1>${mirrors ? `\n    <p>This page mirrors ${source}, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>` : ''}${tags(page) && `\n    ${tags(page)}`}
   </div>
   ${wire}
   <div class="wrap">
     <div class="sheet">
-      <p class="where">The extension, then the companion</p>
+      <p class="where">${mirrors ? 'The extension, then the companion' : page.guide ? 'Guide' : REPOS[page.repo].where}</p>
       <div class="prose">
-        ${doc.html}
+${doc.html}${mirrors ? '' : `\n<p class="source">This page is ${source}.</p>`}
       </div>
     </div>
   </div>
 </main>
-${siteFoot('../')}`;
+${siteFoot(root)}`;
 };
+
+// The two pages that list the others, written from the table: a page's name is its own heading.
+const listed = (root, list) => `<ul class="pages">${list.map((p) => `<li><a href="${root}${p.path}">${render(p).heading}</a>${tags(p)}<p>${p.description}</p></li>`).join('\n')}</ul>`;
+const indexPage = (index, sections) => {
+  const root = rootOf(index.path);
+  return `${head({ title: index.title, description: index.description, root, path: `/${index.path}` })}
+${siteHead(root)}
+<main id="content">
+  <div class="wrap page-top">
+    <h1>${index.heading}</h1>
+    <p>${index.description}</p>
+  </div>
+  ${wire}
+  <div class="wrap">
+    ${sections.map(([where, list]) => `<section class="sheet">
+      <p class="where">${where}</p>
+      <div class="prose">
+${listed(root, list)}
+      </div>
+    </section>`).join('\n    ')}
+  </div>
+</main>
+${siteFoot(root)}`;
+};
+const guides = PAGES.filter((p) => p.guide);
+const docsIndex = () => indexPage(INDEXES.docs, [...Object.entries(REPOS).map(([repo, { where }]) => [where, PAGES.filter((p) => p.repo === repo && !p.guide)]), ['Guides', guides]]);
+const guidesIndex = () => indexPage(INDEXES.guides, [['Guides', guides]]);
 
 // ── the page for an address that does not exist ────────────────────────────────────────────────
 // Served from the site's root by the host, at any depth: its addresses are absolute.
@@ -286,18 +287,20 @@ ${siteHead('/')}
 ${siteFoot('/')}`;
 
 // ── what the site is: every file public/ holds, by path ────────────────────────────────────────
-export const pages = () => ({ 'index.html': landing(), 'privacy/index.html': privacy(), '404.html': lost() });
-export const ASSETS = 'assets';
-// Files served from the site's root as they are (the icon browsers ask for by its old address).
-export const ROOT = 'root';
+let written;
+export const pages = () => (written ??= { 'index.html': landing(), ...Object.fromEntries(PAGES.map((p) => [`${p.path}index.html`, docPage(p)])), [`${INDEXES.docs.path}index.html`]: docsIndex(), [`${INDEXES.guides.path}index.html`]: guidesIndex(), '404.html': lost() });
+// The files copied as they are, as [the file, its path in public/]: the assets, the files served
+// from the site's root (the icon browsers ask for by its old address), the documentation's captures.
+const walk = (dir) => readdirSync(dir).flatMap((name) => (statSync(join(dir, name)).isDirectory() ? walk(join(dir, name)) : [join(dir, name)]));
+export const copies = () => [...walk(src('assets')).map((f) => [f, join('assets', relative(src('assets'), f))]), ...walk(src('root')).map((f) => [f, relative(src('root'), f)]), ...docImages()];
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = join(here, 'public');
-  for (const [path, html] of Object.entries(pages())) {
+  const write = (path, bytes) => {
     mkdirSync(dirname(join(out, path)), { recursive: true });
-    writeFileSync(join(out, path), html);
-  }
-  cpSync(src(ASSETS), join(out, ASSETS), { recursive: true });
-  cpSync(src(ROOT), out, { recursive: true });
-  console.log(`built ${Object.keys(pages()).length} pages and ${ASSETS}/ into public/`);
+    writeFileSync(join(out, path), bytes);
+  };
+  for (const [path, html] of Object.entries(pages())) write(path, html);
+  for (const [file, path] of copies()) write(path, readFileSync(file));
+  console.log(`built ${Object.keys(pages()).length} pages and ${copies().length} files beside them into public/`);
 }
