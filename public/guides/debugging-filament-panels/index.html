@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Debug a Filament panel: state, requests, queries · Wireprobe</title>
+<meta name="description" content="How to debug a Filament panel with Wireprobe: the Livewire components of a page, what a table filter sends, a form before it is saved, the queries behind it.">
+<link rel="canonical" href="https://wireprobe.dev/guides/debugging-filament-panels/">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wireprobe">
+<meta property="og:title" content="Debug a Filament panel: state, requests, queries · Wireprobe">
+<meta property="og:description" content="How to debug a Filament panel with Wireprobe: the Livewire components of a page, what a table filter sends, a form before it is saved, the queries behind it.">
+<meta property="og:url" content="https://wireprobe.dev/guides/debugging-filament-panels/">
+<meta property="og:image" content="https://wireprobe.dev/assets/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Wireprobe: the Requests tab of the panel and the Timeline, beside the words “See a Livewire app from the inside”.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/outfit-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to the content</a>
+<header class="wrap site-head">
+  <a class="lockup" href="../../" aria-label="Wireprobe, home"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireprobe" viewBox="0 0 77.441 16"><clipPath id="wp-tile-head"><rect width="16" height="16" rx="3.5"/></clipPath><rect width="16" height="16" rx="3.5" fill="#176b51"/><g clip-path="url(#wp-tile-head)"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="#fdfdfb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path transform="translate(21)" d="M3.990 12.500L2.757 12.500L0 4L1.620 4L3.385 9.659L5.127 4L6.348 4L8.077 9.647L9.854 4L11.474 4L8.706 12.500L7.484 12.500L5.731 6.829L3.990 12.500ZM13.784 12.500L12.188 12.500L12.188 6.660L13.784 6.660L13.784 12.500ZM12.986 5.717L12.986 5.717Q12.599 5.717 12.345 5.457Q12.091 5.197 12.091 4.810L12.091 4.810Q12.091 4.435 12.345 4.169Q12.599 3.903 12.986 3.903L12.986 3.903Q13.385 3.903 13.633 4.169Q13.881 4.435 13.881 4.810L13.881 4.810Q13.881 5.197 13.633 5.457Q13.385 5.717 12.986 5.717ZM16.528 12.500L14.945 12.500L14.945 6.660L16.528 6.660L16.528 7.180Q16.528 7.168 16.541 7.156L16.541 7.156Q17.060 6.539 18.040 6.539L18.040 6.539Q18.463 6.539 18.802 6.678Q19.140 6.817 19.418 7.132L19.418 7.132L18.427 8.268Q18.294 8.123 18.106 8.050Q17.919 7.978 17.677 7.978L17.677 7.978Q17.169 7.978 16.849 8.298Q16.528 8.619 16.528 9.272L16.528 9.272L16.528 12.500ZM22.368 12.621L22.368 12.621Q21.450 12.621 20.736 12.228Q20.023 11.835 19.606 11.146Q19.188 10.457 19.188 9.574L19.188 9.574Q19.188 8.703 19.594 8.020Q19.999 7.337 20.700 6.932Q21.401 6.527 22.260 6.527L22.260 6.527Q23.106 6.527 23.753 6.908Q24.400 7.289 24.768 7.948Q25.137 8.607 25.137 9.441L25.137 9.441Q25.137 9.598 25.119 9.761Q25.101 9.925 25.053 10.130L25.053 10.130L20.784 10.142Q20.833 10.324 20.917 10.469L20.917 10.469Q21.111 10.868 21.486 11.079Q21.861 11.291 22.356 11.291L22.356 11.291Q22.804 11.291 23.166 11.140Q23.529 10.989 23.795 10.686L23.795 10.686L24.726 11.617Q24.303 12.113 23.692 12.367Q23.082 12.621 22.368 12.621ZM20.784 8.957L20.784 8.957L23.614 8.945Q23.565 8.740 23.493 8.570L23.493 8.570Q23.324 8.220 23.015 8.032Q22.707 7.845 22.260 7.845L22.260 7.845Q21.788 7.845 21.437 8.057Q21.087 8.268 20.905 8.643L20.905 8.643Q20.833 8.788 20.784 8.957ZM29.115 12.621L29.115 12.621Q28.486 12.621 27.979 12.355L27.979 12.355Q27.676 12.210 27.447 11.980L27.447 11.980L27.447 14.942L25.875 14.942L25.875 6.660L27.459 6.660L27.459 7.180Q27.688 6.962 27.991 6.805L27.991 6.805Q28.486 6.539 29.115 6.539L29.115 6.539Q29.925 6.539 30.566 6.938Q31.207 7.337 31.576 8.026Q31.945 8.716 31.945 9.586L31.945 9.586Q31.945 10.445 31.576 11.134Q31.207 11.823 30.566 12.222Q29.925 12.621 29.115 12.621ZM28.837 11.158L28.837 11.158Q29.272 11.158 29.611 10.958Q29.950 10.759 30.137 10.402Q30.324 10.046 30.324 9.574L30.324 9.574Q30.324 9.115 30.137 8.758Q29.950 8.401 29.611 8.202Q29.272 8.002 28.837 8.002L28.837 8.002Q28.414 8.002 28.075 8.202Q27.737 8.401 27.549 8.758Q27.362 9.115 27.362 9.574L27.362 9.574Q27.362 10.046 27.549 10.402Q27.737 10.759 28.069 10.958Q28.402 11.158 28.837 11.158ZM34.326 12.500L32.743 12.500L32.743 6.660L34.326 6.660L34.326 7.180Q34.326 7.168 34.339 7.156L34.339 7.156Q34.858 6.539 35.838 6.539L35.838 6.539Q36.261 6.539 36.600 6.678Q36.938 6.817 37.216 7.132L37.216 7.132L36.225 8.268Q36.092 8.123 35.904 8.050Q35.717 7.978 35.475 7.978L35.475 7.978Q34.967 7.978 34.647 8.298Q34.326 8.619 34.326 9.272L34.326 9.272L34.326 12.500ZM40.118 12.621L40.118 12.621Q39.235 12.621 38.528 12.216Q37.821 11.811 37.404 11.116Q36.986 10.420 36.986 9.562L36.986 9.562Q36.986 8.703 37.398 8.020Q37.809 7.337 38.522 6.932Q39.235 6.527 40.106 6.527L40.106 6.527Q41.001 6.527 41.708 6.932Q42.415 7.337 42.826 8.020Q43.238 8.703 43.238 9.562L43.238 9.562Q43.238 10.420 42.826 11.116Q42.415 11.811 41.708 12.216Q41.001 12.621 40.118 12.621ZM40.106 11.146L40.106 11.146Q40.553 11.146 40.898 10.946Q41.243 10.747 41.430 10.390Q41.617 10.033 41.617 9.574L41.617 9.574Q41.617 9.115 41.424 8.764Q41.230 8.413 40.892 8.214Q40.553 8.014 40.106 8.014L40.106 8.014Q39.671 8.014 39.332 8.214Q38.994 8.413 38.800 8.764Q38.607 9.115 38.607 9.574L38.607 9.574Q38.607 10.033 38.800 10.390Q38.994 10.747 39.332 10.946Q39.671 11.146 40.106 11.146ZM47.252 12.621L47.252 12.621Q46.623 12.621 46.115 12.355L46.115 12.355Q45.813 12.198 45.583 11.968L45.583 11.968L45.583 12.500L44.011 12.500L44.011 3.758L45.595 3.758L45.595 7.168Q45.825 6.938 46.127 6.793L46.127 6.793Q46.635 6.539 47.252 6.539L47.252 6.539Q48.062 6.539 48.703 6.938Q49.344 7.337 49.712 8.026Q50.081 8.716 50.081 9.586L50.081 9.586Q50.081 10.445 49.712 11.134Q49.344 11.823 48.703 12.222Q48.062 12.621 47.252 12.621ZM46.986 11.158L46.986 11.158Q47.421 11.158 47.754 10.958Q48.086 10.759 48.273 10.402Q48.461 10.046 48.461 9.574L48.461 9.574Q48.461 9.115 48.273 8.758Q48.086 8.401 47.748 8.202Q47.409 8.002 46.974 8.002Q46.538 8.002 46.206 8.202Q45.873 8.401 45.686 8.758Q45.499 9.115 45.499 9.574L45.499 9.574Q45.499 10.046 45.686 10.402Q45.873 10.759 46.212 10.958Q46.550 11.158 46.986 11.158ZM53.672 12.621L53.672 12.621Q52.753 12.621 52.040 12.228Q51.326 11.835 50.909 11.146Q50.492 10.457 50.492 9.574L50.492 9.574Q50.492 8.703 50.897 8.020Q51.302 7.337 52.004 6.932Q52.705 6.527 53.563 6.527L53.563 6.527Q54.410 6.527 55.057 6.908Q55.703 7.289 56.072 7.948Q56.441 8.607 56.441 9.441L56.441 9.441Q56.441 9.598 56.423 9.761Q56.405 9.925 56.356 10.130L56.356 10.130L52.088 10.142Q52.137 10.324 52.221 10.469L52.221 10.469Q52.415 10.868 52.789 11.079Q53.164 11.291 53.660 11.291L53.660 11.291Q54.107 11.291 54.470 11.140Q54.833 10.989 55.099 10.686L55.099 10.686L56.030 11.617Q55.607 12.113 54.996 12.367Q54.385 12.621 53.672 12.621ZM52.088 8.957L52.088 8.957L54.917 8.945Q54.869 8.740 54.797 8.570L54.797 8.570Q54.627 8.220 54.319 8.032Q54.011 7.845 53.563 7.845L53.563 7.845Q53.092 7.845 52.741 8.057Q52.390 8.268 52.209 8.643L52.209 8.643Q52.137 8.788 52.088 8.957Z" fill="currentColor"/></svg></a>
+  <nav aria-label="Site"><a href="../../docs/">Docs</a><a href="../../guides/" aria-current="true">Guides</a><a href="https://github.com/wireprobe/wireprobe">GitHub</a></nav>
+</header>
+<main id="content">
+  <div class="wrap doc-top">
+    <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../guides/">Guides</a></li></ol></nav>
+    <h1>Debugging a Filament panel</h1>
+    <ul class="tags" aria-label="Tags"><li>filament</li><li>debugging</li></ul>
+  </div>
+  <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
+  <div class="wrap docs">
+    <nav class="pages-nav" aria-label="Documentation">
+      <input class="pick-input pages-open" type="checkbox" id="pages-open"><label for="pages-open">All pages</label>
+      <div class="list">
+        <p class="group">The extension</p>
+        <ul><li><a href="../../docs/installation/">Installation</a></li><li><a href="../../docs/getting-started/">Getting started</a></li><li><a href="../../docs/components/">Components</a></li><li><a href="../../docs/events/">Events</a></li><li><a href="../../docs/timeline/">Timeline</a></li><li><a href="../../docs/requests/">Requests</a></li><li><a href="../../docs/server/">Server</a></li><li><a href="../../docs/diagnostics/">Diagnostics</a></li><li><a href="../../docs/keyboard/">Keyboard navigation</a></li><li><a href="../../docs/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">The companion</p>
+        <ul><li><a href="../../docs/companion/">The companion package</a></li><li><a href="../../docs/companion/gate/">The gate</a></li><li><a href="../../docs/companion/what-is-sent/">What is sent, and what is not</a></li><li><a href="../../docs/companion/limits/">Limits</a></li><li><a href="../../docs/companion/troubleshooting/">Troubleshooting</a></li></ul>
+        <p class="group">Guides</p>
+        <ul><li><a href="../../guides/livewire-n-plus-one-queries/">Reading the Queries view</a></li><li><a href="../../guides/slow-livewire-components/">Reading the Performance view</a></li><li><a href="#content" aria-current="page">Debugging a Filament panel</a></li></ul>
+        <ul class="alone"><li><a href="../../privacy/">Privacy</a></li></ul>
+      </div>
+    </nav>
+    <article>
+      <nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#running-the-demo">Running the demo</a></li><li><a href="#1-a-page-is-several-components">1. A page is several components</a></li><li><a href="#2-what-a-table-filter-sends">2. What a table filter sends</a></li><li><a href="#3-a-form-before-it-is-saved">3. A form before it is saved</a></li><li><a href="#4-the-queries-behind-a-page">4. The queries behind a page</a></li><li><a href="#what-to-expect-on-a-filament-panel">What to expect on a Filament panel</a></li></ul></nav>
+      <div class="prose">
+<p>A Filament panel is a Livewire application: every resource page, widget and relation manager is
+a Livewire component, and a table's filters or a form's fields are its state. This guide shows
+what Wireprobe reads on one: the components of a page, what a table filter sends, a form before
+it is saved, and the queries behind a page.</p>
+<p>Every label below is what the panel shows. The numbers come from
+<a href="https://github.com/filamentphp/demo">Filament's demo application</a> (Filament 5.12.3, Livewire
+4.4.10, Laravel 13, PHP 8.4, SQLite), each from one request. The demo seeds its data at random,
+so yours will differ.</p>
+<p>The Components, Events, Timeline and Requests tabs need only the browser extension. The Server
+tab, and the server figures inside a request, come from this package.</p>
+<h2 id="running-the-demo">Running the demo <a class="hash" href="#running-the-demo" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>You need PHP 8.4, Composer and Node.js, and a browser with
+<a href="../../docs/installation/">the Wireprobe extension</a>.</p>
+<pre data-lang="bash"><code>git clone https://github.com/filamentphp/demo filament-demo
+cd filament-demo
+composer install
+composer setup                               # key, SQLite database, seed
+npm install &amp;&amp; npm run build                 # the panel's theme
+composer require --dev wireprobe/companion
+php artisan serve</code></pre>
+<p>Open the address <code>php artisan serve</code> prints and sign in with the account the form offers. Go to
+<strong>Orders</strong>, open DevTools and choose the <strong>Wireprobe</strong> panel.</p>
+<p>The companion needs no configuration here: in the <code>local</code> environment it measures every
+request. <code>php artisan wireprobe:status</code> says what it will do.</p>
+<h2 id="1-a-page-is-several-components">1. A page is several components <a class="hash" href="#1-a-page-is-several-components" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <strong>Components</strong> tab lists six on the Orders page. Turn on <strong>Highlight all</strong> and each is
+outlined and named on the page:</p>
+<figure><a href="../../assets/docs/companion/guides/filament-highlight.webp"><img src="../../assets/docs/companion/guides/filament-highlight.webp" width="1280" height="800" alt="Filament's Orders page with Highlight all on: the sidebar, the global search, the notifications, the list page and its stats widget outlined and named" loading="lazy"></a></figure>
+<p>Filament registers its components by class, so a component's name is its class name:
+<code>App\Filament\Resources\Shop\Orders\Pages\ListOrders</code> is the list page, with the <code>OrderStats</code>
+widget inside it. The sidebar, the global search and the two notification components belong to
+the panel and are on every page.</p>
+<p>Pick the list page and its <strong>State</strong> is the table: <code>tableSearch</code>, <code>tableSort</code>, <code>tableFilters</code>,
+<code>tableGrouping</code>, <code>activeTab</code>, the paginator. These are the properties a search, a sort or a
+filter changes.</p>
+<figure><a href="../../assets/docs/companion/guides/filament-components.webp"><img src="../../assets/docs/companion/guides/filament-components.webp" width="1280" height="772" alt="The Components tab with the Orders list page selected: its 31 properties, the table's search, sort, filters and active tab among them" loading="lazy"></a></figure>
+<p>The <strong>Alpine</strong> tab beside State lists the Alpine scopes inside the component, 47 on this page.</p>
+<h2 id="2-what-a-table-filter-sends">2. What a table filter sends <a class="hash" href="#2-what-a-table-filter-sends" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Open the table's filters, set <strong>Created from</strong> and press <strong>Apply</strong>. The <strong>Requests</strong> tab gets a
+row, <code>applyTableFilters()</code>:</p>
+<figure><a href="../../assets/docs/companion/guides/filament-request.webp"><img src="../../assets/docs/companion/guides/filament-request.webp" width="1280" height="772" alt="The Requests tab on the filter's request: the update it sent, the method it called, the two components it carried and the size of what came back" loading="lazy"></a></figure>
+<ul><li><strong>Sent</strong>: one update, <code>tableDeferredFilters.created_at.created_from = &quot;2026-12-01&quot;</code>, and one
+call, <code>applyTableFilters()</code>. Filament keeps a filter you are still editing in
+<code>tableDeferredFilters</code> and copies it to <code>tableFilters</code> when you apply it. The <strong>Changes</strong>
+sub-tab shows both properties changed and the other 29 as they were.</li>
+<li><strong>Two components in this request</strong>: the list page and the stats widget, which follows the
+table's filters.</li>
+<li><strong>Received 271 KB</strong> for 5.3 KB sent. The list page's line says where it went: <em>245 KB HTML ·
+90 % of the response</em>. A Filament table comes back whole on each interaction, so the <em>large
+payload</em> mark (100 KB in either direction) is on most table requests. It is the size, not a
+fault.</li>
+<li><strong>Server 48 ms</strong> of 117 ms in total, and 12 queries. The list page took 23.77 ms: Render
+19.53, View 19.36 inside it, and its 5 queries 1.24 ms of that. The time went to rendering
+the table's Blade views, not to the database.</li></ul>
+<p>The request's <strong>Server</strong> sub-tab has the same phases one per line. The
+<a href="../../guides/slow-livewire-components/">Performance guide</a> explains them.</p>
+<h2 id="3-a-form-before-it-is-saved">3. A form before it is saved <a class="hash" href="#3-a-form-before-it-is-saved" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>Open a customer and change the name. Nothing is sent: Filament binds a field with a deferred
+<code>wire:model</code>, here <code>data.name</code>, and Livewire holds the value in the browser until a request
+carries it.</p>
+<p>The Components tab shows that value. The edit page keeps the form in <code>data</code>, and the changed
+field is marked <code>~</code>, with <em>1 uncommitted value</em> above the list:</p>
+<figure><a href="../../assets/docs/companion/guides/filament-form.webp"><img src="../../assets/docs/companion/guides/filament-form.webp" width="807" height="576" alt="The edit page's state: the data object open, its name field marked as uncommitted" loading="lazy"></a></figure>
+<p>Press <strong>Save changes</strong> and the value goes with the <code>save()</code> request, where the Requests tab
+shows it under Updates. A field made <code>-&gt;live()</code> sends on its own instead, and each of those
+requests is a row.</p>
+<h2 id="4-the-queries-behind-a-page">4. The queries behind a page <a class="hash" href="#4-the-queries-behind-a-page" aria-hidden="true" tabindex="-1">#</a></h2>
+<p>The <strong>Server</strong> tab has one row per response the companion measured. For the Orders page that is
+the page load and three requests the page makes by itself right after it. The page load: 59.02
+ms, 13 queries taking 1.45 ms.</p>
+<figure><a href="../../assets/docs/companion/guides/filament-queries.webp"><img src="../../assets/docs/companion/guides/filament-queries.webp" width="1280" height="1052" alt="The Server tab on the page load: the queries of the list page, and the sidebar's six counts with the file and line of each" loading="lazy"></a></figure>
+<p>The Queries view groups them by component:</p>
+<ul><li><strong>The list page, 5 rows</strong>: the count for the paginator, the ten orders, their customers in
+one <code>where &quot;id&quot; in (…)</code> (the relation is eager-loaded), and two sums for the column
+summaries. They name no file: an origin is the nearest file outside <code>vendor/</code>, and these are
+built in Filament's own code.</li>
+<li><strong>The sidebar, 6 rows</strong>: one count per navigation badge, each with its origin, such as
+<code>app/Filament/Resources/Shop/Orders/OrderResource.php:113</code>, the resource's
+<code>getNavigationBadge()</code>. They run on every page of the panel.</li>
+<li><strong>Outside components</strong>: the signed-in user.</li></ul>
+<p>The three requests after the load are the parts Filament defers. Two are named <code>__lazyLoad(…)</code>
+in the Requests tab: a lazy component mounting, here the stats widget and the notifications.
+The third, <code>callSchemaComponentMethod(&quot;content.resourceTabs&quot;, &quot;getLazyLoadedTabBadges&quot;, {})</code>,
+fills the badges of the tabs above the table. Pick it in the Requests tab and open its
+<strong>Server</strong> sub-tab, or pick the <strong>update</strong> row of <code>…\Pages\ListOrders</code> in the Server tab, then
+<strong>Queries</strong>:</p>
+<figure><a href="../../assets/docs/companion/guides/filament-badges.webp"><img src="../../assets/docs/companion/guides/filament-badges.webp" width="987" height="547" alt="The tab badges' request: one count statement run five times with five values, labelled N+1 suspected, and its origin in ListOrders.php" loading="lazy"></a></figure>
+<p>One statement ran five times with five values, so the row is labelled <em>N+1 suspected — same
+query, 5 different values (threshold 5)</em>. Its origin, <code>ListOrders.php:38</code>, is a tab's badge in
+<code>getTabs()</code>: each tab counts its own orders. The label states a pattern, not a verdict. Here
+the five counts take 0.27 ms together, and <code>lazyLoadedBadge()</code> has already moved them out of
+the page load. On a table of millions of rows the same row would be the first place to look.
+The <a href="../../guides/livewire-n-plus-one-queries/">Queries guide</a> covers every label.</p>
+<p>Filament moves between pages with <code>wire:navigate</code>, and the Server tab keeps its list across
+those visits. Each page you visit adds a <strong>navigation</strong> row with its address: the Customers
+list here was 20 queries, a customer's edit page 9.</p>
+<h2 id="what-to-expect-on-a-filament-panel">What to expect on a Filament panel <a class="hash" href="#what-to-expect-on-a-filament-panel" aria-hidden="true" tabindex="-1">#</a></h2>
+<ul><li><strong>Component names are long.</strong> The lists cut them at the end; pick a row and the detail's
+heading has the name in full.</li>
+<li><strong><code>statement withheld · table notifications</code></strong> on the notifications component: the companion
+does not send statements on the framework's own tables.
+<a href="../../docs/companion/what-is-sent/">What is sent</a> lists them.</li>
+<li><strong>A <code>$refresh()</code> request every 30 seconds</strong> is the notifications component polling.</li>
+<li><strong>The demo ships Laravel Debugbar,</strong> which is on in the <code>local</code> environment. The numbers
+here were taken with <code>DEBUGBAR_ENABLED=false</code> in <code>.env</code>.</li></ul>
+      </div>
+      <nav class="step" aria-label="Previous and next page"><a class="prev" href="../../guides/slow-livewire-components/"><span>Previous</span><b>Reading the Performance view</b></a></nav>
+      <p class="source">This page is <a href="https://github.com/wireprobe/companion/blob/main/docs/guides/filament.md"><code>docs/guides/filament.md</code></a> in the companion’s repository.</p>
+    </article>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="wrap cols">
+    <div>
+      <div class="lockup"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wireprobe" viewBox="0 0 77.441 16"><clipPath id="wp-tile-foot"><rect width="16" height="16" rx="3.5"/></clipPath><rect width="16" height="16" rx="3.5" fill="#176b51"/><g clip-path="url(#wp-tile-foot)"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="#fdfdfb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g><path transform="translate(21)" d="M3.990 12.500L2.757 12.500L0 4L1.620 4L3.385 9.659L5.127 4L6.348 4L8.077 9.647L9.854 4L11.474 4L8.706 12.500L7.484 12.500L5.731 6.829L3.990 12.500ZM13.784 12.500L12.188 12.500L12.188 6.660L13.784 6.660L13.784 12.500ZM12.986 5.717L12.986 5.717Q12.599 5.717 12.345 5.457Q12.091 5.197 12.091 4.810L12.091 4.810Q12.091 4.435 12.345 4.169Q12.599 3.903 12.986 3.903L12.986 3.903Q13.385 3.903 13.633 4.169Q13.881 4.435 13.881 4.810L13.881 4.810Q13.881 5.197 13.633 5.457Q13.385 5.717 12.986 5.717ZM16.528 12.500L14.945 12.500L14.945 6.660L16.528 6.660L16.528 7.180Q16.528 7.168 16.541 7.156L16.541 7.156Q17.060 6.539 18.040 6.539L18.040 6.539Q18.463 6.539 18.802 6.678Q19.140 6.817 19.418 7.132L19.418 7.132L18.427 8.268Q18.294 8.123 18.106 8.050Q17.919 7.978 17.677 7.978L17.677 7.978Q17.169 7.978 16.849 8.298Q16.528 8.619 16.528 9.272L16.528 9.272L16.528 12.500ZM22.368 12.621L22.368 12.621Q21.450 12.621 20.736 12.228Q20.023 11.835 19.606 11.146Q19.188 10.457 19.188 9.574L19.188 9.574Q19.188 8.703 19.594 8.020Q19.999 7.337 20.700 6.932Q21.401 6.527 22.260 6.527L22.260 6.527Q23.106 6.527 23.753 6.908Q24.400 7.289 24.768 7.948Q25.137 8.607 25.137 9.441L25.137 9.441Q25.137 9.598 25.119 9.761Q25.101 9.925 25.053 10.130L25.053 10.130L20.784 10.142Q20.833 10.324 20.917 10.469L20.917 10.469Q21.111 10.868 21.486 11.079Q21.861 11.291 22.356 11.291L22.356 11.291Q22.804 11.291 23.166 11.140Q23.529 10.989 23.795 10.686L23.795 10.686L24.726 11.617Q24.303 12.113 23.692 12.367Q23.082 12.621 22.368 12.621ZM20.784 8.957L20.784 8.957L23.614 8.945Q23.565 8.740 23.493 8.570L23.493 8.570Q23.324 8.220 23.015 8.032Q22.707 7.845 22.260 7.845L22.260 7.845Q21.788 7.845 21.437 8.057Q21.087 8.268 20.905 8.643L20.905 8.643Q20.833 8.788 20.784 8.957ZM29.115 12.621L29.115 12.621Q28.486 12.621 27.979 12.355L27.979 12.355Q27.676 12.210 27.447 11.980L27.447 11.980L27.447 14.942L25.875 14.942L25.875 6.660L27.459 6.660L27.459 7.180Q27.688 6.962 27.991 6.805L27.991 6.805Q28.486 6.539 29.115 6.539L29.115 6.539Q29.925 6.539 30.566 6.938Q31.207 7.337 31.576 8.026Q31.945 8.716 31.945 9.586L31.945 9.586Q31.945 10.445 31.576 11.134Q31.207 11.823 30.566 12.222Q29.925 12.621 29.115 12.621ZM28.837 11.158L28.837 11.158Q29.272 11.158 29.611 10.958Q29.950 10.759 30.137 10.402Q30.324 10.046 30.324 9.574L30.324 9.574Q30.324 9.115 30.137 8.758Q29.950 8.401 29.611 8.202Q29.272 8.002 28.837 8.002L28.837 8.002Q28.414 8.002 28.075 8.202Q27.737 8.401 27.549 8.758Q27.362 9.115 27.362 9.574L27.362 9.574Q27.362 10.046 27.549 10.402Q27.737 10.759 28.069 10.958Q28.402 11.158 28.837 11.158ZM34.326 12.500L32.743 12.500L32.743 6.660L34.326 6.660L34.326 7.180Q34.326 7.168 34.339 7.156L34.339 7.156Q34.858 6.539 35.838 6.539L35.838 6.539Q36.261 6.539 36.600 6.678Q36.938 6.817 37.216 7.132L37.216 7.132L36.225 8.268Q36.092 8.123 35.904 8.050Q35.717 7.978 35.475 7.978L35.475 7.978Q34.967 7.978 34.647 8.298Q34.326 8.619 34.326 9.272L34.326 9.272L34.326 12.500ZM40.118 12.621L40.118 12.621Q39.235 12.621 38.528 12.216Q37.821 11.811 37.404 11.116Q36.986 10.420 36.986 9.562L36.986 9.562Q36.986 8.703 37.398 8.020Q37.809 7.337 38.522 6.932Q39.235 6.527 40.106 6.527L40.106 6.527Q41.001 6.527 41.708 6.932Q42.415 7.337 42.826 8.020Q43.238 8.703 43.238 9.562L43.238 9.562Q43.238 10.420 42.826 11.116Q42.415 11.811 41.708 12.216Q41.001 12.621 40.118 12.621ZM40.106 11.146L40.106 11.146Q40.553 11.146 40.898 10.946Q41.243 10.747 41.430 10.390Q41.617 10.033 41.617 9.574L41.617 9.574Q41.617 9.115 41.424 8.764Q41.230 8.413 40.892 8.214Q40.553 8.014 40.106 8.014L40.106 8.014Q39.671 8.014 39.332 8.214Q38.994 8.413 38.800 8.764Q38.607 9.115 38.607 9.574L38.607 9.574Q38.607 10.033 38.800 10.390Q38.994 10.747 39.332 10.946Q39.671 11.146 40.106 11.146ZM47.252 12.621L47.252 12.621Q46.623 12.621 46.115 12.355L46.115 12.355Q45.813 12.198 45.583 11.968L45.583 11.968L45.583 12.500L44.011 12.500L44.011 3.758L45.595 3.758L45.595 7.168Q45.825 6.938 46.127 6.793L46.127 6.793Q46.635 6.539 47.252 6.539L47.252 6.539Q48.062 6.539 48.703 6.938Q49.344 7.337 49.712 8.026Q50.081 8.716 50.081 9.586L50.081 9.586Q50.081 10.445 49.712 11.134Q49.344 11.823 48.703 12.222Q48.062 12.621 47.252 12.621ZM46.986 11.158L46.986 11.158Q47.421 11.158 47.754 10.958Q48.086 10.759 48.273 10.402Q48.461 10.046 48.461 9.574L48.461 9.574Q48.461 9.115 48.273 8.758Q48.086 8.401 47.748 8.202Q47.409 8.002 46.974 8.002Q46.538 8.002 46.206 8.202Q45.873 8.401 45.686 8.758Q45.499 9.115 45.499 9.574L45.499 9.574Q45.499 10.046 45.686 10.402Q45.873 10.759 46.212 10.958Q46.550 11.158 46.986 11.158ZM53.672 12.621L53.672 12.621Q52.753 12.621 52.040 12.228Q51.326 11.835 50.909 11.146Q50.492 10.457 50.492 9.574L50.492 9.574Q50.492 8.703 50.897 8.020Q51.302 7.337 52.004 6.932Q52.705 6.527 53.563 6.527L53.563 6.527Q54.410 6.527 55.057 6.908Q55.703 7.289 56.072 7.948Q56.441 8.607 56.441 9.441L56.441 9.441Q56.441 9.598 56.423 9.761Q56.405 9.925 56.356 10.130L56.356 10.130L52.088 10.142Q52.137 10.324 52.221 10.469L52.221 10.469Q52.415 10.868 52.789 11.079Q53.164 11.291 53.660 11.291L53.660 11.291Q54.107 11.291 54.470 11.140Q54.833 10.989 55.099 10.686L55.099 10.686L56.030 11.617Q55.607 12.113 54.996 12.367Q54.385 12.621 53.672 12.621ZM52.088 8.957L52.088 8.957L54.917 8.945Q54.869 8.740 54.797 8.570L54.797 8.570Q54.627 8.220 54.319 8.032Q54.011 7.845 53.563 7.845L53.563 7.845Q53.092 7.845 52.741 8.057Q52.390 8.268 52.209 8.643L52.209 8.643Q52.137 8.788 52.088 8.957Z" fill="currentColor"/></svg></div>
+      <p>Free and open source, under the MIT licence. Questions and bug reports go to <a href="https://github.com/wireprobe/wireprobe/issues">GitHub issues</a>.</p>
+      <p class="small">Wireprobe is an independent project and an original work. It is not affiliated with Laravel or Livewire.</p>
+    </div>
+    <div>
+      <nav aria-label="More"><a href="../../docs/">Docs</a><a href="../../guides/">Guides</a><a href="https://github.com/wireprobe/wireprobe">Extension source</a><a href="https://github.com/wireprobe/companion">Companion source</a><a href="https://github.com/wireprobe/wireprobe/issues">Issues</a><a href="../../privacy/">Privacy</a></nav>
+      <p class="small">wireprobe.dev © 2026</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

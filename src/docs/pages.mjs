@@ -150,6 +150,15 @@ export const PAGES = [
     title: 'Find what makes a Livewire component slow · Wireprobe',
     description: 'How to find where a slow Livewire component spends its server time: lifecycle phases, the view inside Render, totals and memory in Wireprobe, then a worked fix.',
   },
+  {
+    repo: 'companion',
+    file: 'guides/filament.md',
+    path: 'guides/debugging-filament-panels/',
+    guide: true,
+    tags: ['filament', 'debugging'],
+    title: 'Debug a Filament panel: state, requests, queries · Wireprobe',
+    description: 'How to debug a Filament panel with Wireprobe: the Livewire components of a page, what a table filter sends, a form before it is saved, the queries behind it.',
+  },
 ];
 
 // The two pages that list the others. They have no file: the build writes them from the table.
@@ -162,8 +171,8 @@ export const INDEXES = {
   },
   guides: {
     path: 'guides/',
-    title: 'Livewire debugging guides: queries and performance · Wireprobe',
-    description: 'Step-by-step guides to finding N+1 queries, repeated queries and slow components in a Livewire app, with Wireprobe and its companion package.',
+    title: 'Livewire debugging guides: queries, speed, Filament · Wireprobe',
+    description: 'Step-by-step guides to finding N+1 queries and slow components in a Livewire app, and to debugging a Filament panel, with Wireprobe and its companion package.',
     heading: 'Guides',
   },
 };

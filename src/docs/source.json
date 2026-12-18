@@ -1,6 +1,6 @@
 {
   "extension": {
-    "commit": "b3e5f92625ad481ec987f05727420f313a97b371",
+    "commit": "f5653b537a2f4bc78f5f3bffc83a1a49fa2e5f60",
     "files": {
       "companion.md": "2026-12-05",
       "components.md": "2026-12-01",
@@ -23,11 +23,18 @@
     }
   },
   "companion": {
-    "commit": "0cded2fd460cd897fd87a92651399bc795795bd3",
+    "commit": "4b2373803a5c63ad6a7f1dcad1f74a1e2e814879",
     "files": {
       "gate.md": "2026-12-04",
+      "guides/filament.md": "2026-12-18",
       "guides/performance.md": "2026-12-05",
       "guides/queries.md": "2026-12-05",
+      "images/guides/filament-badges.webp": "2026-12-18",
+      "images/guides/filament-components.webp": "2026-12-18",
+      "images/guides/filament-form.webp": "2026-12-18",
+      "images/guides/filament-highlight.webp": "2026-12-18",
+      "images/guides/filament-queries.webp": "2026-12-18",
+      "images/guides/filament-request.webp": "2026-12-18",
       "images/guides/performance-after.webp": "2026-12-05",
       "images/guides/performance-parent.webp": "2026-12-05",
       "images/guides/performance-phases.webp": "2026-12-05",
