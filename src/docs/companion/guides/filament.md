@@ -71,8 +71,8 @@ row, `applyTableFilters()`:
   90 % of the response*. A Filament table comes back whole on each interaction, so the *large
   payload* mark (100 KB in either direction) is on most table requests. It is the size, not a
   fault.
-- **Server 48 ms** of 117 ms in total, and 12 queries. The list page took 23.77 ms: Render
-  19.53, View 19.36 inside it, and its 5 queries 1.24 ms of that. The time went to rendering
+- **Server 57 ms** of 117 ms in total, and 12 queries. The list page took 32.23 ms: Render
+  24.06, View 23.66 inside it, and its 5 queries 1.42 ms of that. The time went to rendering
   the table's Blade views, not to the database.
 
 The request's **Server** sub-tab has the same phases one per line. The
@@ -96,8 +96,8 @@ requests is a row.
 ## 4. The queries behind a page
 
 The **Server** tab has one row per response the companion measured. For the Orders page that is
-the page load and three requests the page makes by itself right after it. The page load: 59.02
-ms, 13 queries taking 1.45 ms.
+the page load and three requests the page makes by itself right after it. The page load: 57.83
+ms, 13 queries taking 1.50 ms.
 
 ![The Server tab on the page load: the queries of the list page, and the sidebar's six counts with the file and line of each](../images/guides/filament-queries.webp)
 
@@ -114,6 +114,9 @@ The Queries view groups them by component:
 
 The three requests after the load are the parts Filament defers. Two are named `__lazyLoad(…)`
 in the Requests tab: a lazy component mounting, here the stats widget and the notifications.
+Pick one and its Overview lists what the component is mounted with under **Mount parameters**:
+for the stats widget, the table's filters, search and page.
+
 The third, `callSchemaComponentMethod("content.resourceTabs", "getLazyLoadedTabBadges", {})`,
 fills the badges of the tabs above the table. Pick it in the Requests tab and open its
 **Server** sub-tab, or pick the **update** row of `…\Pages\ListOrders` in the Server tab, then
@@ -124,7 +127,7 @@ fills the badges of the tabs above the table. Pick it in the Requests tab and op
 One statement ran five times with five values, so the row is labelled *N+1 suspected — same
 query, 5 different values (threshold 5)*. Its origin, `ListOrders.php:38`, is a tab's badge in
 `getTabs()`: each tab counts its own orders. The label states a pattern, not a verdict. Here
-the five counts take 0.27 ms together, and `lazyLoadedBadge()` has already moved them out of
+the five counts take 0.24 ms together, and `lazyLoadedBadge()` has already moved them out of
 the page load. On a table of millions of rows the same row would be the first place to look.
 The [Queries guide](queries.md) covers every label.
 
@@ -134,8 +137,8 @@ list here was 20 queries, a customer's edit page 9.
 
 ## What to expect on a Filament panel
 
-- **Component names are long.** The lists cut them at the end; pick a row and the detail's
-  heading has the name in full.
+- **Component names are long.** A row too narrow for one cuts the namespace and keeps the class
+  name, as in `App\Filament\Re…\ListOrders`. The tooltip has the name in full.
 - **`statement withheld · table notifications`** on the notifications component: the companion
   does not send statements on the framework's own tables.
   [What is sent](../what-is-sent.md) lists them.

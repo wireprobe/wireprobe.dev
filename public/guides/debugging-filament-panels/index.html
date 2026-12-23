@@ -35,7 +35,7 @@
     <nav aria-label="Where this page is"><ol class="crumbs"><li><a href="../../guides/">Guides</a></li></ol></nav>
     <h1>Debugging a Filament panel</h1>
     <ul class="tags" aria-label="Tags"><li>filament</li><li>debugging</li></ul>
-    <p class="dates"><span>Published <time datetime="2026-12-18">18 December 2026</time></span></p>
+    <p class="dates"><span>Published <time datetime="2026-12-18">18 December 2026</time></span> <span class="updated">Updated <time datetime="2026-12-23">23 December 2026</time></span></p>
   </div>
   <div class="wire" aria-hidden="true"><span></span><svg width="112" height="70" viewBox="0 3 16 10"><path d="M-2 5H3L5.5 11.5 8 6.5 10.5 11.5 13 5H18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></div>
   <div class="wrap docs">
@@ -105,8 +105,8 @@ table's filters.</li>
 90 % of the response</em>. A Filament table comes back whole on each interaction, so the <em>large
 payload</em> mark (100 KB in either direction) is on most table requests. It is the size, not a
 fault.</li>
-<li><strong>Server 48 ms</strong> of 117 ms in total, and 12 queries. The list page took 23.77 ms: Render
-19.53, View 19.36 inside it, and its 5 queries 1.24 ms of that. The time went to rendering
+<li><strong>Server 57 ms</strong> of 117 ms in total, and 12 queries. The list page took 32.23 ms: Render
+24.06, View 23.66 inside it, and its 5 queries 1.42 ms of that. The time went to rendering
 the table's Blade views, not to the database.</li></ul>
 <p>The request's <strong>Server</strong> sub-tab has the same phases one per line. The
 <a href="../../guides/slow-livewire-components/">Performance guide</a> explains them.</p>
@@ -122,8 +122,8 @@ shows it under Updates. A field made <code>-&gt;live()</code> sends on its own i
 requests is a row.</p>
 <h2 id="4-the-queries-behind-a-page">4. The queries behind a page <a class="hash" href="#4-the-queries-behind-a-page" aria-hidden="true" tabindex="-1">#</a></h2>
 <p>The <strong>Server</strong> tab has one row per response the companion measured. For the Orders page that is
-the page load and three requests the page makes by itself right after it. The page load: 59.02
-ms, 13 queries taking 1.45 ms.</p>
+the page load and three requests the page makes by itself right after it. The page load: 57.83
+ms, 13 queries taking 1.50 ms.</p>
 <figure><a href="../../assets/docs/companion/guides/filament-queries.webp"><img src="../../assets/docs/companion/guides/filament-queries.webp" width="1280" height="1052" alt="The Server tab on the page load: the queries of the list page, and the sidebar's six counts with the file and line of each" loading="lazy"></a></figure>
 <p>The Queries view groups them by component:</p>
 <ul><li><strong>The list page, 5 rows</strong>: the count for the paginator, the ten orders, their customers in
@@ -136,7 +136,9 @@ built in Filament's own code.</li>
 <li><strong>Outside components</strong>: the signed-in user.</li></ul>
 <p>The three requests after the load are the parts Filament defers. Two are named <code>__lazyLoad(…)</code>
 in the Requests tab: a lazy component mounting, here the stats widget and the notifications.
-The third, <code>callSchemaComponentMethod(&quot;content.resourceTabs&quot;, &quot;getLazyLoadedTabBadges&quot;, {})</code>,
+Pick one and its Overview lists what the component is mounted with under <strong>Mount parameters</strong>:
+for the stats widget, the table's filters, search and page.</p>
+<p>The third, <code>callSchemaComponentMethod(&quot;content.resourceTabs&quot;, &quot;getLazyLoadedTabBadges&quot;, {})</code>,
 fills the badges of the tabs above the table. Pick it in the Requests tab and open its
 <strong>Server</strong> sub-tab, or pick the <strong>update</strong> row of <code>…\Pages\ListOrders</code> in the Server tab, then
 <strong>Queries</strong>:</p>
@@ -144,15 +146,15 @@ fills the badges of the tabs above the table. Pick it in the Requests tab and op
 <p>One statement ran five times with five values, so the row is labelled <em>N+1 suspected — same
 query, 5 different values (threshold 5)</em>. Its origin, <code>ListOrders.php:38</code>, is a tab's badge in
 <code>getTabs()</code>: each tab counts its own orders. The label states a pattern, not a verdict. Here
-the five counts take 0.27 ms together, and <code>lazyLoadedBadge()</code> has already moved them out of
+the five counts take 0.24 ms together, and <code>lazyLoadedBadge()</code> has already moved them out of
 the page load. On a table of millions of rows the same row would be the first place to look.
 The <a href="../../guides/livewire-n-plus-one-queries/">Queries guide</a> covers every label.</p>
 <p>Filament moves between pages with <code>wire:navigate</code>, and the Server tab keeps its list across
 those visits. Each page you visit adds a <strong>navigation</strong> row with its address: the Customers
 list here was 20 queries, a customer's edit page 9.</p>
 <h2 id="what-to-expect-on-a-filament-panel">What to expect on a Filament panel <a class="hash" href="#what-to-expect-on-a-filament-panel" aria-hidden="true" tabindex="-1">#</a></h2>
-<ul><li><strong>Component names are long.</strong> The lists cut them at the end; pick a row and the detail's
-heading has the name in full.</li>
+<ul><li><strong>Component names are long.</strong> A row too narrow for one cuts the namespace and keeps the class
+name, as in <code>App\Filament\Re…\ListOrders</code>. The tooltip has the name in full.</li>
 <li><strong><code>statement withheld · table notifications</code></strong> on the notifications component: the companion
 does not send statements on the framework's own tables.
 <a href="../../docs/companion/what-is-sent/">What is sent</a> lists them.</li>

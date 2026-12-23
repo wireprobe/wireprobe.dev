@@ -100,7 +100,10 @@ sub-tab that has the detail:</p>
 <tr><td><strong>Server</strong></td><td>the component's total time, its largest phase, its queries and its net memory change (companion only)</td></tr>
 <tr><td><strong>Response</strong></td><td>the size of the HTML that came back and its share of the response</td></tr></tbody></table></div>
 <p>Under them, two columns:</p>
-<ul><li><strong>Sent</strong> — <strong>Updates</strong>, the property changes the browser sent, as <code>name = &quot;&quot;</code>, and <strong>Calls</strong>, the methods it asked for, with their parameters.</li>
+<ul><li><strong>Sent</strong> — <strong>Updates</strong>, the property changes the browser sent, as <code>name = &quot;&quot;</code>, and <strong>Calls</strong>, the methods it asked for, with their parameters.
+A lazy component arrives as <code>__lazyLoad(…)</code>: its argument is an encoded
+snapshot, so the panel reads it and lists what the component is mounted
+with under <strong>Mount parameters</strong>.</li>
 <li><strong>Returned</strong> — <strong>Dispatched events</strong>, the events the response told the
 browser to fire, and <strong>Livewire effects</strong>, what else the response carried
 for this component, such as its return values and its HTML, which links
