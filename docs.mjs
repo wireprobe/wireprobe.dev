@@ -35,6 +35,8 @@ const byFile = new Map(PAGES.map((p) => [`${p.repo}:${p.file}`, p]));
   for (const p of PAGES) {
     if (!REPOS[p.repo]) throw new Error(`src/docs/pages.mjs: ${p.file} names a repository this site does not know: ${p.repo}`);
     if (Boolean(p.guide) !== Boolean(p.tags)) throw new Error(`src/docs/pages.mjs: ${p.file}: a guide has tags, and only a guide has them`);
+    if (Boolean(p.guide) !== (p.published !== undefined)) throw new Error(`src/docs/pages.mjs: ${p.file}: a guide has the day it was published, and only a guide has one`);
+    if (p.guide && (!/^\d{4}-\d{2}-\d{2}$/.test(p.published) || Number.isNaN(Date.parse(p.published)))) throw new Error(`src/docs/pages.mjs: ${p.file}: published is a day, as 2026-12-18`);
   }
   for (const path of paths) if (!/^([a-z0-9-]+\/)+$/.test(path)) throw new Error(`src/docs/pages.mjs: ${path} is not an address this site can serve`);
   if (new Set(paths).size !== paths.length) throw new Error('src/docs/pages.mjs: two pages share an address');

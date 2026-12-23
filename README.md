@@ -72,6 +72,10 @@ node check.mjs --docs --extension /path/to/wireprobe --companion /path/to/compan
 The sitemap gives each documentation page the day its file, or a capture it shows, last
 changed in its repository; `sync.mjs` records those days.
 
+A guide's page shows two days under its heading: the day it was published on the site, which
+is `published` in `src/docs/pages.mjs`, and the day it last changed, the sitemap's day, when
+that is later.
+
 `sync.mjs` copies the files `src/docs/pages.mjs` lists and the captures they show. A new
 Markdown file in either `docs/` folder stops it until the file has a line in
 `src/docs/pages.mjs`. `check.mjs --docs` fails when a copy differs from its file by one byte.

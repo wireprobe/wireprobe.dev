@@ -164,6 +164,12 @@ code,pre{font-family:var(--mono)}
 .doc-top{padding-block:26px 40px}
 .doc-top h1{font-size:clamp(34px,4.4vw,56px);line-height:1.04;letter-spacing:-.025em}
 .doc-top p{color:var(--ink2);max-width:60ch;margin-top:16px}
+/* A guide's two days. The dot between them is drawn left of the second: when that one moves to a line of its own, the dot is outside the line and not shown. */
+.doc-top .dates{display:flex;flex-wrap:wrap;align-items:baseline;overflow:hidden;font-size:14.5px;color:var(--quiet)}
+.doc-top .dates span{white-space:nowrap}
+.doc-top .dates span:first-child{padding-right:1.2em}
+.doc-top .dates .updated{position:relative;font-family:var(--mono);font-size:13.5px}
+.doc-top .dates .updated::before{content:"·";position:absolute;left:-.95em;font-family:var(--ui)}
 .crumbs{display:flex;flex-wrap:wrap;font-size:15px;color:var(--quiet);margin-bottom:12px}
 .crumbs a{color:var(--ink2);text-decoration:none}
 .crumbs a:hover{color:var(--accent)}

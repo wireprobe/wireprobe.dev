@@ -245,6 +245,16 @@ const GROUPS = [
 const ORDER = GROUPS.flatMap((g) => g.pages);
 const privacy = PAGES.find((p) => p.path === PRIVACY);
 const tags = (page) => (page.tags ? `<ul class="tags" aria-label="Tags">${page.tags.map((t) => `<li>${t}</li>`).join('')}</ul>` : '');
+// A guide says when it was published here, and when its text or a capture in it last changed
+// if that was later, in the code face: the second day is read from the repository, not written.
+// The months are written out: 03/04 is two different days to two readers.
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const day = (iso) => `<time datetime="${iso}">${Number(iso.slice(8))} ${MONTHS[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}</time>`;
+const dates = (page) => {
+  if (!page.guide) return '';
+  const changed = changedOn(page);
+  return `<p class="dates"><span>Published ${day(page.published)}</span>${changed > page.published ? ` <span class="updated">Updated ${day(changed)}</span>` : ''}</p>`;
+};
 
 // The list of pages beside the text, with the page it is on marked. Below 860 px it is folded
 // above the text behind its own name; no script: the name is the label of a checkbox.
@@ -287,7 +297,7 @@ const docPage = (page) => {
 ${siteHead(root, partOf(page.path))}
 <main id="content">
   <div class="wrap doc-top">
-    ${crumbs(page, root)}<h1>${doc.heading}</h1>${mirrors ? `\n    <p>This page mirrors ${source}, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>` : ''}${tags(page) && `\n    ${tags(page)}`}
+    ${crumbs(page, root)}<h1>${doc.heading}</h1>${mirrors ? `\n    <p>This page mirrors ${source}, word for word. That file is the canonical text; if the two ever differ, it is the one that holds.</p>` : ''}${tags(page) && `\n    ${tags(page)}`}${dates(page) && `\n    ${dates(page)}`}
   </div>
   ${wire}
   <div class="wrap docs">

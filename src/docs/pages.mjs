@@ -3,7 +3,11 @@
 // The text of a page is its Markdown file, copied from the repository that owns it into
 // src/docs/<repo>/ by `node sync.mjs` (see that file). What is written here is what the files
 // do not carry: the page's address, its title and description for search results, and for a
-// guide its tags. The order here is the order of the lists on the index pages.
+// guide its tags and the day it was published on this site. The order here is the order of the
+// lists on the index pages.
+//
+// A guide's page shows `published`, and the day its text or a capture in it last changed when
+// that is later: the second day is read from the repository by `node sync.mjs`, not written here.
 //
 // `path` is the page's address on the site, without the leading slash. An address is hard to
 // change once a search engine knows it: add pages, do not move them.
@@ -137,6 +141,7 @@ export const PAGES = [
     file: 'guides/queries.md',
     path: 'guides/livewire-n-plus-one-queries/',
     guide: true,
+    published: '2026-12-12',
     tags: ['queries', 'debugging'],
     title: 'Find N+1 and repeated queries in Livewire · Wireprobe',
     description: 'How to find N+1 and repeated queries in a Livewire app: read each statement, its variants and where it first ran in Wireprobe’s Server tab, then a worked fix.',
@@ -146,6 +151,7 @@ export const PAGES = [
     file: 'guides/performance.md',
     path: 'guides/slow-livewire-components/',
     guide: true,
+    published: '2026-12-12',
     tags: ['performance', 'debugging'],
     title: 'Find what makes a Livewire component slow · Wireprobe',
     description: 'How to find where a slow Livewire component spends its server time: lifecycle phases, the view inside Render, totals and memory in Wireprobe, then a worked fix.',
@@ -155,6 +161,7 @@ export const PAGES = [
     file: 'guides/filament.md',
     path: 'guides/debugging-filament-panels/',
     guide: true,
+    published: '2026-12-18',
     tags: ['filament', 'debugging'],
     title: 'Debug a Filament panel: state, requests, queries · Wireprobe',
     description: 'How to debug a Filament panel with Wireprobe: the Livewire components of a page, what a table filter sends, a form before it is saved, the queries behind it.',
